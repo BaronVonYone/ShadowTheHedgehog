@@ -231,12 +231,13 @@ namespace SonicTheHedgehog.Components
                     networkedVoicelines.Add(new NetworkedVoiceline(this, solusHeartStart.index, VoicelinePriority.PriorityDialogue));
                     return;
             }
-            if (finalBoss == FinalBoss.Mithrix3 || finalBoss == FinalBoss.FalseSon3 || finalBoss == FinalBoss.Arraign2 || finalBoss == FinalBoss.SolusHeart3)
+            if (finalBoss == FinalBoss.Mithrix3 || finalBoss == FinalBoss.FalseSon3 || finalBoss == FinalBoss.Arraign2 || finalBoss == FinalBoss.SolusHeart3 || 
+                finalBoss == FinalBoss.AnimaHarvester1 || finalBoss == FinalBoss.Providence3)
             {
                 networkedVoicelines.Add(new NetworkedVoiceline(this, finalBossPhase.index, VoicelinePriority.PriorityDialogue));
                 return;
             }
-            if (finalBoss == FinalBoss.LunarScavenger || finalBoss == FinalBoss.Arraign1)
+            if (finalBoss == FinalBoss.LunarScavenger || finalBoss == FinalBoss.Arraign1 || finalBoss == FinalBoss.AnimaHarvester1 || finalBoss == FinalBoss.Providence1)
             {
                 networkedVoicelines.Add(new NetworkedVoiceline(this, finalBossStartGeneric.index, VoicelinePriority.PriorityDialogue));
                 return;
@@ -258,7 +259,9 @@ namespace SonicTheHedgehog.Components
                     networkedVoicelines.Add(new NetworkedVoiceline(this, finalBossPhase.index, VoicelinePriority.PriorityDialogue));
                     return;
             }
-            if (finalBoss == FinalBoss.Mithrix4 || finalBoss == FinalBoss.Voidling3 || finalBoss == FinalBoss.FalseSon3 || finalBoss == FinalBoss.SolusWing || finalBoss == FinalBoss.SolusHeart3 || finalBoss == FinalBoss.LunarScavenger || finalBoss == FinalBoss.Arraign2)
+            if (finalBoss == FinalBoss.Mithrix4 || finalBoss == FinalBoss.Voidling3 || finalBoss == FinalBoss.FalseSon3 || finalBoss == FinalBoss.SolusWing || 
+                finalBoss == FinalBoss.SolusHeart3 || finalBoss == FinalBoss.LunarScavenger || finalBoss == FinalBoss.Arraign2 || finalBoss == FinalBoss.AnimaHarvester2 ||
+                finalBoss == FinalBoss.Providence4)
             {
                 networkedVoicelines.Add(new NetworkedVoiceline(this, finalBossDefeats.GetRandom().index, VoicelinePriority.PriorityDialogue));
                 return;

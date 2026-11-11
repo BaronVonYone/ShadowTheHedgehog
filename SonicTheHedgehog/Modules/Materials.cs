@@ -149,24 +149,24 @@ namespace SonicTheHedgehog.Modules
         private const float phantomRiderPatternSize = 5f;
         public static Material CreatePhantomRiderScarf()
         {
-            return CreatePhantomRiderScarf(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPaths.Version_1_39_0.RoR2_DLC2_Items_SpeedBoostPickup.texSpeedBoostPickupThornRamp_png));
+            return CreatePhantomRiderScarf(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Items_SpeedBoostPickup.texSpeedBoostPickupThornRamp_png));
         }
 
         public static Material CreatePhantomRiderScarf(AssetReferenceT<Texture> remapTex)
         {
-            Material scarf = new Material(Addressables.LoadAssetAsync<Shader>(RoR2BepInExPack.GameAssetPaths.Version_1_39_0.RoR2_Base_Shaders.HGOpaqueCloudRemap_shader).WaitForCompletion());
+            Material scarf = new Material(Addressables.LoadAssetAsync<Shader>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Shaders.HGOpaqueCloudRemap_shader).WaitForCompletion());
             scarf.EnableKeyword("EMISSIONFROMALBEDO");
             scarf.EnableKeyword("DITHER");
             scarf.EnableKeyword("USE_CLOUDS");
             scarf.EnableKeyword("USE_UV1");
             scarf.EnableKeyword("_EMISSION");
-            AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPaths.Version_1_39_0.RoR2_DLC3_Drones.texVerticalGradientBlkWht_png)).Completed += delegate (AsyncOperationHandle<Texture> x)
+            AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC3_Drones.texVerticalGradientBlkWht_png)).Completed += delegate (AsyncOperationHandle<Texture> x)
             {
                 scarf.SetTexture("_MainTex", x.Result);
                 scarf.SetTextureScale("_MainTex", new Vector2(1, 0.5f));
                 scarf.SetTextureOffset("_MainTex", new Vector2(0, 0.35f));
             };
-            AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPaths.Version_1_39_0.RoR2_Base_Engi.texEngiShield_png)).Completed += delegate (AsyncOperationHandle<Texture> x)
+            AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Engi.texEngiShield_png)).Completed += delegate (AsyncOperationHandle<Texture> x)
             {
                 scarf.SetTexture("_Cloud1Tex", x.Result);
                 scarf.SetTextureScale("_Cloud1Tex", new Vector2(phantomRiderPatternSize, phantomRiderPatternSize));

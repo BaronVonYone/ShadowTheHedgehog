@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.0.4
+- (Bug Fix) Eclipse Lite with Sonic Boom no longer gives you max barrier. 
+*<br>Eclipse Lite's barrier scales with how many stocks you recharge. Since Sonic Boom is meant to recharge all stocks at once, I just set it to recharge 2 billion stocks. This is a problem when Eclipse Lite sees that and tries to multiply the barrier gain by 2 billion.*
+
+- (Internal) Sonic Boom now uses SonicBoomSkillDef
+- (Internal) Sonic's armor buff when in a ball now gets the icon from HedgehogUtils. The one in Sonic's assetbundle has been removed
+
 ## v5.0.3
  - (= Change) NPC Sonics with the alt-special will now only use the homing version of the move *since they couldn't use the move at all otherwise*
  
@@ -54,7 +61,6 @@ Fixed for Hallowed Concepts
  - The new alternate special may hit in a larger area than expected. I didn't have time to work out that last technical challenge with Hallowed Concepts releasing unexpectedly quickly. The move is otherwise functional, so I didn't want to exclude it from the update because of this niche issue. Concave and convex meshes melt my puny brain
  - Jumping animation is not synced in multiplayer (Apparently they aren't synced for any survivor?! Maybe one day I will fix this...)
  - (HedgehogUtils) Launch projectiles' values aren't properly networked so they don't update any values changed after the projectile is spawned. Things like the unique vfx of a crit launch projectile won't update to clients if the values are updated during the launch, such as if you launch a launch projectile
- - (HedgehogUtils) Some enemies become invisible in their death animations after being killed by a launch
 
 <details>
 <summary>v4.0.6</summary>

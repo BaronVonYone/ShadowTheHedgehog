@@ -34,7 +34,7 @@ namespace SonicTheHedgehog.Modules
                 false);
             ballBuff = AddNewBuff("bdSonicBallArmor",
                 //LegacyResourcesAPI.Load<BuffDef>("BuffDefs/HiddenInvincibility").iconSprite,
-                Assets.mainAssetBundle.LoadAsset<Sprite>("texBallBuffIcon"),
+                HedgehogUtils.Assets.mainAssetBundle.LoadAsset<Sprite>("texBallBuffIcon"),
                 SonicTheHedgehogCharacter.sonicColor,
                 false,
                 false);

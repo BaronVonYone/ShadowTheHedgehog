@@ -74,6 +74,19 @@ namespace SonicTheHedgehog.Modules
         {
             public FormDef requiredForm { get; set; }
         }
+
+        public class SonicBoomSkillDef : SkillDef
+        {
+            public override int GetRechargeStock([NotNull] GenericSkill skillSlot)
+            {
+                return skillSlot.maxStock;
+            }
+        }
+        public class RequiresFormSonicBoomSkillDef : SonicBoomSkillDef, IRequiresFormSkillDef
+        {
+            public FormDef requiredForm { get; set; }
+        }
+
         public class RequiresTargetSkillDef : SkillDef
         {
             public override BaseSkillInstanceData OnAssigned([NotNull] GenericSkill skillSlot)

@@ -557,7 +557,7 @@ namespace SonicTheHedgehog.Modules.Survivors
 
         public static SkillDefs.MeleeSkillDef primarySkillDef;
 
-        public static SkillDef sonicBoomSkillDef;
+        public static SonicBoomSkillDef sonicBoomSkillDef;
         public static SkillDef parrySkillDef;
         public static SkillDef followUpSkillDef;
 
@@ -645,12 +645,12 @@ namespace SonicTheHedgehog.Modules.Survivors
                 isCombatSkill = true,
                 mustKeyPress = true,
                 cancelSprintingOnActivation = true,
-                rechargeStock = 99999,
+                rechargeStock = 1,
                 requiredStock = 1,
                 stockToConsume = 1,
             };
 
-            sonicBoomSkillDef = Modules.Skills.CreateSkillDef(sonicBoom);
+            sonicBoomSkillDef = Modules.Skills.CreateSkillDef<SonicBoomSkillDef>(sonicBoom);
 
             Modules.Skills.AddSecondarySkills(bodyPrefab, sonicBoomSkillDef);
 
@@ -922,7 +922,7 @@ namespace SonicTheHedgehog.Modules.Survivors
             sonicBoom.skillDescriptionToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_SONIC_BOOM_DESCRIPTION";
             sonicBoom.skillIcon = Assets.mainAssetBundle.LoadAsset<Sprite>("texCrossSlashIcon");
 
-            SuperSkillReplacer.sonicBoom = Modules.Skills.CreateSkillDef<HedgehogUtils.Forms.SkillDefs.RequiresFormSkillDef>(sonicBoom);
+            SuperSkillReplacer.sonicBoom = Modules.Skills.CreateSkillDef<RequiresFormSonicBoomSkillDef>(sonicBoom);
             SuperSkillReplacer.sonicBoom.requiredForm = HedgehogUtils.Forms.SuperForm.SuperFormDef.superFormDef;
 
             parry.activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.SuperUpgrades.SuperParry));
@@ -1091,7 +1091,7 @@ namespace SonicTheHedgehog.Modules.Survivors
 
             #region Super Form
             CharacterModel.RendererInfo[] defaultSkinSuperRenderer = ArrayUtils.Clone(defaultRendererinfos);
-            defaultSkinSuperRenderer[0].defaultMaterial = Materials.CreateHopooMaterial("matSuperSonic").Specular(0.3f).SetEmission(1.2f).FresnelEmission(AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPaths.Version_1_39_0.RoR2_DLC1_VoidSurvivor.texRampVoidSurvivorCorrupted3_png)).WaitForCompletion(), Assets.mainAssetBundle.LoadAsset<Texture>("texSuperSonicFresnelMask"), 0.2f, 4f);
+            defaultSkinSuperRenderer[0].defaultMaterial = Materials.CreateHopooMaterial("matSuperSonic").Specular(0.3f).SetEmission(1.2f).FresnelEmission(AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC1_VoidSurvivor.texRampVoidSurvivorCorrupted3_png)).WaitForCompletion(), Assets.mainAssetBundle.LoadAsset<Texture>("texSuperSonicFresnelMask"), 0.2f, 4f);
             Mesh[] defaultSkinSuperMeshes = new Mesh[]{ Assets.superSonicMesh };
             RenderReplacements defaultSkinSuper = new RenderReplacements
             {
@@ -1164,13 +1164,13 @@ namespace SonicTheHedgehog.Modules.Survivors
             anointedSkin.name = SONIC_THE_HEDGEHOG_PREFIX + "ENEMIES_RETURNS_JUDGEMENT_SKIN";
             anointedSkin.nameToken = "ENEMIES_RETURNS_JUDGEMENT_SKIN_ANOINTED_NAME";
             anointedSkin.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texSluggerSkinIcon"); // REPLACE THIS ICON?
-            anointedSkin.AddBoostFlashReplacement(HedgehogUtils.Assets.CreateBoostFlashEffect("SonicAnointedPowerBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPaths.Version_1_39_0.RoR2_Base_Common_ColorRamps.texRampWispSoul_png).WaitForCompletion(), sonicColor2));
-            anointedSkin.AddBoostAuraReplacement(HedgehogUtils.Assets.CreateBoostAuraEffect("SonicAnointedPowerBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPaths.Version_1_39_0.RoR2_Base_Common_ColorRamps.texRampWispSoul_png).WaitForCompletion(), sonicColor2));
+            anointedSkin.AddBoostFlashReplacement(HedgehogUtils.Assets.CreateBoostFlashEffect("SonicAnointedPowerBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampWispSoul_png).WaitForCompletion(), sonicColor2));
+            anointedSkin.AddBoostAuraReplacement(HedgehogUtils.Assets.CreateBoostAuraEffect("SonicAnointedPowerBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampWispSoul_png).WaitForCompletion(), sonicColor2));
             anointedSkin.rendererInfos = ArrayUtils.Clone(prefabCharacterModel.baseRendererInfos);
-            anointedSkin.rendererInfos[0].defaultMaterial = new Material(prefabCharacterModel.baseRendererInfos[0].defaultMaterial).FresnelEmission(AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPaths.Version_1_39_0.RoR2_Base_Common_ColorRamps.texRampMoonArenaWall_png)).WaitForCompletion(), Assets.mainAssetBundle.LoadAsset<Texture>("texSuperSonicFresnelMask"), 3f, 5f);
+            anointedSkin.rendererInfos[0].defaultMaterial = new Material(prefabCharacterModel.baseRendererInfos[0].defaultMaterial).FresnelEmission(AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampMoonArenaWall_png)).WaitForCompletion(), Assets.mainAssetBundle.LoadAsset<Texture>("texSuperSonicFresnelMask"), 3f, 5f);
 
             CharacterModel.RendererInfo[] anointedSkinSuperRenderer = ArrayUtils.Clone(anointedSkin.rendererInfos);
-            anointedSkinSuperRenderer[0].defaultMaterial = new Material(prefabCharacterModel.baseRendererInfos[0].defaultMaterial).FresnelEmission(AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPaths.Version_1_39_0.RoR2_Base_Common_ColorRamps.texRampIridescent_png)).WaitForCompletion(), Assets.mainAssetBundle.LoadAsset<Texture>("texSuperSonicFresnelMask"), 2f, 4f);
+            anointedSkinSuperRenderer[0].defaultMaterial = new Material(prefabCharacterModel.baseRendererInfos[0].defaultMaterial).FresnelEmission(AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampIridescent_png)).WaitForCompletion(), Assets.mainAssetBundle.LoadAsset<Texture>("texSuperSonicFresnelMask"), 2f, 4f);
 
             RenderReplacements anointedSkinSuper = new RenderReplacements
             {

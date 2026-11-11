@@ -55,7 +55,7 @@ namespace SonicTheHedgehog.Modules
             //material.SetColor("_TintColor", new Color(1, 0.2f, 0f, 1));
             //material.SetColor("_Color", new Color(1, 0.2f, 0f, 1.5f));
             //material.SetColor("_EmissionColor", new Color(1, 0.2f, 0f, 2));
-            AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPaths.Version_1_39_0.RoR2_DLC2.texRampTritoneHShrine_png)).Completed += delegate (AsyncOperationHandle<Texture> x)
+            AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2.texRampTritoneHShrine_png)).Completed += delegate (AsyncOperationHandle<Texture> x)
             {
                 superProjectileMaterial.SetTexture("_RemapTex", x.Result);
             };
@@ -227,7 +227,7 @@ namespace SonicTheHedgehog.Modules
         }
         public static GameObject ModifyAfterimageRainGhost(GameObject prefab)
         {
-            Assets.MaterialSwap(prefab, RoR2BepInExPack.GameAssetPaths.Version_1_39_0.RoR2_Base_Croco.matCrocoSlashDistortion_mat, "Effects/Blur");
+            Assets.MaterialSwap(prefab, RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Croco.matCrocoSlashDistortion_mat, "Effects/Blur");
             Assets.MaterialSwap(prefab, superProjectileMaterial, "Effects/Sonics");
             return prefab;
         }

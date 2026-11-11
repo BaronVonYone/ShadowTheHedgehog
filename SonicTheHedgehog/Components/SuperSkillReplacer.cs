@@ -18,7 +18,7 @@ namespace SonicTheHedgehog.Components
 
         public static Modules.SkillDefs.RequiresFormMeleeSkillDef melee;
 
-        public static SkillDefs.RequiresFormSkillDef sonicBoom;
+        public static Modules.SkillDefs.RequiresFormSonicBoomSkillDef sonicBoom;
 
         public static SkillDefs.RequiresFormSkillDef parry;
         public static SkillDefs.RequiresFormSkillDef afterIDWAttack;
