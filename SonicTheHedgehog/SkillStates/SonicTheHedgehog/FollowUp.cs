@@ -47,13 +47,13 @@ namespace SonicTheHedgehog.SkillStates
         private ICharacterFlightParameterProvider flight;
         private bool effectPlayed = false;
 
-        protected ParryFollowUpTracker followUp;
+        protected ParryController followUp;
 
         public override void OnEnter()
         {
             base.OnEnter();
             this.flight = base.characterBody.GetComponent<ICharacterFlightParameterProvider>();
-            this.followUp = base.GetComponent<ParryFollowUpTracker>();
+            this.followUp = base.GetComponent<ParryController>();
             RemoveFollowUpAttack();
             this.hasFired = false;
             this.swingSoundString = "Play_sonicthehedgehog_swing_strong";

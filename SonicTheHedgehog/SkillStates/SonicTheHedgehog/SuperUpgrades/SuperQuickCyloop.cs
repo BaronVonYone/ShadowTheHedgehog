@@ -27,8 +27,7 @@ namespace SonicTheHedgehog.SkillStates.SuperUpgrades
         {
             base.PrepareAttack(ref damageInfo);
             damageInfo.force = Vector3.up * 50f;
-            damageInfo.RemoveModdedDamageType(DamageTypes.cyloop);
-            damageInfo.AddModdedDamageType(DamageTypes.superCyloop);
+            damageInfo.damageType.attackIdentityIndex = DamageTypes.superCyloopIndex;
         }
         public override void PrepareDoubleAttack(ref DamageInfo damageInfo)
         {

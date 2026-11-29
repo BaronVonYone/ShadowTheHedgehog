@@ -1,5 +1,6 @@
 ﻿using EntityStates;
 using HedgehogUtils.Voicelines;
+using HG;
 using RoR2;
 using SonicTheHedgehog.Components;
 using SonicTheHedgehog.Modules;
@@ -19,12 +20,28 @@ namespace SonicTheHedgehog.SkillStates
 
         protected float maxDuration;
 
-        private bool canParry = true;
+        private bool canParry { get { return _canParry; }
+            set 
+            {
+                _canParry = value;
+                if (!parryController) parryController = gameObject.EnsureComponent<ParryController>();
+                if (value)
+                { 
+                    parryController.EnableParry(this);
+                }
+                else 
+                { 
+                    parryController.DisableParry();
+                }
+            }
+        }
+        private bool _canParry;
         private bool parrySuccess;
 
         private string muzzleString="SwingCenter";
         private Vector3 targetVelocity;
 
+        private ParryController parryController;
         private CapsuleCollider collider;
         private float originalHeight;
         private float originalRadius;
@@ -43,18 +60,12 @@ namespace SonicTheHedgehog.SkillStates
             this.originalRadius = collider.radius;
             this.collider.radius = this.originalRadius * 4f;
             this.collider.height = this.originalHeight * 2.5f;
-            if (NetworkServer.active)
-            {
-                base.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
-            }
+            canParry = true;
         }
 
         public override void OnExit()
         {
-            if (NetworkServer.active)
-            {
-                base.characterBody.RemoveBuff(RoR2Content.Buffs.HiddenInvincibility);
-            }
+            canParry = false;
             base.PlayAnimation("FullBody, Override", "BufferEmpty");
             base.modelLocator.normalizeToFloor = false;
             this.collider.radius = this.originalRadius;
@@ -65,15 +76,9 @@ namespace SonicTheHedgehog.SkillStates
 
         public void OnTakeDamage(DamageInfo damage)
         {
-            if (!parrySuccess && canParry && damage.damage>0 && !damage.damageType.damageType.HasFlag(DamageType.DoT)
-                && !damage.damageType.damageType.HasFlag(DamageType.VoidDeath)
-                && !damage.damageType.damageType.HasFlag(DamageType.BypassArmor)
-                && !damage.damageType.damageType.HasFlag(DamageType.BypassBlock)
-                && !damage.damageType.damageType.HasFlag(DamageType.OutOfBounds)
-                && !damage.damageType.damageType.HasFlag(DamageType.FallDamage))
+            if (!parrySuccess && canParry)
             {
                 parrySuccess = true;
-                canParry = false;
                 if (base.isAuthority)
                 {
                     SetNextState(true);
@@ -97,7 +102,6 @@ namespace SonicTheHedgehog.SkillStates
 
             if (canParry && base.isAuthority && ((base.fixedAge >= minDuration && !base.inputBank.skill2.down) || (base.fixedAge >= maxDuration)))
             {
-                canParry = false;
                 SetNextState(false);
             }
             /*if (base.isAuthority && base.inputBank.skill3.justPressed && base.skillLocator.utility.IsReady()) // Cancel into boost

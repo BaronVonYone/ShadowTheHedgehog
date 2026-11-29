@@ -576,7 +576,7 @@ namespace SonicTheHedgehog.Modules.Survivors
             bodyPrefab.AddComponent<PowerBoostLogic>();
             bodyPrefab.AddComponent<Components.HomingTracker>();
             bodyPrefab.AddComponent<HedgehogUtils.Miscellaneous.StayOnGround>();
-            bodyPrefab.AddComponent<ParryFollowUpTracker>();
+            //bodyPrefab.AddComponent<ParryController>();
             bodyPrefab.AddComponent<SuperSkillReplacer>();
             bodyPrefab.AddComponent<HedgehogUtils.Miscellaneous.MomentumPassive>();
             bodyPrefab.AddComponent<UniqueSkinEffect>();
@@ -1133,8 +1133,9 @@ namespace SonicTheHedgehog.Modules.Survivors
             skins.Add(metalSkin);
 
             #region Super Form
-            AssetAsyncReferenceManager<Material>.LoadAsset(SkinAddressables.superMetalMaterial).Completed += (x) =>
-            { x.Result.SetHopooMaterial().MetalFresnel().Specular(0.4f, 4f); };
+            AssetAsyncReferenceManager<Material>.LoadAsset(SkinAddressables.superMetalMaterial).WaitForCompletion().SetHopooMaterial().Specular(0.4f, 4f).SetEmission(5f)
+                .FresnelEmission(AssetAsyncReferenceManager<Texture>.LoadAsset(SkinAddressables.superMetalRamp).WaitForCompletion(), 
+                null, 1f, 20f);
             CharacterModel.RendererInfo[] masterySkinSuperRenderer = ArrayUtils.Clone(metalSkinDefParams.rendererInfos);
             masterySkinSuperRenderer[0].defaultMaterialAddress = SkinAddressables.superMetalMaterial;
             Mesh[] masterySkinSuperMeshes = new Mesh[] { metalSkinDefParams.meshReplacements[0].mesh };

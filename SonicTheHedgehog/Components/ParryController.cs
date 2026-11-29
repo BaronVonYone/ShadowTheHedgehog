@@ -1,17 +1,21 @@
-﻿using RoR2.Skills;
+﻿using R2API.Networking;
+using R2API.Networking.Interfaces;
 using RoR2;
+using RoR2.Skills;
+using SonicTheHedgehog.SkillStates;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
-using SonicTheHedgehog.SkillStates;
 
 namespace SonicTheHedgehog.Components
 {
-    public class ParryFollowUpTracker : MonoBehaviour
+    public class ParryController : MonoBehaviour, IOnIncomingDamageServerReceiver
     {
         protected SkillLocator skillLocator;
         protected CharacterBody characterBody;
+
+        public Parry sourceState;
 
         public static SkillDef followUpSkillDef;
 
@@ -23,9 +27,36 @@ namespace SonicTheHedgehog.Components
         
         public void Start()
         {
-            characterBody = GetComponent<CharacterBody>();
             skillLocator = characterBody.skillLocator;
             skillLocator.secondary.onSkillChanged += OnSkillChanged;
+        }
+        private void Awake()
+        {
+            characterBody = GetComponent<CharacterBody>();
+        }
+        public void EnableParry(Parry state)
+        {
+            characterBody.healthComponent.AddOnIncomingDamageServerReceiver(this);
+            sourceState = state;
+        }
+        public void DisableParry()
+        {
+            characterBody.healthComponent.RemoveOnIncomingDamageServerReceiver(this);
+        }
+        public void OnIncomingDamageServer(DamageInfo damageInfo)
+        {
+            if (damageInfo.damage > 0 && (damageInfo.damageType.damageType & DamageType.DoT) == 0UL
+                && (damageInfo.damageType.damageType & DamageType.VoidDeath) == 0UL
+                && (damageInfo.damageType.damageType & DamageType.BypassArmor) == 0UL
+                && (damageInfo.damageType.damageType & DamageType.BypassBlock) == 0UL
+                && (damageInfo.damageType.damageType & DamageType.OutOfBounds) == 0UL
+                && (damageInfo.damageType.damageType & DamageType.FallDamage) == 0UL
+                && (damageInfo.damageType.damageTypeExtended & DamageTypeExtended.DamageField) == 0UL)
+            {
+                damageInfo.rejected = true;
+                sourceState?.OnTakeDamage(damageInfo);
+                new SonicParryHit(characterBody.netId, damageInfo).Send(NetworkDestination.Clients);
+            }
         }
 
         public void FixedUpdate()

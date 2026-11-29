@@ -28,16 +28,14 @@ namespace SonicTheHedgehog.SkillStates.SuperUpgrades
             base.PrepareAttack(ref overlapAttack);
             overlapAttack.forceVector = Vector3.up * 50f;
             overlapAttack.hitEffectPrefab = CyloopManager.GetSuperCyloopHitVFX();
-            overlapAttack.RemoveModdedDamageType(DamageTypes.cyloop);
-            overlapAttack.AddModdedDamageType(DamageTypes.superCyloop);
+            overlapAttack.damageType.attackIdentityIndex = DamageTypes.superCyloopIndex;
         }
         public override void PrepareDoubleAttack(ref OverlapAttack overlapAttack)
         {
             base.PrepareDoubleAttack(ref overlapAttack);
             overlapAttack.hitEffectPrefab = CyloopManager.GetSuperCyloopDoubleHitVFX();
             overlapAttack.damage = StaticValues.superCyloopDoubleDamageCoefficient * characterBody.damage;
-            overlapAttack.RemoveModdedDamageType(DamageTypes.cyloop);
-            overlapAttack.AddModdedDamageType(DamageTypes.superCyloop);
+            overlapAttack.damageType.attackIdentityIndex = DamageTypes.superCyloopIndex;
         }
     }
 }

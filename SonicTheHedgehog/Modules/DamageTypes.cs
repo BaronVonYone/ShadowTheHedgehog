@@ -8,14 +8,42 @@ namespace SonicTheHedgehog.Modules
 {
     public static class DamageTypes
     {
-        public static DamageAPI.ModdedDamageType grandSlamJuggle;
-        public static DamageAPI.ModdedDamageType cyloop;
-        public static DamageAPI.ModdedDamageType superCyloop;
-        public static void Initialize()
+        public static AttackIdentityIndex grandSlamJuggleIndex;
+        public static AttackIdentityIndex cyloopIndex;
+        public static AttackIdentityIndex superCyloopIndex;
+        [DamageMacroMethod(assignToStaticReference = "grandSlamJuggleIndex", index = AttackIdentityIndex.AssignAtRuntime, phase = (DamageMacroPhase.PostDamageCalculation), searchableName = "SonicGrandSlam")]
+        private static void DamageMacroGrandSlam(ref DamageMacroData damageMacroData)
         {
-            grandSlamJuggle = DamageAPI.ReserveDamageType();
-            cyloop = DamageAPI.ReserveDamageType();
-            superCyloop = DamageAPI.ReserveDamageType();
+            if (damageMacroData.victimCharacterBody
+                && !damageMacroData.victimCharacterBody.bodyFlags.HasFlag(CharacterBody.BodyFlags.IgnoreKnockup)
+                && !damageMacroData.victimCharacterBody.bodyFlags.HasFlag(CharacterBody.BodyFlags.Unmovable))
+            {
+                damageMacroData.victimCharacterBody.AddTimedBuff(Buffs.grandSlamJuggleDebuff, 0.6f, 1);
+            }
+        }
+        [DamageMacroMethod(assignToStaticReference = "cyloopIndex", index = AttackIdentityIndex.AssignAtRuntime, phase = (DamageMacroPhase.PostDamageCalculation), searchableName = "SonicCyloop")]
+        private static void DamageMacroCyloop(ref DamageMacroData damageMacroData)
+        {
+            if (Buffs.HasCyloopDebuff(damageMacroData.victimCharacterBody))
+            {
+                Buffs.RemoveCyloop(damageMacroData.victimCharacterBody);
+            }
+            else
+            {
+                damageMacroData.victimCharacterBody.AddTimedBuff(Buffs.cyloopDebuff, StaticValues.cyloopConstrictDuration);
+            }
+        }
+        [DamageMacroMethod(assignToStaticReference = "superCyloopIndex", index = AttackIdentityIndex.AssignAtRuntime, phase = (DamageMacroPhase.PostDamageCalculation), searchableName = "SonicSuperCyloop")]
+        private static void DamageMacroSuperCyloop(ref DamageMacroData damageMacroData)
+        {
+            if (Buffs.HasCyloopDebuff(damageMacroData.victimCharacterBody))
+            {
+                Buffs.RemoveCyloop(damageMacroData.victimCharacterBody);
+            }
+            else
+            {
+                damageMacroData.victimCharacterBody.AddTimedBuff(Buffs.superCyloopDebuff, StaticValues.superCyloopConstrictDuration);
+            }
         }
     }
 }

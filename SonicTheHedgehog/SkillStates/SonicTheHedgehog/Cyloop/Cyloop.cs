@@ -395,7 +395,7 @@ namespace SonicTheHedgehog.SkillStates.Cyloop
             overlapAttack.inflictor = gameObject;
             overlapAttack.damage = StaticValues.cyloopDamageCoefficient * characterBody.damage;
             overlapAttack.damageType = DamageSource.Special;
-            overlapAttack.damageType.AddModdedDamageType(DamageTypes.cyloop);
+            overlapAttack.damageType.attackIdentityIndex = DamageTypes.cyloopIndex;
             overlapAttack.forceVector = Vector3.up * 33f;
             overlapAttack.physForceFlags |= PhysForceFlags.massIsOne | PhysForceFlags.resetVelocity | PhysForceFlags.respectKnockupImmuneFlag;
             overlapAttack.hitEffectPrefab = Modules.Assets.cyloopHitEffect;
@@ -410,7 +410,7 @@ namespace SonicTheHedgehog.SkillStates.Cyloop
             overlapAttack.damage = StaticValues.cyloopDoubleDamageCoefficient * characterBody.damage;
             overlapAttack.procCoefficient = 1.5f;
             overlapAttack.damageType = DamageSource.Special;
-            overlapAttack.damageType.AddModdedDamageType(DamageTypes.cyloop);
+            overlapAttack.damageType.attackIdentityIndex = DamageTypes.cyloopIndex;
             overlapAttack.damageType.AddModdedDamageType(HedgehogUtils.Launch.DamageTypes.launch);
             overlapAttack.forceVector = Vector3.down * cyloopDoublePushForce;
             overlapAttack.hitEffectPrefab = Modules.Assets.cyloopDoubleHitEffect;

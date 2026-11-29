@@ -169,9 +169,9 @@ namespace SonicTheHedgehog.Modules
         public static void CreateSuperSkinMeleeProjectiles()
         {
             superMetalMeleePunchProjectileGhost = new AssetReferenceT<GameObject>("b40ee4b6b2e1e7543a63e8cd55767e1c");
-            AssetAsyncReferenceManager<GameObject>.LoadAsset(superMetalMeleePunchProjectileGhost).Completed += (x) => CreateGhostPrefabWithFade(x.Result, superProjectileMaterial);
+            CreateGhostPrefabWithFade(AssetAsyncReferenceManager<GameObject>.LoadAsset(superMetalMeleePunchProjectileGhost).WaitForCompletion(), superProjectileMaterial);
             superMetalMeleeKickProjectileGhost = new AssetReferenceT<GameObject>("da412dfe504119e4f92125d057f34378");
-            AssetAsyncReferenceManager<GameObject>.LoadAsset(superMetalMeleeKickProjectileGhost).Completed += (x) => CreateGhostPrefabWithFade(x.Result, superProjectileMaterial);
+            CreateGhostPrefabWithFade(AssetAsyncReferenceManager<GameObject>.LoadAsset(superMetalMeleeKickProjectileGhost).WaitForCompletion(), superProjectileMaterial);
         }
 
         private static void CreateSuperSonicAfterimageRain()

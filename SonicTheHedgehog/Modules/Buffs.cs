@@ -82,6 +82,11 @@ namespace SonicTheHedgehog.Modules
         {
             return body.HasBuff(Buffs.cyloopDebuff) || body.HasBuff(Buffs.superCyloopDebuff);
         }
+        public static void RemoveCyloop(CharacterBody target)
+        {
+            target.ClearTimedBuffs(Buffs.cyloopDebuff);
+            target.ClearTimedBuffs(Buffs.superCyloopDebuff);
+        }
 
         // simple helper method
         internal static BuffDef AddNewBuff(string buffName, Sprite buffIcon, Color buffColor, bool canStack, bool isDebuff)

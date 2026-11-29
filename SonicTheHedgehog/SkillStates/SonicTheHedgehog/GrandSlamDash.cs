@@ -251,7 +251,7 @@ namespace SonicTheHedgehog.SkillStates
 
             this.attack = new OverlapAttack();
             this.attack.damageType = this.damageType;
-            this.attack.damageType.AddModdedDamageType(DamageTypes.grandSlamJuggle);
+            this.attack.damageType.attackIdentityIndex = DamageTypes.grandSlamJuggleIndex;
             this.attack.damageType.damageSource = DamageSource.Special;
             this.attack.attacker = base.gameObject;
             this.attack.inflictor = base.gameObject;

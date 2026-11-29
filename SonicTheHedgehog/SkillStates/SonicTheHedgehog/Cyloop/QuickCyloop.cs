@@ -178,7 +178,7 @@ namespace SonicTheHedgehog.SkillStates.Cyloop
             damageInfo.inflictedHurtbox = target;
             damageInfo.damage = StaticValues.cyloopDamageCoefficient * characterBody.damage;
             damageInfo.damageType = DamageSource.Special;
-            damageInfo.damageType.AddModdedDamageType(DamageTypes.cyloop);
+            damageInfo.damageType.attackIdentityIndex = DamageTypes.cyloopIndex;
             damageInfo.force = Vector3.up * 33f;
             damageInfo.physForceFlags |= PhysForceFlags.massIsOne | PhysForceFlags.resetVelocity | PhysForceFlags.respectKnockupImmuneFlag;
             damageInfo.crit = RollCrit();

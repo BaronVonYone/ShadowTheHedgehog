@@ -29,12 +29,14 @@ namespace SonicTheHedgehog.Components
         public void OnReceived()
         {
             if (NetworkServer.active) return;
-            Log.Message("Parry Recieved Client");
             GameObject body = Util.FindNetworkObject(netId);
             if (body)
             {
-                EntityState state = EntityStateMachine.FindByCustomName(body, "Body").state;
-                ((Parry)state).OnTakeDamage(damageInfo);
+                EntityStateMachine bodyState = EntityStateMachine.FindByCustomName(body, "Body");
+                if (bodyState.state is Parry parry)
+                {
+                    parry.OnTakeDamage(damageInfo);
+                }
             }
 
         }

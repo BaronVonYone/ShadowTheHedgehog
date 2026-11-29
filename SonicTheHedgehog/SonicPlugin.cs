@@ -69,7 +69,7 @@ namespace SonicTheHedgehog
         //   this shouldn't even have to be said
         public const string MODUID = "com.ds_gaming.SonicTheHedgehog";
         public const string MODNAME = "SonicTheHedgehog";
-        public const string MODVERSION = "5.0.4";
+        public const string MODVERSION = "5.0.5";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "DS_GAMING";
@@ -122,7 +122,6 @@ namespace SonicTheHedgehog
             Modules.Projectiles.RegisterProjectiles(); // add and register custom projectiles
             Modules.Tokens.AddTokens(); // register name tokens
             //Modules.ItemDisplays.PopulateDisplays();
-            Modules.DamageTypes.Initialize();
 
             NetworkingAPI.RegisterMessageType<SonicParryHit>();
             //NetworkingAPI.RegisterMessageType<ScepterBoostDamage>();
@@ -294,63 +293,16 @@ namespace SonicTheHedgehog
         {
             if (self && NetworkServer.active) // Move parrying to an IOnIncomingDamageServerReceiver?
             {
-                EntityStateMachine stateMachine = EntityStateMachine.FindByCustomName(self.gameObject, "Body");
-                if (stateMachine)
-                {
-                    EntityState state = stateMachine.state;
-                    NetworkIdentity network = self.gameObject.GetComponent<NetworkIdentity>();
-                    if (typeof(Parry).IsAssignableFrom(state.GetType()) && network)
-                    {
-                        ((Parry)state).OnTakeDamage(damage);
-                        new SonicParryHit(network.netId, damage).Send(NetworkDestination.Clients);
-                    }
-                }
                 if (Buffs.HasCyloopDebuff(self.body))
                 {
                     damage.damage *= (1 + StaticValues.cyloopConstrictSkillDamageMultiplier);
                 }
             }
             orig(self, damage);
-            if (NetworkServer.active && !damage.rejected && self && self.body)
-            {
-                if (damage.damageType.HasModdedDamageType(DamageTypes.grandSlamJuggle)
-                && !self.body.bodyFlags.HasFlag(CharacterBody.BodyFlags.IgnoreKnockup)
-                && !self.body.bodyFlags.HasFlag(CharacterBody.BodyFlags.Unmovable))
-                {
-                    self.body.AddTimedBuff(Buffs.grandSlamJuggleDebuff, 0.6f, 1);
-                }
-                if (damage.damageType.HasModdedDamageType(DamageTypes.superCyloop))
-                {
-                    if (Buffs.HasCyloopDebuff(self.body))
-                    {
-                        RemoveCyloop(self.body);
-                    }
-                    else
-                    {
-                        self.body.AddTimedBuff(Buffs.superCyloopDebuff, StaticValues.superCyloopConstrictDuration);
-                    }
-                }
-                else if (damage.damageType.HasModdedDamageType(DamageTypes.cyloop))
-                {
-                    if (Buffs.HasCyloopDebuff(self.body))
-                    {
-                        RemoveCyloop(self.body);
-                    }
-                    else
-                    {
-                        self.body.AddTimedBuff(Buffs.cyloopDebuff, StaticValues.cyloopConstrictDuration);
-                    }
-                }
-            }
-        }
-        public void RemoveCyloop(CharacterBody target)
-        {
-            target.ClearTimedBuffs(Buffs.cyloopDebuff);
-            target.ClearTimedBuffs(Buffs.superCyloopDebuff);
         }
         private void RemoveCyloopWhenLaunched(CharacterBody target, CharacterBody attacker, Vector3 direction, float speed, float damage, float wallCollisionDamage, bool crit, float procCoefficient, float duration, HedgehogUtils.Launch.LaunchProjectileController proj)
         {
-            RemoveCyloop(target);
+            Buffs.RemoveCyloop(target);
         }
         // could also mess with Icharactergravityparameters to get rid of gravity entirely
         private void GrandSlamJuggleAndCyloopFloat(On.RoR2.CharacterMotor.orig_ModifyGravity orig, CharacterMotor self, ref float verticalVelocity, ref float gravity, float deltaTime)

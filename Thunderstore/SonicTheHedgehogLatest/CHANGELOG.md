@@ -1,5 +1,15 @@
 # Changelog
 
+## v5.0.5
+- (Visuals) The Metal skin's super form has been changed to match the design from Memories and Beyond
+
+- (- Nerf) Parry no longer triggers off of "damage fields" such as damaging fog
+- (- Nerf) Parry no longer negates damage that it isn't able to parry, such as DOT damage
+
+- (Internal) ParryFollowUpTracker has been renamed to ParryController. In addition to handling follow ups, it also now handles the parry itself. Should be better for performance doing this instead of an on hook
+- (Internal) ParryController component (formerly ParryFollowUpTracker) now gets added to the body when Parry is first used, so not using Parry means not having the component. Performance?
+- (Internal) Sonic's Grand Slam and Cyloop on-hit effects are now handled by DamageMacro instead of ModdedDamageTypes
+
 ## v5.0.4
 - (Bug Fix) Eclipse Lite with Sonic Boom no longer gives you max barrier. 
 *<br>Eclipse Lite's barrier scales with how many stocks you recharge. Since Sonic Boom is meant to recharge all stocks at once, I just set it to recharge 2 billion stocks. This is a problem when Eclipse Lite sees that and tries to multiply the barrier gain by 2 billion.*

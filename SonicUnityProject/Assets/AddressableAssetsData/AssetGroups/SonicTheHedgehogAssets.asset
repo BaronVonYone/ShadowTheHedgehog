@@ -37,6 +37,10 @@ MonoBehaviour:
     m_Address: Assets/SonicAddressables/Skins/Metal/SuperMetalGrandSlamProjMesh.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
+  - m_GUID: b073851cef5300444ac7a11086460dba
+    m_Address: Assets/SonicAddressables/Skins/Metal/texRampSuperMetalSonic.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 99dbb72ba21eaa641a3a9b42fd6e972a, type: 2}
   m_SchemaSet:

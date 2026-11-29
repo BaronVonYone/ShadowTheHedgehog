@@ -23,13 +23,13 @@ namespace SonicTheHedgehog.SkillStates
         private string muzzleString= "BallHitbox";
         private Vector3 targetVelocity;
 
-        protected ParryFollowUpTracker followUp;
+        protected ParryController followUp;
         public static SkillDef followUpSkillDef;
 
         public override void OnEnter()
         {
             base.OnEnter();
-            this.followUp = base.GetComponent<ParryFollowUpTracker>();
+            this.followUp = base.GetComponent<ParryController>();
             this.endLag = parrySuccess ? baseEndLag / base.characterBody.attackSpeed : baseEndLagFail / base.characterBody.attackSpeed;
             base.characterMotor.disableAirControlUntilCollision = false;
             base.modelLocator.normalizeToFloor = true;
