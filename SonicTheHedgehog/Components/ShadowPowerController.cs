@@ -73,6 +73,8 @@ namespace SonicTheHedgehog.Components
             Transform model = this.body && this.body.modelLocator ? this.body.modelLocator.modelTransform : null;
             Animator animator = model ? model.GetComponentInChildren<Animator>(true) : null;
             if (animator && !animator.GetComponent<ShadowAnimator>()) animator.gameObject.AddComponent<ShadowAnimator>();
+            // Glowing jet-shoe trails while sprinting (Components/ShadowJetTrails.cs)
+            if (model && !model.GetComponentInChildren<ShadowJetTrails>(true)) model.gameObject.AddComponent<ShadowJetTrails>();
         }
 
         private void FixedUpdate()
@@ -122,6 +124,7 @@ namespace SonicTheHedgehog.Components
             {
                 if (Modules.ChaosBlastEffects.chaosModeOverlay) AddOverlay(Modules.ChaosBlastEffects.chaosModeOverlay);
                 else AddOverlay(chaosModeOverlayMaterial);
+                AddChaosFire();
             }
         }
 
@@ -159,8 +162,29 @@ namespace SonicTheHedgehog.Components
             }
         }
 
+        // Red flames licking off the body in Chaos Mode (the game's burn effect, recolored)
+        private BurnEffectController chaosFire;
+
+        private void AddChaosFire()
+        {
+            Transform model = this.body.modelLocator ? this.body.modelLocator.modelTransform : null;
+            BurnEffectController.EffectParams fire = Modules.ChaosBlastEffects.GetChaosModeFire();
+            if (model && fire != null)
+            {
+                this.chaosFire = model.gameObject.AddComponent<BurnEffectController>();
+                this.chaosFire.effectType = fire;
+                this.chaosFire.target = model.gameObject;
+            }
+        }
+
         private void HideGlow()
         {
+            if (this.chaosFire)
+            {
+                Destroy(this.chaosFire);
+                this.chaosFire = null;
+            }
+
             if (this.auraHelper)
             {
                 EffectManager.ReturnToPoolOrDestroyInstance(this.auraHelper, ref this.aura);

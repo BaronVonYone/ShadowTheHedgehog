@@ -58,7 +58,7 @@ namespace SonicTheHedgehog.SkillStates
             base.OnEnter();
             if (!blinkEffect)
             {
-                blinkEffect = ChaosBlastEffects.chaosBlinkEffect ? ChaosBlastEffects.chaosBlinkEffect : Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Huntress/HuntressBlinkEffect.prefab").WaitForCompletion(); // red Chaos flash
+                blinkEffect = ChaosBlastEffects.chaosControlFlash ? ChaosBlastEffects.chaosControlFlash : Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Huntress/HuntressBlinkEffect.prefab").WaitForCompletion(); // orange Chaos Control flash
             }
 
             // Direction: movement keys (relative to the camera, but always level).

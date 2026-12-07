@@ -27,12 +27,31 @@ namespace SonicTheHedgehog.Modules
         public static GameObject chaosBlinkEffect;     // red flash for Chaos Snap / Chaos Control
         public static Material chaosModeOverlay;       // red glow on Shadow's body in Chaos Mode
         public static Color chaosModeGlowColor = new Color(1f, 0.15f, 0.08f, 1f);
+        public static GameObject chaosControlFlash;    // orange flash for the air Chaos Control
+        public static Color chaosControlColor = new Color(0.973f, 0.635f, 0.173f, 1f); // Shadow orange
+        public static Color[] orangeRampColors =
+        {
+            new Color(0f, 0f, 0f, 0f),
+            new Color(0.25f, 0.08f, 0f, 0.6f),
+            new Color(0.85f, 0.4f, 0.05f, 0.9f),
+            new Color(1f, 0.7f, 0.2f, 1f),
+            new Color(1f, 0.95f, 0.75f, 1f),
+        };
+        public static Color homingColor = new Color(1f, 0.1f, 0.05f, 1f); // homing attack launch/hit/trail
+        public static BurnEffectController.EffectParams chaosModeFire;  // red flames on the body in Chaos Mode
 
         private static Texture2D ramp;
+        private static Texture2D orangeRamp;
 
         public static void Create()
         {
-            ramp = MakeRamp();
+            ramp = MakeRamp(rampColors);
+            orangeRamp = MakeRamp(orangeRampColors);
+
+            // Homing attack effects: Sonic's blue -> Shadow's red (same prefabs, recolored in place)
+            HueShift(Assets.homingAttackLaunchEffect, homingColor);
+            HueShift(Assets.homingAttackHitEffect, homingColor);
+            HueShift(Assets.homingAttackTrailEffect, homingColor);
 
             // Red Chaos Snap / Chaos Control flash (the Huntress blink, recolored)
             GameObject blink = Load("RoR2/Base/Huntress/HuntressBlinkEffect.prefab");
@@ -50,6 +69,26 @@ namespace SonicTheHedgehog.Modules
                         prefabEffectComponent = blinkComponent,
                         prefabName = chaosBlinkEffect.name,
                         prefabVfxAttributes = chaosBlinkEffect.GetComponent<VFXAttributes>(),
+                        spawnSoundEventName = ""
+                    });
+                }
+            }
+
+            // Orange Chaos Control flash (air boost teleport)
+            if (blink)
+            {
+                chaosControlFlash = PrefabAPI.InstantiateClone(blink, "ShadowChaosControlFlash", false);
+                Recolor(chaosControlFlash, chaosControlColor, orangeRamp);
+                EffectComponent flashComponent = chaosControlFlash.GetComponent<EffectComponent>();
+                if (flashComponent)
+                {
+                    flashComponent.soundName = "";
+                    Modules.Content.AddEffectDef(new EffectDef
+                    {
+                        prefab = chaosControlFlash,
+                        prefabEffectComponent = flashComponent,
+                        prefabName = chaosControlFlash.name,
+                        prefabVfxAttributes = chaosControlFlash.GetComponent<VFXAttributes>(),
                         spawnSoundEventName = ""
                     });
                 }
@@ -115,7 +154,107 @@ namespace SonicTheHedgehog.Modules
             }
         }
 
-        private static Texture2D MakeRamp()
+        // Red flames for Chaos Mode: the game's burning effect, recolored. Made on first use
+        // because the game sets up BurnEffectController.normalEffect after our content loads.
+        public static BurnEffectController.EffectParams GetChaosModeFire()
+        {
+            if (chaosModeFire == null && BurnEffectController.normalEffect != null)
+            {
+                BurnEffectController.EffectParams normal = BurnEffectController.normalEffect;
+                GameObject fire = null;
+                if (normal.fireEffectPrefab)
+                {
+                    fire = PrefabAPI.InstantiateClone(normal.fireEffectPrefab, "ShadowChaosModeFire", false);
+                    Recolor(fire);
+                }
+                Material overlay = null;
+                if (normal.overlayMaterial)
+                {
+                    overlay = new Material(normal.overlayMaterial);
+                    if (overlay.HasProperty("_TintColor")) overlay.SetColor("_TintColor", mainColor);
+                    if (overlay.HasProperty("_Color")) overlay.SetColor("_Color", mainColor);
+                    if (overlay.HasProperty("_RemapTex")) overlay.SetTexture("_RemapTex", ramp);
+                }
+                chaosModeFire = new BurnEffectController.EffectParams
+                {
+                    fireEffectPrefab = fire,
+                    overlayMaterial = overlay,
+                    startSound = null,
+                    stopSound = null
+                };
+            }
+            return chaosModeFire;
+        }
+
+        // Swap the hue of every particle/light color to 'target', keeping brightness and alpha,
+        // so white stays white, black stays black and blue becomes the target color.
+        public static void HueShift(GameObject effect, Color target)
+        {
+            if (!effect) return;
+            foreach (ParticleSystem ps in effect.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                ParticleSystem.MainModule main = ps.main;
+                main.startColor = Shift(main.startColor, target);
+                ParticleSystem.ColorOverLifetimeModule col = ps.colorOverLifetime;
+                if (col.enabled) col.color = Shift(col.color, target);
+                ParticleSystem.TrailModule trails = ps.trails;
+                if (trails.enabled)
+                {
+                    trails.colorOverLifetime = Shift(trails.colorOverLifetime, target);
+                    trails.colorOverTrail = Shift(trails.colorOverTrail, target);
+                }
+            }
+            foreach (TrailRenderer trail in effect.GetComponentsInChildren<TrailRenderer>(true))
+            {
+                trail.colorGradient = Shift(trail.colorGradient, target);
+            }
+            foreach (Light light in effect.GetComponentsInChildren<Light>(true))
+            {
+                light.color = Shift(light.color, target);
+            }
+        }
+
+        private static Color Shift(Color c, Color target)
+        {
+            Color.RGBToHSV(c, out float h, out float s, out float v);
+            Color.RGBToHSV(target, out float th, out float ts, out float tv);
+            Color result = Color.HSVToRGB(th, Mathf.Clamp01(s * ts), v, true);
+            result.a = c.a;
+            return result;
+        }
+
+        private static Gradient Shift(Gradient g, Color target)
+        {
+            if (g == null) return null;
+            GradientColorKey[] keys = g.colorKeys;
+            for (int i = 0; i < keys.Length; i++) keys[i].color = Shift(keys[i].color, target);
+            Gradient n = new Gradient();
+            n.mode = g.mode;
+            n.SetKeys(keys, g.alphaKeys);
+            return n;
+        }
+
+        private static ParticleSystem.MinMaxGradient Shift(ParticleSystem.MinMaxGradient m, Color target)
+        {
+            switch (m.mode)
+            {
+                case ParticleSystemGradientMode.Color:
+                    return new ParticleSystem.MinMaxGradient(Shift(m.color, target));
+                case ParticleSystemGradientMode.TwoColors:
+                    return new ParticleSystem.MinMaxGradient(Shift(m.colorMin, target), Shift(m.colorMax, target));
+                case ParticleSystemGradientMode.Gradient:
+                    return new ParticleSystem.MinMaxGradient(Shift(m.gradient, target));
+                case ParticleSystemGradientMode.TwoGradients:
+                    return new ParticleSystem.MinMaxGradient(Shift(m.gradientMin, target), Shift(m.gradientMax, target));
+                case ParticleSystemGradientMode.RandomColor:
+                    ParticleSystem.MinMaxGradient r = new ParticleSystem.MinMaxGradient(Shift(m.gradient, target));
+                    r.mode = ParticleSystemGradientMode.RandomColor;
+                    return r;
+            }
+            return m;
+        }
+
+        private static Texture2D MakeRamp(Color[] rampColors)
         {
             Texture2D tex = new Texture2D(256, 8, TextureFormat.RGBA32, false);
             tex.wrapMode = TextureWrapMode.Clamp;
@@ -131,6 +270,11 @@ namespace SonicTheHedgehog.Modules
         }
 
         public static void Recolor(GameObject effect)
+        {
+            Recolor(effect, mainColor, ramp);
+        }
+
+        public static void Recolor(GameObject effect, Color mainColor, Texture2D ramp)
         {
             foreach (ParticleSystem ps in effect.GetComponentsInChildren<ParticleSystem>(true))
             {
