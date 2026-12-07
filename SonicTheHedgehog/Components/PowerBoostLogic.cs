@@ -17,8 +17,29 @@ namespace SonicTheHedgehog.Components
         public bool powerBoosting = false;
 
         // Extra move speed you have from items/buffs (0.5 = +50%), measured while NOT boosting.
-        // Boost gets faster with it: see StaticValues.boostItemSpeedScaling.
+        // The boost meter gets bigger with it: see StaticValues.boostMeterPerItemSpeed.
         public float itemSpeedBonus = 0f;
+
+        public override void CalculateBoostVariables(CharacterBody body)
+        {
+            base.CalculateBoostVariables(body);
+            if (!body) return;
+
+            // Measure speed bonus (stats are final at this point). Skip while boosting so Boost doesn't count itself.
+            if (!body.HasBuff(Buffs.boostBuff) && !body.HasBuff(Buffs.superBoostBuff))
+            {
+                float nakedSpeed = body.baseMoveSpeed + body.levelMoveSpeed * (body.level - 1f);
+                float speed = body.moveSpeed;
+                if (body.isSprinting && body.sprintingSpeedMultiplier > 0f) speed /= body.sprintingSpeedMultiplier;
+                itemSpeedBonus = nakedSpeed > 0f ? Mathf.Max(0f, speed / nakedSpeed - 1f) : 0f;
+            }
+
+            if (NetworkServer.active)
+            {
+                maxBoostMeter += Mathf.Round(100f * itemSpeedBonus * StaticValues.boostMeterPerItemSpeed);
+                NetworkmaxBoostMeter = maxBoostMeter;
+            }
+        }
         private OverlayController powerBoostOverlayController;
 
         private GameObject boostHUD;

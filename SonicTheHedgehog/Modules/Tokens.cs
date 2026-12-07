@@ -148,7 +148,7 @@ namespace SonicTheHedgehog.Modules
 
             LanguageAPI.Add(prefix + "UTILITY_BOOST_NAME", "Boost");
             string boostDescription =
-                $"Spend boost meter to <style=cIsUtility>move {100f * StaticValues.boostListedSpeedCoefficient}% faster</style> than normal, plus <style=cIsUtility>{100f * StaticValues.boostItemSpeedScaling * 0.1f:0.#}%</style> for every <style=cIsUtility>10% movement speed</style> you have from items. In the air, perform <style=cIsUtility>Chaos Control</style>: spend <style=cIsUtility>{100f * SkillStates.ChaosControl.meterCostFraction}%</style> of the boost meter to <style=cIsUtility>teleport</style> and become <style=cIsUtility>invincible</style>. Can be <style=cIsUtility>chained</style> while you have meter. Nearby enemies are <style=cIsDamage>frozen in time</style>.";
+                $"Spend boost meter to <style=cIsUtility>move {100f * StaticValues.boostListedSpeedCoefficient}% faster</style> than normal. The boost meter grows by <style=cIsUtility>{100f * StaticValues.boostMeterPerItemSpeed * 0.1f:0.#}%</style> for every <style=cIsUtility>10% movement speed</style> you have. In the air, perform <style=cIsUtility>Chaos Control</style>: spend <style=cIsUtility>{100f * SkillStates.ChaosControl.meterCostFraction}%</style> of the base boost meter (a bigger meter means more teleports) to <style=cIsUtility>teleport</style> and become <style=cIsUtility>invincible</style>. Can be <style=cIsUtility>chained</style> while you have meter. Nearby enemies are <style=cIsDamage>frozen in time</style>.";
             LanguageAPI.Add(prefix + "UTILITY_BOOST_DESCRIPTION", boostDescription);
 
             #endregion

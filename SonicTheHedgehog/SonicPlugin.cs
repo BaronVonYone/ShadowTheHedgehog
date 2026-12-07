@@ -157,7 +157,6 @@ namespace SonicTheHedgehog
             On.RoR2.CharacterMotor.ModifyGravity += GrandSlamJuggleAndCyloopFloat;
 
             RecalculateStatsAPI.GetStatCoefficients += SonicRecalculateStats;
-            On.RoR2.CharacterBody.RecalculateStats += MeasureItemSpeedForBoost;
 
             On.RoR2.UserProfile.OnLogin += ConfigUnlocks;
 
@@ -243,10 +242,7 @@ namespace SonicTheHedgehog
                 {
                     //stats.baseMoveSpeedAdd += PowerBoostLogic.ShouldPowerBoost(self) ? StaticValues.powerBoostSpeedFlatCoefficient : StaticValues.boostSpeedFlatCoefficient;
                     //stats.moveSpeedMultAdd += PowerBoostLogic.ShouldPowerBoost(self) ? StaticValues.powerBoostSpeedCoefficient : StaticValues.boostSpeedCoefficient;
-                    float boostSpeed = StaticValues.boostListedSpeedCoefficient;
-                    PowerBoostLogic boostLogic = self.GetComponent<PowerBoostLogic>();
-                    if (boostLogic) boostSpeed += boostLogic.itemSpeedBonus * StaticValues.boostItemSpeedScaling;
-                    HedgehogUtils.Boost.BoostLogic.BoostStats(self, stats, boostSpeed);
+                    HedgehogUtils.Boost.BoostLogic.BoostStats(self, stats, StaticValues.boostListedSpeedCoefficient);
                     stats.armorAdd += StaticValues.boostArmor;
                 }
 
@@ -310,21 +306,6 @@ namespace SonicTheHedgehog
                     stats.moveSpeedRootCount += 1;
                 }
             }
-        }
-
-        // After stats are calculated, remember how much faster than "naked" the character is,
-        // so Boost can scale with it. Only measured while not boosting, so Boost doesn't feed itself.
-        private void MeasureItemSpeedForBoost(On.RoR2.CharacterBody.orig_RecalculateStats orig, CharacterBody self)
-        {
-            orig(self);
-            if (!self || self.HasBuff(Buffs.boostBuff) || self.HasBuff(Buffs.superBoostBuff)) return;
-            PowerBoostLogic boostLogic = self.GetComponent<PowerBoostLogic>();
-            if (!boostLogic) return;
-
-            float nakedSpeed = self.baseMoveSpeed + self.levelMoveSpeed * (self.level - 1f);
-            float speed = self.moveSpeed;
-            if (self.isSprinting && self.sprintingSpeedMultiplier > 0f) speed /= self.sprintingSpeedMultiplier;
-            boostLogic.itemSpeedBonus = nakedSpeed > 0f ? Mathf.Max(0f, speed / nakedSpeed - 1f) : 0f;
         }
 
         private void TakeDamage(On.RoR2.HealthComponent.orig_TakeDamageProcess orig, HealthComponent self, DamageInfo damage)

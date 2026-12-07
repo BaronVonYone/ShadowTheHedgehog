@@ -1,6 +1,7 @@
-using EntityStates;
+﻿using EntityStates;
 using RoR2;
 using SonicTheHedgehog.Components;
+using SonicTheHedgehog.Modules;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
@@ -13,7 +14,7 @@ namespace SonicTheHedgehog.SkillStates
     public class ChaosControl : BaseState
     {
         // ---- Values you can tune ----
-        public static float meterCostFraction = 0.2f;  // 20% of the full boost meter per teleport
+        public static float meterCostFraction = 0.2f;  // 20% of the NORMAL boost meter (20 points); a bigger meter means more teleports
         public static float teleportDistance = 15f;
         public static float duration = 0.2f;           // how long the teleport lasts (invincible the whole time)
         public static float freezeRadius = 10f;
@@ -30,7 +31,7 @@ namespace SonicTheHedgehog.SkillStates
         public static bool CanUse(PowerBoostLogic boostLogic, CharacterMotor motor)
         {
             return boostLogic && motor && !motor.isGrounded && boostLogic.boostAvailable
-                && boostLogic.boostMeter >= boostLogic.maxBoostMeter * meterCostFraction;
+                && boostLogic.boostMeter >= StaticValues.baseBoostMeter * meterCostFraction;
         }
 
         public override void OnEnter()
@@ -56,7 +57,7 @@ namespace SonicTheHedgehog.SkillStates
             if (NetworkServer.active)
             {
                 PowerBoostLogic boostLogic = base.GetComponent<PowerBoostLogic>();
-                if (boostLogic) boostLogic.RemoveBoost(boostLogic.maxBoostMeter * meterCostFraction);
+                if (boostLogic) boostLogic.RemoveBoost(StaticValues.baseBoostMeter * meterCostFraction);
                 base.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
                 FreezeNearbyEnemies();
             }
