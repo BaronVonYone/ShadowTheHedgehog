@@ -47,6 +47,10 @@ namespace SonicTheHedgehog.Modules
                     {
                         ((HomingAttack)entityState).target = homingTracker.GetTrackingTarget();
                     }
+                    else if (entityState is ChaosBlink chaosBlink)
+                    {
+                        chaosBlink.target = homingTracker.GetTrackingTarget();
+                    }
                     return entityState;
                 }
                 else
