@@ -44,7 +44,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
 
         protected virtual void InitializeDisplayPrefab()
         {
-            displayPrefab = Modules.Prefabs.CreateDisplayPrefab(prefabBodyName + "Display", bodyPrefab, bodyInfo);
+            displayPrefab = Modules.Prefabs.CreateDisplayPrefab(modelAssetName + "Display", bodyPrefab, bodyInfo);
             displayPrefab.AddComponent<Components.MenuSound>();
         }
         public virtual void InitializeUnlockables()

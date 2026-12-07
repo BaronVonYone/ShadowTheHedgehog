@@ -22,6 +22,8 @@ namespace ShadowTheHedgehog.Modules.Characters
         public virtual CharacterBody prefabCharacterBody { get; set; }
         public virtual CharacterModel prefabCharacterModel { get; set; }
         public string fullBodyName => prefabBodyName + "Body";
+        // Name of the model in the asset bundle ("mdl" + this, and this + "Display"); can differ from the body name
+        public virtual string modelAssetName => prefabBodyName;
 
         public virtual void Initialize()
         {
@@ -47,7 +49,7 @@ namespace ShadowTheHedgehog.Modules.Characters
 
         protected virtual void InitializeCharacterBodyAndModel()
         {
-            bodyPrefab = Modules.Prefabs.CreateBodyPrefab(prefabBodyName + "Body", "mdl" + prefabBodyName, bodyInfo);
+            bodyPrefab = Modules.Prefabs.CreateBodyPrefab(prefabBodyName + "Body", "mdl" + modelAssetName, bodyInfo);
             prefabCharacterBody = bodyPrefab.GetComponent<CharacterBody>();
             InitializeCharacterModel();
         }

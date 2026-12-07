@@ -36,6 +36,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
         //used when building your character using the prefabs you set up in unity
         //don't upload to thunderstore without changing this
         public override string prefabBodyName => "ShadowTheHedgehog";
+        public override string modelAssetName => "SonicTheHedgehog"; // the models in the asset bundle keep Sonic's names
 
         public const string SONIC_THE_HEDGEHOG_PREFIX =
             ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_";
