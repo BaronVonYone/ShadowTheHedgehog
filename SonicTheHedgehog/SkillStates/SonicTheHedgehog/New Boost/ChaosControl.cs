@@ -25,8 +25,9 @@ namespace SonicTheHedgehog.SkillStates
         public static float freezeRadius = 10f;
         public static float freezeDuration = 2f;
         public static float hangVelocity = 4f;               // small upward push at the end so chains don't drop you
-        public static bool keepMomentum = true;        // true: zip flows into an air boost and you keep flying forward. false: stop after the zip
+        public static bool keepMomentum = true;        // true: you keep flying forward after the zip (free). false: stop after the zip
         public static float exitSpeedMultiplier = 1.7f; // forward speed right after the zip, times your move speed (boost is +70%)
+        public static float carryDuration = 0.35f;     // how long that speed is held before normal air control takes over
 
         private static GameObject blinkEffect;
 
@@ -113,13 +114,12 @@ namespace SonicTheHedgehog.SkillStates
             {
                 if (base.characterDirection) base.characterDirection.forward = this.direction;
 
-                // Keep the momentum: come out of the zip still flying forward, straight into an air boost
-                // (like holding boost in the air). Release Left Alt to stop boosting, press again to chain.
-                GenericSkill utility = base.skillLocator ? base.skillLocator.utility : null;
-                if (keepMomentum && utility && utility.skillDef)
+                // Keep the momentum: come out of the zip still flying forward. This costs no extra boost
+                // (the zip already paid); after a short carry, normal air movement takes over and you keep your speed.
+                if (keepMomentum)
                 {
                     base.characterMotor.velocity = this.direction * (base.moveSpeedStat * exitSpeedMultiplier) + Vector3.up * hangVelocity;
-                    this.outer.SetNextState(HedgehogUtils.Boost.SkillDefs.BoostSkillDef.InstantiateAirBoost(utility, utility.skillDef.activationState));
+                    this.outer.SetNextState(new ChaosControlCarry { direction = this.direction });
                 }
                 else
                 {
@@ -169,6 +169,63 @@ namespace SonicTheHedgehog.SkillStates
         public override InterruptPriority GetMinimumInterruptPriority()
         {
             return InterruptPriority.PrioritySkill;
+        }
+    }
+
+    // Short free "carry" after an air Chaos Control: holds your forward speed so you don't stop dead.
+    // Uses no boost meter. Any skill (another Chaos Control, homing attack, etc.) can cancel it right away.
+    public class ChaosControlCarry : GenericCharacterMain
+    {
+        public Vector3 direction;
+        private float carrySpeed;
+
+        public override void OnEnter()
+        {
+            base.OnEnter();
+            Vector3 flat = base.characterMotor ? base.characterMotor.velocity : Vector3.zero;
+            flat.y = 0f;
+            this.carrySpeed = flat.magnitude;
+        }
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            if (!base.isAuthority || !base.characterMotor) return;
+
+            if (base.isGrounded || base.fixedAge >= ChaosControl.carryDuration)
+            {
+                this.outer.SetNextStateToMain();
+                return;
+            }
+
+            // Steer a little with the movement keys, but keep the speed
+            Vector3 wanted = base.inputBank ? base.inputBank.moveVector : Vector3.zero;
+            wanted.y = 0f;
+            if (wanted.sqrMagnitude > 0.01f)
+            {
+                this.direction = Vector3.RotateTowards(this.direction, wanted.normalized, 4f * Time.fixedDeltaTime, 0f);
+            }
+            Vector3 v = base.characterMotor.velocity;
+            Vector3 horizontal = this.direction * this.carrySpeed;
+            base.characterMotor.velocity = new Vector3(horizontal.x, Mathf.Max(v.y, -5f), horizontal.z);
+            if (base.characterDirection) base.characterDirection.forward = this.direction;
+        }
+
+        public override void OnSerialize(UnityEngine.Networking.NetworkWriter writer)
+        {
+            base.OnSerialize(writer);
+            writer.Write(this.direction);
+        }
+
+        public override void OnDeserialize(UnityEngine.Networking.NetworkReader reader)
+        {
+            base.OnDeserialize(reader);
+            this.direction = reader.ReadVector3();
+        }
+
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            return InterruptPriority.Any;
         }
     }
 }
