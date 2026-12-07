@@ -1,4 +1,4 @@
-using EntityStates;
+﻿using EntityStates;
 using RoR2;
 using SonicTheHedgehog.Components;
 using SonicTheHedgehog.Modules;
@@ -19,6 +19,7 @@ namespace SonicTheHedgehog.SkillStates
         public static float baseEndLag = 0.1f;        // short pause after reappearing before you can attack
         public static float noTargetBlinkDistance = 12f;
         public static float distanceBehindTarget = 1.5f; // gap between you and the enemy's back (added to its size)
+        public static float heightAboveTarget = 2f;      // appear this high above the enemy, so you can chain in the air
         public static float damageCoefficient = StaticValues.homingAttackDamageCoefficient; // 600% damage, same as Sonic's homing attack
         public static float strikeRadius = 4f;         // enemies this close to the target are hit too
         public static float strikeForce = 300f;        // knockback, pushes the enemy away from you
@@ -147,7 +148,14 @@ namespace SonicTheHedgehog.SkillStates
                 {
                     distance = Mathf.Max(0f, wallHit.distance - 0.3f);
                 }
-                return targetPos + behindDir * distance + Vector3.up * 0.3f;
+                Vector3 behind = targetPos + behindDir * distance;
+                // Go up, but not into a ceiling
+                float up = heightAboveTarget;
+                if (Physics.SphereCast(behind, radius, Vector3.up, out RaycastHit ceilingHit, up, LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
+                {
+                    up = Mathf.Max(0f, ceilingHit.distance - 0.3f);
+                }
+                return behind + Vector3.up * up;
             }
 
             Vector3 toWanted = this.blinkDirection * noTargetBlinkDistance;

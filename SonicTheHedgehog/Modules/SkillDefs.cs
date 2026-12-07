@@ -74,6 +74,25 @@ namespace SonicTheHedgehog.Modules
             }
         }
 
+        // Boost that turns into Chaos Control when used in the air (and there's enough meter)
+        public class ShadowBoostSkillDef : HedgehogUtils.Boost.SkillDefs.BoostSkillDef
+        {
+            public override EntityState InstantiateNextState([NotNull] GenericSkill skillSlot)
+            {
+                CharacterBody body = skillSlot.characterBody;
+                if (body && body.characterMotor)
+                {
+                    ICharacterFlightParameterProvider flight = skillSlot.GetComponent<ICharacterFlightParameterProvider>();
+                    bool flying = flight != null && flight.isFlying;
+                    if (!flying && ChaosControl.CanUse(skillSlot.GetComponent<PowerBoostLogic>(), body.characterMotor))
+                    {
+                        return new ChaosControl();
+                    }
+                }
+                return base.InstantiateNextState(skillSlot);
+            }
+        }
+
         public class RequiresFormMeleeSkillDef : MeleeSkillDef, IRequiresFormSkillDef
         {
             public FormDef requiredForm { get; set; }

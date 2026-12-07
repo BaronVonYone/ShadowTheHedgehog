@@ -35,7 +35,7 @@ namespace SonicTheHedgehog.Modules
             // The limiter gauge: its stack count (0-100) is the gauge, shown as the number on the icon
             limiterGaugeBuff = AddNewBuff("bdShadowLimiterGauge",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/FullCrit").iconSprite,
-                new Color(0.6f, 0.6f, 0.6f), true, false);
+                new Color(0.6f, 0.6f, 0.6f), true, false, true); // hidden: shown as the gauge bar instead
             limiterExhaustedDebuff = AddNewBuff("bdShadowLimiterExhausted",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Slow50").iconSprite,
                 new Color(0.4f, 0.4f, 0.4f), false, true);

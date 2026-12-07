@@ -85,7 +85,7 @@ namespace SonicTheHedgehog.SkillStates
             if (base.fixedAge >= duration)
             {
                 base.characterMotor.velocity = Vector3.up * hangVelocity;
-                this.outer.SetNextState(new BoostIdle());
+                this.outer.SetNextStateToMain(); // back to normal; press Left Alt again in the air to chain
             }
         }
 

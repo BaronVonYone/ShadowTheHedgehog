@@ -128,13 +128,13 @@ namespace SonicTheHedgehog.Modules
             simple.updateAfterFiring = true;
             if (!chaosSpearPrefab.GetComponent<ProjectileTargetComponent>()) chaosSpearPrefab.AddComponent<ProjectileTargetComponent>();
             ProjectileSphereTargetFinder finder = chaosSpearPrefab.AddComponent<ProjectileSphereTargetFinder>();
-            finder.lookRange = 12f;
+            finder.lookRange = 60f;
             finder.targetSearchInterval = 0.1f;
             finder.onlySearchIfNoTarget = true;
             finder.allowTargetLoss = false;
             finder.testLoS = true;
             ProjectileSteerTowardTarget steer = chaosSpearPrefab.AddComponent<ProjectileSteerTowardTarget>();
-            steer.rotationSpeed = 540f;
+            steer.rotationSpeed = 600f; // degrees per second: higher = tighter turns
 
             // Placeholder look: reuses the Sonic Boom visual. Swap "SonicBoomGhost" for your own spear ghost from the asset bundle.
             ProjectileController controller = chaosSpearPrefab.GetComponent<ProjectileController>();
@@ -161,7 +161,14 @@ namespace SonicTheHedgehog.Modules
             }
 
             ProjectileSimple simple = chaosSpearPiercePrefab.GetComponent<ProjectileSimple>();
-            if (simple) simple.lifetime = 1.5f;
+            if (simple)
+            {
+                simple.lifetime = 1.5f;
+                simple.updateAfterFiring = true;
+            }
+            if (!chaosSpearPiercePrefab.GetComponent<ProjectileTargetComponent>()) chaosSpearPiercePrefab.AddComponent<ProjectileTargetComponent>();
+            ProjectileSteerTowardTarget steer = chaosSpearPiercePrefab.AddComponent<ProjectileSteerTowardTarget>();
+            steer.rotationSpeed = 600f;
 
             ProjectileController controller = chaosSpearPiercePrefab.GetComponent<ProjectileController>();
             controller.ghostPrefabAddress = null;

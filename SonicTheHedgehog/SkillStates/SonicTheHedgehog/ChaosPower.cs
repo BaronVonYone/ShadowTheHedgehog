@@ -22,7 +22,7 @@ namespace SonicTheHedgehog.SkillStates
 
         public static float chaosModeDuration = 10f;
 
-        public static float chaosControlDuration = 6f;
+        public static float chaosControlDuration = 7f;
         public static float chaosControlRange = 100f;
         public static float projectileSlowMultiplier = 0.2f;   // projectiles already in the air fly at 20% speed
 
@@ -55,6 +55,7 @@ namespace SonicTheHedgehog.SkillStates
             base.FixedUpdate();
             if (base.characterMotor && base.inputBank) base.characterMotor.moveDirection = base.inputBank.moveVector * holdMoveSpeedMultiplier; // walk slowly while holding
             base.characterBody.isSprinting = false;
+            ChaosSpear.Hover(base.characterMotor);
 
             if (!this.reachedControl && base.fixedAge >= this.controlHoldTime)
             {
@@ -199,6 +200,7 @@ namespace SonicTheHedgehog.SkillStates
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+            ChaosSpear.Hover(base.characterMotor);
             if (base.isAuthority && base.fixedAge >= duration) this.outer.SetNextStateToMain();
         }
 

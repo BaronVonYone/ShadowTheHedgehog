@@ -23,6 +23,7 @@ namespace SonicTheHedgehog.SkillStates
         public static float targetRange = 60f;
         public static float targetConeAngle = 45f;          // enemies within this angle of your aim can be picked
         public static float spreadWithoutTarget = 4f;       // random spread (degrees) when there's nothing to aim at
+        public static float launchSpread = 25f;             // spears leave in a fan this wide, then curve onto their target
         public static float projectileSpeed = 140f;
         public static float force = 100f;
         public static float movementWhileCharging = 0.5f;   // move speed multiplier while charging
@@ -54,6 +55,7 @@ namespace SonicTheHedgehog.SkillStates
         {
             base.FixedUpdate();
             base.characterBody.SetAimTimer(2f);
+            Hover(base.characterMotor);
 
             if (!this.firing)
             {
@@ -134,13 +136,16 @@ namespace SonicTheHedgehog.SkillStates
             Ray aimRay = base.GetAimRay();
             Vector3 origin = aimRay.origin;
             Vector3 direction;
+            GameObject targetObject = null;
 
             // Drop targets that died mid-stream
             this.targets.RemoveAll(h => !h || !h.healthComponent || !h.healthComponent.alive);
             if (this.targets.Count > 0)
             {
                 HurtBox target = this.targets[index % this.targets.Count];
-                direction = (target.transform.position - origin).normalized;
+                targetObject = target.gameObject;
+                // Leave in a fan around the target direction; the spear then curves onto the target
+                direction = Util.ApplySpread((target.transform.position - origin).normalized, launchSpread * 0.3f, launchSpread, 1f, 1f);
             }
             else
             {
@@ -148,8 +153,27 @@ namespace SonicTheHedgehog.SkillStates
             }
 
             base.characterBody.AddSpreadBloom(0.3f);
-            ProjectileManager.instance.FireProjectile(this.limitersOff ? Projectiles.chaosSpearPiercePrefab : Projectiles.chaosSpearPrefab, origin, Util.QuaternionSafeLookRotation(direction), base.gameObject,
-                damagePerSpear[this.level - 1] * this.damageStat, force, base.RollCrit(), DamageColorIndex.Default, null, projectileSpeed);
+            ProjectileManager.instance.FireProjectile(new FireProjectileInfo
+            {
+                projectilePrefab = this.limitersOff ? Projectiles.chaosSpearPiercePrefab : Projectiles.chaosSpearPrefab,
+                position = origin,
+                rotation = Util.QuaternionSafeLookRotation(direction),
+                owner = base.gameObject,
+                target = targetObject, // locks the spear onto this enemy
+                damage = damagePerSpear[this.level - 1] * this.damageStat,
+                force = force,
+                crit = base.RollCrit(),
+                speedOverride = projectileSpeed,
+            });
+        }
+
+        // In the air: stop falling while charging and throwing (you can still drift sideways)
+        public static void Hover(CharacterMotor motor)
+        {
+            if (motor && !motor.isGrounded && motor.velocity.y < 0f)
+            {
+                motor.velocity = new Vector3(motor.velocity.x, 0f, motor.velocity.z);
+            }
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

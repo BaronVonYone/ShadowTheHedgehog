@@ -158,6 +158,7 @@ namespace SonicTheHedgehog
 
             RecalculateStatsAPI.GetStatCoefficients += SonicRecalculateStats;
             GlobalEventManager.onServerDamageDealt += ChaosEnergyOnHit;
+            LimiterGaugeHUD.Hook();
             GlobalEventManager.onCharacterDeathGlobal += ChaosEnergyOnKill;
 
             On.RoR2.UserProfile.OnLogin += ConfigUnlocks;

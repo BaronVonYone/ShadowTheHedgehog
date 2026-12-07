@@ -753,7 +753,7 @@ namespace SonicTheHedgehog.Modules.Survivors
 
             #region New Utility
 
-            boostSkillDef = HedgehogUtils.Boost.SkillDefs.CreateBoostSkillDef<HedgehogUtils.Boost.SkillDefs.BoostSkillDef>(
+            boostSkillDef = HedgehogUtils.Boost.SkillDefs.CreateBoostSkillDef<SkillDefs.ShadowBoostSkillDef>(
                 prefix + "_SONIC_THE_HEDGEHOG_BODY_UTILITY_BOOST_NAME",
                 prefix + "_SONIC_THE_HEDGEHOG_BODY_UTILITY_BOOST_DESCRIPTION",
                 Assets.mainAssetBundle.LoadAsset<Sprite>("texBoostIcon"),
