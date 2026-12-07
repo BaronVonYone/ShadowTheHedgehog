@@ -6,13 +6,13 @@ using System;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.UI;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.SkillStates;
 using BepInEx.Configuration;
 using HedgehogUtils.Boost;
 using static HedgehogUtils.Boost.SkillDefs;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     public class PowerBoostHUD : MonoBehaviour
     {

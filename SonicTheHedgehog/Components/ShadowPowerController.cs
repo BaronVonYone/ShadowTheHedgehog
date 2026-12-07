@@ -1,11 +1,11 @@
 ﻿using EntityStates;
 using RoR2;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.SkillStates;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     // Limiter gauge + Limiter Release on its own key (default X, set in the config / Risk of Options).
     // The gauge (0-100) fills from damage you deal and is shown as the number on the gauge buff icon.

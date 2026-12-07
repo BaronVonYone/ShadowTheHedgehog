@@ -2,13 +2,13 @@
 using R2API.Networking.Interfaces;
 using RoR2;
 using RoR2.Skills;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.SkillStates;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     public class ParryController : MonoBehaviour, IOnIncomingDamageServerReceiver
     {

@@ -2,10 +2,10 @@
 using RoR2;
 using System.Collections.Generic;
 using UnityEngine;
-using SonicTheHedgehog.Modules.Characters;
-using SonicTheHedgehog.Components;
+using ShadowTheHedgehog.Modules.Characters;
+using ShadowTheHedgehog.Components;
 
-namespace SonicTheHedgehog.Modules {
+namespace ShadowTheHedgehog.Modules {
     // module for creating body prefabs and whatnot
     // recommended to simply avoid touching this unless you REALLY need to
     // oh boy do I need to

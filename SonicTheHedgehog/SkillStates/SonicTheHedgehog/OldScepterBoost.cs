@@ -1,13 +1,13 @@
 ﻿using R2API.Networking.Interfaces;
 using R2API.Networking;
 using RoR2;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.SkillStates
+namespace ShadowTheHedgehog.SkillStates
 {
     public class OldScepterBoost : OldBoost
     {

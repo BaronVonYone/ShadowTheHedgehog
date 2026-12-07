@@ -7,7 +7,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     public class SuperGrandSlamProjectileMeshReplacer : MonoBehaviour
     {

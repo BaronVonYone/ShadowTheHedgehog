@@ -1,11 +1,11 @@
 using EntityStates;
 using RoR2;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.SkillStates
+namespace ShadowTheHedgehog.SkillStates
 {
     // X with at least 25% gauge: take the limiters off.
     // Shadow plays his inhibitor-ring removal (invincible while it plays), then the limiters are off:

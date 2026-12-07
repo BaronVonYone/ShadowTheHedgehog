@@ -8,7 +8,7 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Jobs;
 
-namespace SonicTheHedgehog.SkillStates.Cyloop
+namespace ShadowTheHedgehog.SkillStates.Cyloop
 {
     public struct CyloopIntersectionJob : IJobParallelFor
     {

@@ -4,8 +4,8 @@ using EntityStates;
 using HedgehogUtils.Voicelines;
 using R2API;
 using RoR2;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.Modules.Survivors;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,7 +14,7 @@ using UnityEngine;
 using UnityEngine.Networking;
 using static RoR2.OverlapAttack;
 
-namespace SonicTheHedgehog.SkillStates.Cyloop
+namespace ShadowTheHedgehog.SkillStates.Cyloop
 {
     public class QuickCyloop : BaseSkillState
     {
@@ -32,7 +32,7 @@ namespace SonicTheHedgehog.SkillStates.Cyloop
         private const float distancePerLinePoint = 0.3f;
 
         public CyloopVFX cyloopVFX;
-        public virtual Color cyloopTrailColor { get { return SonicTheHedgehogCharacter.sonicColor2; } }
+        public virtual Color cyloopTrailColor { get { return ShadowTheHedgehogCharacter.sonicColor2; } }
         public virtual Color cyloopTrailSpawningColor { get { return new Color(1f, 0f, 0.88f); } }
         public virtual Color cyloopTrailIntersectColor { get { return new Color(1f, 0.3f, 0.7f); } }
         public virtual float cyloopTrailSizeMultiplier { get { return 1f; } }

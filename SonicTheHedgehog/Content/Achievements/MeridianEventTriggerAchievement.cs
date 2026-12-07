@@ -1,23 +1,23 @@
 ﻿using RoR2.Achievements;
 using RoR2;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.SkillStates;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using SonicTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.Modules.Survivors;
 
-namespace SonicTheHedgehog.Modules.Achievements
+namespace ShadowTheHedgehog.Modules.Achievements
 {
     //automatically creates language tokens "ACHIEVMENT_{identifier.ToUpper()}_NAME" and "ACHIEVMENT_{identifier.ToUpper()}_DESCRIPTION" 
     [RegisterAchievement(identifier, unlockableIdentifier, null, 5U, typeof(SonicMeridianEventTriggerServerAchievement))]
     public class SonicMeridianEventTriggerAchievement : BaseAchievement
     {
-        public const string identifier = SonicTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "MERIDIANACHIEVEMENT";
-        public const string unlockableIdentifier = SonicTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "MERIDIANUNLOCKABLE";
+        public const string identifier = ShadowTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "MERIDIANACHIEVEMENT";
+        public const string unlockableIdentifier = ShadowTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "MERIDIANUNLOCKABLE";
 
         public override BodyIndex LookUpRequiredBodyIndex()
         {
-            return BodyCatalog.FindBodyIndex("SonicTheHedgehog");
+            return BodyCatalog.FindBodyIndex("ShadowTheHedgehog");
         }
 
         public override void OnBodyRequirementMet()

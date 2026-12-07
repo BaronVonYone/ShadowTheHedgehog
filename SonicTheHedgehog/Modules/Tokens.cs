@@ -1,6 +1,6 @@
 ﻿using R2API;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules.Achievements;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules.Achievements;
 using System;
 using System.Drawing;
 using System.Text;
@@ -8,15 +8,15 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     internal static class Tokens
     {
         internal static void AddTokens()
         {
-            #region SonicTheHedgehog
+            #region ShadowTheHedgehog
 
-            string prefix = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_";
+            string prefix = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_";
 
             string desc =
                 "Sonic is a fast melee fighter who specializes in movement and single target damage.<color=#CCD3E0>" +
@@ -45,9 +45,9 @@ namespace SonicTheHedgehog.Modules
             //..and so he vanished, finishing his last run.
             //..and so he vanished, as quickly as he arrived.
 
-            LanguageAPI.Add(prefix + "NAME", "Sonic");
+            LanguageAPI.Add(prefix + "NAME", "Shadow");
             LanguageAPI.Add(prefix + "DESCRIPTION", desc);
-            LanguageAPI.Add(prefix + "SUBTITLE", "Fastest Thing Alive");
+            LanguageAPI.Add(prefix + "SUBTITLE", "The Ultimate Life Form");
 
             LanguageAPI.Add(prefix + "LORE", "<style=cMono>UES Planetary Observation Network Logs\nVessel: Contact Light</style>\n\n>Welcome captain. Please enter log id…\n>082303\n\n[LOG 082303]\nSummation: Third observation of unknown organic entity 072391 by PON Control AI.\n[07:32:15:76] - [Satellite M2Y]: high speed mass detected in atmosphere; Rallypoint Epsilon potentially within initial estimated trajectory; issuing intercontinental bombardment warning to Epsilon; time to impact <9.35 seconds.\r\n[07:32:23:22] - [Satellite M2Y]: Trajectory has abruptly shifted 86.7 degrees at speeds exceeding atmospheric re-entry levels; rescinding warning and requesting additional observation; potential enemy aircraft.\n[07:32:34:62] - [Satellite T3I]: Target is moving less than 20 feet above sea level; speed exceeds 19,300 mph.\n[07:32:38:17] - [PON Control]: 072391 suspected; initiating capture protocol; observation drones S2, S6 and BR to convene at attached waypoint; observation drones T2, K3 and AC to pursue and direct target toward waypoint.\n[07:32:38:23] - [Drones AC/BR/K3/S2/S6/T2]: Orders received; moving out.\n[07:33:14:33] - [Drone T2]: Visual established; confirmed 072391; target traveling across the northern ocean’s surface; appears to be running on the water; assuming high-speed formation with K3 and AC; pursuing.\n[07:33:27:86] - [Drone T2]: Target’s speed exceeds onboard thrusters; target approaching limit of camera range.\n[07:33:29:02] - [PON Control]: Override 767 issued; continue pursuit.\n[07:33:31:07] - [Drones AC/K3/T2]: Overclocking thrusters; speed exceeding 19,500 mph.\n[07:33:34:21] - [Drones AC/K3/T2] : WARNING; thrusters overheating - explosion imminent.\n[07:33:40:87] - [Drone T2]: Re-established visual; target appears to be running backwards; target appears to be winking at this unit.\n[07:33:44:43] - [Drone T2]: Massive increase to target’s speed; target exceeding camera range; shockwave incoming. \n[07:33:45:14] - [Drones AC/K3/T2]: WARNING thrusters’ structural integrity compromised; internal combustion detected; losing altitude.\n[07:33:46:14] - [Drones AC/K3/T2]: WARNING waterlogging detected; systems failing.\n[07:33:47:01] -  [AC/K3/T2 LOST]\n[07:33:49:65] - [PON Control]: Target approaching intercept point; speed exceeding 20,000 mph; drones prepare stun field.\n[07:33:51:01] - [Drones BR/S2/S6]: Stun emitters deployed; ready to fire.\n[07:33:53:13] - [PON Control]: Massive increase to target’s speed; tracking lost; estimated time to intercept point <2 seconds; fire stun field.\n[07:33:54:01] - [Drones BR/S2/S6]: ERROR: Stun emitters missing.\n[07:33:55:23] -  [Drone S2] Audio parsed: \"You’re.\"\n[07:33:55:25] -  [S2 LOST]\n[07:33:56:37] -  [Drone BR] Audio parsed: \"Too.\"\n[07:33:56:40] -  [BR LOST]\n[07:33:57:33] -  [Drone S6] Audio parsed: \"Slow.\"\n[07:33:57:36] -  [S6 LOST]\n[07:34:01:02] -  [TARGET LOST]\n\n<style=cMono>[END LOG]</style>\n\n>Officer commentary appended to case file: \"He’s definitely messing with us.\"");
             //lore idea: something about ancients getting scooped up by providence before their planet got blown up, drew chaos emeralds to ror planet
@@ -184,7 +184,7 @@ namespace SonicTheHedgehog.Modules
             LanguageAPI.Add(prefix + "PASSIVE_NAME", "Momentum & Chaos Energy");
             LanguageAPI.Add(prefix + "PASSIVE_DESCRIPTION",
                 "<style=cIsUtility>Momentum</style>: build up speed running downhill, lose speed running uphill. " +
-                $"\n<style=cIsUtility>Chaos Energy</style>: hitting enemies restores <style=cIsUtility>{SonicTheHedgehogPlugin.chaosEnergyPerHit}</style> boost meter, kills restore <style=cIsUtility>{SonicTheHedgehogPlugin.chaosEnergyPerKill}</style>. " +
+                $"\n<style=cIsUtility>Chaos Energy</style>: hitting enemies restores <style=cIsUtility>{ShadowTheHedgehogPlugin.chaosEnergyPerHit}</style> boost meter, kills restore <style=cIsUtility>{ShadowTheHedgehogPlugin.chaosEnergyPerKill}</style>. " +
                 $"\n<style=cIsDamage>Limiter Gauge</style>: fills as you deal damage. <style=cIsDamage>Limiter Release</style> <style=cStack>(X key, from {Components.ShadowPowerController.minGaugeToActivate}% gauge)</style>: gain the <style=cIsDamage>Chaos Mode</style> buffs, an <style=cIsUtility>infinite boost meter</style> and stronger skills while the gauge drains {Components.ShadowPowerController.gaugeDrainPerSecond}% per second: longer blink range, faster charging <style=cIsDamage>piercing</style> Chaos Spears, quicker and free full-power Chaos Blast. Press X again to turn back and release what's left as a shockwave of up to <style=cIsDamage>{SkillStates.LimiterEnd.maxDamage * 100f}% damage</style>. Burn it out and you are <style=cIsHealth>exhausted</style> for {Components.ShadowPowerController.exhaustedDuration}s.");
             LanguageAPI.Add(prefix + "SPECIAL_CHAOS_POWER_NAME", "Chaos Power");
             LanguageAPI.Add(prefix + "SPECIAL_CHAOS_POWER_DESCRIPTION",
@@ -233,9 +233,9 @@ namespace SonicTheHedgehog.Modules
 
             #region Achievements
 
-            LanguageAPI.Add("ACHIEVEMENT_" + SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICMASTERYUNLOCKABLE_NAME", 
+            LanguageAPI.Add("ACHIEVEMENT_" + ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICMASTERYUNLOCKABLE_NAME", 
                 "Sonic: Mastery");
-            LanguageAPI.Add("ACHIEVEMENT_" + SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICMASTERYUNLOCKABLE_DESCRIPTION",
+            LanguageAPI.Add("ACHIEVEMENT_" + ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICMASTERYUNLOCKABLE_DESCRIPTION",
                 "As Sonic, beat the game or obliterate on Monsoon.");
 
             LanguageAPI.Add("ACHIEVEMENT_" + SonicGrandMasteryAchievement.identifier + "_NAME",
@@ -273,9 +273,9 @@ namespace SonicTheHedgehog.Modules
             LanguageAPI.Add("ACHIEVEMENT_" + SonicClearChampRushAchievement.identifier + "_DESCRIPTION",
                 "As Sonic, complete Soulbound Threshold before the 4th Teleporter event.");
 
-            LanguageAPI.Add("ACHIEVEMENT_" + SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE_NAME",
+            LanguageAPI.Add("ACHIEVEMENT_" + ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE_NAME",
                 "Sonic: Spinning Upside Down");
-            LanguageAPI.Add("ACHIEVEMENT_" + SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE_DESCRIPTION",
+            LanguageAPI.Add("ACHIEVEMENT_" + ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE_DESCRIPTION",
                 $"As Sonic, hit {Achievements.SonicHomingAttackAirborneAchievement.countRequired} different enemies with the homing attack without touching the ground.");
 
             /*LanguageAPI.Add("ACHIEVEMENT_" + SonicDieAchievement.identifier + "_NAME",

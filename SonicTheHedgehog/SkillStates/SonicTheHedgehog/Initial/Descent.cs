@@ -3,7 +3,7 @@ using HedgehogUtils.Voicelines;
 using RoR2;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.SkillStates.Initial
+namespace ShadowTheHedgehog.SkillStates.Initial
 {
     public class Descent : BaseState
     {

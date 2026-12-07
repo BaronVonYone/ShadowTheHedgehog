@@ -4,12 +4,12 @@ using RoR2.Audio;
 using System;
 using UnityEngine;
 using UnityEngine.Networking;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
 using HedgehogUtils.Emotes;
-using SonicTheHedgehog.SkillStates.Emotes;
+using ShadowTheHedgehog.SkillStates.Emotes;
 
-namespace SonicTheHedgehog.SkillStates
+namespace ShadowTheHedgehog.SkillStates
 {
     public class SonicEntityState : GenericMainWithIdleEmote
     {

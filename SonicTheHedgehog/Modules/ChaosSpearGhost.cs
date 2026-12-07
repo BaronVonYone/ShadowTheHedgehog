@@ -3,7 +3,7 @@ using RoR2;
 using RoR2.Projectile;
 using UnityEngine;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     // Builds the Chaos Spear look in code from the game's own glow material:
     // a bright stretched core, a fading trail, flickering energy sparks and a light.

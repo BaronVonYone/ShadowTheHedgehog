@@ -1,6 +1,6 @@
 ﻿using RoR2;
 using RoR2.Achievements;
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     public abstract class BaseMasteryUnlockable : BaseAchievement
     {

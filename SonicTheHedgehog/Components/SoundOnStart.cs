@@ -4,7 +4,7 @@ using RoR2.Audio;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     public class SoundOnStart : MonoBehaviour
     {

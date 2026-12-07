@@ -1,13 +1,13 @@
 ﻿using R2API;
 using RoR2;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-namespace SonicTheHedgehog.SkillStates
+namespace ShadowTheHedgehog.SkillStates
 {
     public class ScepterBoostBase : HedgehogUtils.Boost.EntityStates.Boost
     {

@@ -1,9 +1,9 @@
 ﻿using EntityStates;
 using R2API;
 using RoR2;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.Modules.Characters;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.Modules.Characters;
 using System;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -11,7 +11,7 @@ using UnityEngine.Networking.Match;
 using UnityEngine.UIElements.Experimental;
 
 // This shit is spaghetti. It is also DEPRECATED. See the New Boost folder for the up to date and significantly less spaghetti versions of the Boost entity states 
-namespace SonicTheHedgehog.SkillStates
+namespace ShadowTheHedgehog.SkillStates
 {
     public class OldBoost : GenericCharacterMain
     {

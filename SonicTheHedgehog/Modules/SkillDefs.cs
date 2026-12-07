@@ -4,16 +4,16 @@ using HedgehogUtils.Forms;
 using JetBrains.Annotations;
 using RoR2;
 using RoR2.Skills;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.SkillStates;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using static HedgehogUtils.Forms.SkillDefs;
-using static SonicTheHedgehog.Modules.SkillDefs;
+using static ShadowTheHedgehog.Modules.SkillDefs;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     public class SkillDefs
     {

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     internal static class Materials
     {

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     internal static class Helpers
     {

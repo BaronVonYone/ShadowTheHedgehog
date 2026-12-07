@@ -5,10 +5,10 @@ using UnityEngine;
 using RoR2;
 using HedgehogUtils.Forms;
 using RoR2.Skills;
-using SonicTheHedgehog.Modules.Survivors;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.SkillStates;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     public class SuperSkillReplacer : MonoBehaviour
     {
@@ -56,29 +56,29 @@ namespace SonicTheHedgehog.Components
             if (active == HedgehogUtils.Forms.SuperForm.SuperFormDef.superFormDef)
             {
                 SkillOverrides();
-                homingTracker.SetColors(SonicTheHedgehogCharacter.superSonicColor, SonicTheHedgehogCharacter.superSonicColor2);
+                homingTracker.SetColors(ShadowTheHedgehogCharacter.superSonicColor, ShadowTheHedgehogCharacter.superSonicColor2);
             }
             // Removal of Super Upgrade skills is built into the HedgehogUtils.Forms.SkillDefs.RequiresFormSkillDef type of SkillDef that all the super upgrades are, so it doesn't need to be done manually
 
             else if (previous == HedgehogUtils.Forms.SuperForm.SuperFormDef.superFormDef)
             {
-                homingTracker.SetColors(SonicTheHedgehogCharacter.sonicColor2, SonicTheHedgehogCharacter.sonicColor);
+                homingTracker.SetColors(ShadowTheHedgehogCharacter.sonicColor2, ShadowTheHedgehogCharacter.sonicColor);
             }
         }
 
         public void SkillOverrides()
         {
             if (!body.skillLocator) { return; }
-            SkillHelper(this, body.skillLocator.primary, SonicTheHedgehogCharacter.primarySkillDef, melee);
-            if (!SkillHelper(this, body.skillLocator.secondary, SonicTheHedgehogCharacter.sonicBoomSkillDef, sonicBoom))
+            SkillHelper(this, body.skillLocator.primary, ShadowTheHedgehogCharacter.primarySkillDef, melee);
+            if (!SkillHelper(this, body.skillLocator.secondary, ShadowTheHedgehogCharacter.sonicBoomSkillDef, sonicBoom))
             {
-                SkillHelper(this, body.skillLocator.secondary, SonicTheHedgehogCharacter.parrySkillDef, parry);
+                SkillHelper(this, body.skillLocator.secondary, ShadowTheHedgehogCharacter.parrySkillDef, parry);
 
             }
-            SkillHelper(this, body.skillLocator.utility, SonicTheHedgehogCharacter.boostSkillDef, boost);
-            if (!SkillHelper(this, body.skillLocator.special, SonicTheHedgehogCharacter.grandSlamSkillDef, grandSlam))
+            SkillHelper(this, body.skillLocator.utility, ShadowTheHedgehogCharacter.boostSkillDef, boost);
+            if (!SkillHelper(this, body.skillLocator.special, ShadowTheHedgehogCharacter.grandSlamSkillDef, grandSlam))
             {
-                SkillHelper(this, body.skillLocator.special, SonicTheHedgehogCharacter.cyloopSkillDef, cyloop);
+                SkillHelper(this, body.skillLocator.special, ShadowTheHedgehogCharacter.cyloopSkillDef, cyloop);
             }
         }
 

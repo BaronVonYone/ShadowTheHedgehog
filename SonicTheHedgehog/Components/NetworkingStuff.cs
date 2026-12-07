@@ -3,12 +3,12 @@ using R2API.Networking;
 using R2API.Networking.Interfaces;
 using UnityEngine.Networking;
 using UnityEngine;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.SkillStates;
 using EntityStates;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.SkillStates.Cyloop;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.SkillStates.Cyloop;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     public class SonicParryHit : INetMessage
     {

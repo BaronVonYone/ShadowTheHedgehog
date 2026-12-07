@@ -1,12 +1,12 @@
 ﻿using EntityStates;
 using RoR2;
 using RoR2.Projectile;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.SkillStates
+namespace ShadowTheHedgehog.SkillStates
 {
     // Special. What happens depends on how long you hold the button:
     //   Tap  (released before 2s)  -> Chaos Mode:    buffs for a while (regen, speed, attack speed, damage, damage reduction)

@@ -1,12 +1,12 @@
-﻿using SonicTheHedgehog.SkillStates;
-using SonicTheHedgehog.SkillStates.SuperUpgrades;
-using SonicTheHedgehog.SkillStates.Emotes;
-using SonicTheHedgehog.SkillStates.Initial;
+﻿using ShadowTheHedgehog.SkillStates;
+using ShadowTheHedgehog.SkillStates.SuperUpgrades;
+using ShadowTheHedgehog.SkillStates.Emotes;
+using ShadowTheHedgehog.SkillStates.Initial;
 using System.Collections.Generic;
 using System;
-using SonicTheHedgehog.SkillStates.Cyloop;
+using ShadowTheHedgehog.SkillStates.Cyloop;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     public static class States
     {

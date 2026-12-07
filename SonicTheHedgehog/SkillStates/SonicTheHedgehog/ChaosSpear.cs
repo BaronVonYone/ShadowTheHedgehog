@@ -1,12 +1,12 @@
 ﻿using EntityStates;
 using RoR2;
 using RoR2.Projectile;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Modules;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace SonicTheHedgehog.SkillStates
+namespace ShadowTheHedgehog.SkillStates
 {
     // Hold to charge (3 levels), release to fire a stream of auto-aimed spears.
     // Each spear picks an enemy in front of you; with several enemies the spears are spread between them.

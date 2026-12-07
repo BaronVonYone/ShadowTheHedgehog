@@ -2,8 +2,8 @@
 using R2API;
 using RoR2;
 using RoR2.Skills;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.Modules.Survivors;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -18,7 +18,7 @@ using UnityEngine.Rendering;
 using UnityEngine.UIElements;
 using static RoR2.SolusWing.SolusWingPodAI.Simulation.SimulationState;
 
-namespace SonicTheHedgehog.SkillStates.Cyloop
+namespace ShadowTheHedgehog.SkillStates.Cyloop
 {
     // This code is a little ugly and possibly overcomplicated
     // Might've suffered from a case of "I just learned cool new thing (JobHandles), time to find places to use it"
@@ -41,7 +41,7 @@ namespace SonicTheHedgehog.SkillStates.Cyloop
 
         public virtual float cyloopLineIntersectWidth { get { return StaticValues.cyloopLineIntersectWidth; } }
         public virtual float cyloopCollisionWidth { get { return StaticValues.cyloopCollisionWidth; } }
-        public virtual Color cyloopTrailColor { get{ return SonicTheHedgehogCharacter.sonicColor2; } }
+        public virtual Color cyloopTrailColor { get{ return ShadowTheHedgehogCharacter.sonicColor2; } }
         public virtual Color cyloopTrailSpawningColor { get { return new Color(1f, 0f, 0.88f); } }
         public virtual Color cyloopTrailIntersectColor { get { return new Color(1f,0.3f,0.7f); } }
         public virtual float cyloopTrailSizeMultiplier { get { return 1f; } }

@@ -1,12 +1,12 @@
 ﻿using EntityStates;
 using RoR2;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.SkillStates
+namespace ShadowTheHedgehog.SkillStates
 {
     // Shadow's homing attack ("Chaos Snap"):
     // Shadow vanishes, reappears just behind (and slightly above) the locked-on enemy, and the normal

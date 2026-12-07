@@ -3,10 +3,10 @@ using RoR2;
 using RoR2.Skills;
 using System;
 using System.Collections.Generic;
-using SonicTheHedgehog;
+using ShadowTheHedgehog;
 using UnityEngine;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
 
     internal static class Skills
@@ -42,7 +42,7 @@ namespace SonicTheHedgehog.Modules
 
             skill._skillFamily = newFamily;
 
-            SonicTheHedgehog.Modules.Content.AddSkillFamily(newFamily);
+            ShadowTheHedgehog.Modules.Content.AddSkillFamily(newFamily);
             return skill;
         }
         #endregion
@@ -144,7 +144,7 @@ namespace SonicTheHedgehog.Modules
             skillDef.suppressSkillActivation = skillDefInfo.suppressSkillActivation;
             skillDef.autoHandleLuminousShot = skillDefInfo.autoHandleLuminousShot;
 
-            SonicTheHedgehog.Modules.Content.AddSkillDef(skillDef);
+            ShadowTheHedgehog.Modules.Content.AddSkillDef(skillDef);
 
 
             return skillDef;

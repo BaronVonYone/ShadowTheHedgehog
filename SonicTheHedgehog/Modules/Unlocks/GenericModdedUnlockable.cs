@@ -3,7 +3,7 @@ using System;
 using UnityEngine;
 using R2API;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     public abstract class GenericModdedUnlockable : ModdedUnlockable
     {

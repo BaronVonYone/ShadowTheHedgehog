@@ -1,10 +1,10 @@
 ﻿using RoR2;
-using SonicTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.Modules.Survivors;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     public static class Buffs
     {
@@ -55,56 +55,56 @@ namespace SonicTheHedgehog.Modules
             chaosControlSlowDebuff = AddNewBuff("bdShadowChaosControlSlow",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Slow80").iconSprite,
                 new Color(0.6f, 0.9f, 1f), false, true);
-            boostBuff = AddNewBuff("bdSonicBoost",
+            boostBuff = AddNewBuff("bdShadowSonicBoost",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/CloakSpeed").iconSprite,
-                SonicTheHedgehogCharacter.sonicColor2, 
+                ShadowTheHedgehogCharacter.sonicColor2, 
                 false, 
                 false);
-            superBoostBuff = AddNewBuff("bdSuperSonicBoost",
+            superBoostBuff = AddNewBuff("bdShadowSuperSonicBoost",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/CloakSpeed").iconSprite,
                 new Color(1f, 0.9f, 0),
                 false,
                 false);
-            ballBuff = AddNewBuff("bdSonicBallArmor",
+            ballBuff = AddNewBuff("bdShadowSonicBallArmor",
                 //LegacyResourcesAPI.Load<BuffDef>("BuffDefs/HiddenInvincibility").iconSprite,
                 HedgehogUtils.Assets.mainAssetBundle.LoadAsset<Sprite>("texBallBuffIcon"),
-                SonicTheHedgehogCharacter.sonicColor,
+                ShadowTheHedgehogCharacter.sonicColor,
                 false,
                 false);
-            parryBuff = AddNewBuff("bdSonicParry",
+            parryBuff = AddNewBuff("bdShadowSonicParry",
                 Assets.mainAssetBundle.LoadAsset<Sprite>("texParryBuffIcon"),
-                SonicTheHedgehogCharacter.sonicColor2,
+                ShadowTheHedgehogCharacter.sonicColor2,
                 false,
                 false);
-            superParryDebuff = AddNewBuff("bdSonicSuperParryDebuff",
+            superParryDebuff = AddNewBuff("bdShadowSonicSuperParryDebuff",
                 Assets.mainAssetBundle.LoadAsset<Sprite>("texSuperParryDebuffIcon"),
                 new Color(1f, 0.9f, 0.2f),
                 false,
                 true);
-            grandSlamJuggleDebuff = AddNewBuff("bdSonicGrandSlamJuggleDebuff",
+            grandSlamJuggleDebuff = AddNewBuff("bdShadowSonicGrandSlamJuggleDebuff",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Weak").iconSprite,
                 new Color(0, 0.2f, 0.6f),
                 false,
                 true,
                 true);
-            sonicBoomDebuff = AddNewBuff("bdSonicSonicBoomDebuff",
+            sonicBoomDebuff = AddNewBuff("bdShadowSonicSonicBoomDebuff",
                 Assets.mainAssetBundle.LoadAsset<Sprite>("texSonicBoomDebuffIcon"),
                 new Color(1f, 1f, 1f),
                 true,
                 true);
-            crossSlashDebuff = AddNewBuff("bdSonicCrossSlashDebuff",
+            crossSlashDebuff = AddNewBuff("bdShadowSonicCrossSlashDebuff",
                 Assets.mainAssetBundle.LoadAsset<Sprite>("texCrossSlashDebuffIcon"),
                 new Color(1f, 1f, 1f),
                 true,
                 true);
-            cyloopDebuff = AddNewBuff("bdSonicCyloopDebuff",
+            cyloopDebuff = AddNewBuff("bdShadowSonicCyloopDebuff",
                 Assets.mainAssetBundle.LoadAsset<Sprite>("texCyloopBuffIcon"),
-                SonicTheHedgehogCharacter.sonicColor2,
+                ShadowTheHedgehogCharacter.sonicColor2,
                 false,
                 true);
-            superCyloopDebuff = AddNewBuff("bdSonicSuperCyloopDebuff",
+            superCyloopDebuff = AddNewBuff("bdShadowSonicSuperCyloopDebuff",
                 Assets.mainAssetBundle.LoadAsset<Sprite>("texCyloopBuffIcon"),
-                SonicTheHedgehogCharacter.superSonicColor,
+                ShadowTheHedgehogCharacter.superSonicColor,
                 false,
                 true);
             cyloopDebuff.flags |= BuffDef.Flags.ExcludeFromNoxiousThorns;

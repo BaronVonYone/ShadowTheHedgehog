@@ -1,12 +1,12 @@
 using EntityStates;
 using RoR2;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.SkillStates;
 using RoR2.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     // On-screen Limiter gauge bar (bottom centre), only shown when you play Shadow.
     // Grey below the activation threshold, gold when X is ready, red-orange while limiters are off.

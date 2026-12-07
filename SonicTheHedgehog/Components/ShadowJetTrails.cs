@@ -1,12 +1,12 @@
 using HedgehogUtils.Forms;
 using HedgehogUtils.Forms.SuperForm;
 using RoR2;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Modules;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     // Glowing jet-shoe trails while sprinting, like the games.
     // Adapted from CAG774's ShadowTheHedgehog mod (Apache 2.0): the hole positions on Shadow's shoes,
@@ -121,7 +121,7 @@ namespace SonicTheHedgehog.Components
         {
             if (!trailMaterial)
             {
-                Material bundleTrail = SonicTheHedgehog.Modules.Assets.mainAssetBundle ? SonicTheHedgehog.Modules.Assets.mainAssetBundle.LoadAsset<Material>("matTrail1") : null;
+                Material bundleTrail = ShadowTheHedgehog.Modules.Assets.mainAssetBundle ? ShadowTheHedgehog.Modules.Assets.mainAssetBundle.LoadAsset<Material>("matTrail1") : null;
                 trailMaterial = bundleTrail ? new Material(bundleTrail) : new Material(Shader.Find("Sprites/Default"));
                 trailMaterial.name = "matShadowJetTrail";
                 trailMaterial.SetColor("_Color", new Color(2f, 1.6f, 1.2f, 1f)); // over-bright so it glows

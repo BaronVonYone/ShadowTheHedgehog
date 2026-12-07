@@ -1,12 +1,12 @@
 ﻿using EntityStates;
 using RoR2;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.SkillStates
+namespace ShadowTheHedgehog.SkillStates
 {
     // Pressing Boost (Left Alt) in the air: Chaos Control.
     // Shadow turns invisible and zips very fast (about 25m in 0.2s) in the direction of the movement keys

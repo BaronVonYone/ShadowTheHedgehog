@@ -16,11 +16,11 @@ using R2API.Utils;
 using RiskOfOptions;
 using RiskOfOptions.Options;
 using RoR2;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.Modules.Achievements;
-using SonicTheHedgehog.Modules.Survivors;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.Modules.Achievements;
+using ShadowTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.SkillStates;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -36,7 +36,7 @@ using static BetterUI.ProcCoefficientCatalog;
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
 
 //rename this namespace
-namespace SonicTheHedgehog
+namespace ShadowTheHedgehog
 {
     //[BepInDependency("com.bepis.r2api", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("com.bepis.r2api.content_management", BepInDependency.DependencyFlags.HardDependency)]
@@ -59,22 +59,25 @@ namespace SonicTheHedgehog
     [BepInDependency("com.DestroyedClone.AncientScepter", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("Nebby1999.LoadingScreenFix", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(EnemiesReturns.EnemiesReturnsPlugin.GUID, BepInDependency.DependencyFlags.SoftDependency)]
+    // Load after the original Sonic mod when both are installed, so we can share its Addressables catalog
+    [BepInDependency(ShadowTheHedgehogPlugin.originalSonicGUID, BepInDependency.DependencyFlags.SoftDependency)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
     [BepInPlugin(MODUID, MODNAME, MODVERSION)]
 
-    public class SonicTheHedgehogPlugin : BaseUnityPlugin
+    public class ShadowTheHedgehogPlugin : BaseUnityPlugin
     {
         // if you don't change these you're giving permission to deprecate the mod-
         //  please change the names to your own stuff, thanks
         //   this shouldn't even have to be said
-        public const string MODUID = "com.ds_gaming.SonicTheHedgehog";
-        public const string MODNAME = "SonicTheHedgehog";
-        public const string MODVERSION = "5.0.5";
+        public const string MODUID = "com.BaronVonYone.ShadowTheHedgehog";
+        public const string MODNAME = "ShadowTheHedgehog";
+        public const string originalSonicGUID = "com.ds_gaming.SonicTheHedgehog"; // the original Sonic mod, which can be installed alongside
+        public const string MODVERSION = "1.0.0";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
-        public const string DEVELOPER_PREFIX = "DS_GAMING";
+        public const string DEVELOPER_PREFIX = "BARONVONYONE";
 
-        public static SonicTheHedgehogPlugin instance;
+        public static ShadowTheHedgehogPlugin instance;
         public static bool emoteAPILoaded = false;
         //public static bool betterUILoaded = false;
         public static bool lookingGlassLoaded = false;
@@ -127,7 +130,7 @@ namespace SonicTheHedgehog
             //NetworkingAPI.RegisterMessageType<ScepterBoostDamage>();
 
             // survivor initialization
-            new SonicTheHedgehogCharacter().Initialize();
+            new ShadowTheHedgehogCharacter().Initialize();
 
             // now make a content pack and add it- this part will change with the next update
             new Modules.ContentPacks().Initialize();
@@ -210,29 +213,29 @@ namespace SonicTheHedgehog
             ModSettingsManager.AddOption(new KeyBindOption(Modules.Config.LimiterReleaseKey()));
             
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockParry()));
-            Modules.Config.ForceUnlockParry().SettingChanged += SonicTheHedgehogCharacter.UnlockParryConfig;
+            Modules.Config.ForceUnlockParry().SettingChanged += ShadowTheHedgehogCharacter.UnlockParryConfig;
 
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockMastery()));
-            Modules.Config.ForceUnlockMastery().SettingChanged += SonicTheHedgehogCharacter.UnlockMasteryConfig;
+            Modules.Config.ForceUnlockMastery().SettingChanged += ShadowTheHedgehogCharacter.UnlockMasteryConfig;
 
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockGrandMastery()));
-            Modules.Config.ForceUnlockGrandMastery().SettingChanged += SonicTheHedgehogCharacter.UnlockGrandMasteryConfig;
+            Modules.Config.ForceUnlockGrandMastery().SettingChanged += ShadowTheHedgehogCharacter.UnlockGrandMasteryConfig;
 
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockMeridian()));
-            Modules.Config.ForceUnlockMeridian().SettingChanged += SonicTheHedgehogCharacter.UnlockMeridianConfig;
+            Modules.Config.ForceUnlockMeridian().SettingChanged += ShadowTheHedgehogCharacter.UnlockMeridianConfig;
 
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockDecompile()));
-            Modules.Config.ForceUnlockDecompile().SettingChanged += SonicTheHedgehogCharacter.UnlockDecompileConfig;
+            Modules.Config.ForceUnlockDecompile().SettingChanged += ShadowTheHedgehogCharacter.UnlockDecompileConfig;
 
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockPurge()));
-            Modules.Config.ForceUnlockPurge().SettingChanged += SonicTheHedgehogCharacter.UnlockPurgeConfig;
+            Modules.Config.ForceUnlockPurge().SettingChanged += ShadowTheHedgehogCharacter.UnlockPurgeConfig;
 
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockClearGameHexes()));
-            Modules.Config.ForceUnlockClearGameHexes().SettingChanged += SonicTheHedgehogCharacter.UnlockClearGameHexesConfig;
+            Modules.Config.ForceUnlockClearGameHexes().SettingChanged += ShadowTheHedgehogCharacter.UnlockClearGameHexesConfig;
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockClearChampRush()));
-            Modules.Config.ForceUnlockClearChampRush().SettingChanged += SonicTheHedgehogCharacter.UnlockClearChampRushConfig;
+            Modules.Config.ForceUnlockClearChampRush().SettingChanged += ShadowTheHedgehogCharacter.UnlockClearChampRushConfig;
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockClearUltima()));
-            Modules.Config.ForceUnlockClearUltima().SettingChanged += SonicTheHedgehogCharacter.UnlockClearUltimaConfig;
+            Modules.Config.ForceUnlockClearUltima().SettingChanged += ShadowTheHedgehogCharacter.UnlockClearUltimaConfig;
 
             ModSettingsManager.AddOption(new IntSliderOption(SonicMountainShrinesAchievement.sonicMountainShrinesConfig, new RiskOfOptions.OptionConfigs.IntSliderConfig() { min = 0, max = 4 }));
 

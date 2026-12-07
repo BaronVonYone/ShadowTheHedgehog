@@ -5,17 +5,17 @@ using Rewired;
 using RiskOfOptions.Components.AssetResolution.Data;
 using RoR2;
 using RoR2.Audio;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.Modules.Survivors;
 using System;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.Networking;
-using static SonicTheHedgehog.Modules.SkillDefs;
+using static ShadowTheHedgehog.Modules.SkillDefs;
 
-namespace SonicTheHedgehog.SkillStates
+namespace ShadowTheHedgehog.SkillStates
 {
     public class SonicMelee : BaseSkillState
     {

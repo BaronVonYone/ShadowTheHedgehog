@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     // Shadow's model, textures and icons, packed inside this DLL (folder ShadowAssets in the project).
     // The mesh, textures, icons, sounds and animations come from CAG774's ShadowTheHedgehog mod (Apache 2.0, see CREDITS.md).

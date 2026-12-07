@@ -8,12 +8,12 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using SceneDirector = On.RoR2.SceneDirector;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     internal class ContentPacks : IContentPackProvider
     {
         internal ContentPack contentPack = new ContentPack();
-        public string identifier => SonicTheHedgehogPlugin.MODUID;
+        public string identifier => ShadowTheHedgehogPlugin.MODUID;
 
         public static List<GameObject> bodyPrefabs = new List<GameObject>();
         public static List<GameObject> masterPrefabs = new List<GameObject>();

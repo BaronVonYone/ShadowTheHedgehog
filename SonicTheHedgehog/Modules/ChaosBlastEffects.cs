@@ -3,7 +3,7 @@ using RoR2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     // Red/black Chaos Blast visuals, made in code from the game's own effects:
     //   areaIndicator: the Wandering Vagrant's nova warning sphere (we scale it ourselves)

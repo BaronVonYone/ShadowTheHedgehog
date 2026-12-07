@@ -4,8 +4,8 @@ using R2API;
 using R2API.Networking;
 using R2API.Networking.Interfaces;
 using RoR2;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.SkillStates.Cyloop;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.SkillStates.Cyloop;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -13,7 +13,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 [assembly: HG.Reflection.SearchableAttribute.OptIn]
-namespace SonicTheHedgehog.SkillStates.Cyloop
+namespace ShadowTheHedgehog.SkillStates.Cyloop
 {
     public static class CyloopManager
     {

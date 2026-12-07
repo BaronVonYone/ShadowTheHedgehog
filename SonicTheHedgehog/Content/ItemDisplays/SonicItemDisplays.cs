@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SonicTheHedgehog.Modules.Characters
+namespace ShadowTheHedgehog.Modules.Characters
 {
     internal class SonicItemDisplays : ItemDisplaysBase
     {

@@ -1,12 +1,12 @@
 ﻿using R2API;
 using RoR2;
-using SonicTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.Modules.Survivors;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     internal static class SkinAddressables
     {
@@ -49,7 +49,7 @@ namespace SonicTheHedgehog.Modules
             skinDef.projectileGhostReplacements = skinDefInfo.ProjectileGhostReplacements;
             skinDef.minionSkinReplacements = skinDefInfo.MinionSkinReplacements;
             skinDef.nameToken = skinDefInfo.NameToken;
-            skinDef.name = SonicTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + skinDefInfo.Name;
+            skinDef.name = ShadowTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + skinDefInfo.Name;
 
             On.RoR2.SkinDef.Awake -= DoNothing;
 

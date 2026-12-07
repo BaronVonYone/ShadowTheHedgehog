@@ -44,3 +44,6 @@ Modified or added by BaronVonYone:
 - Effects recolored for Shadow: red homing attack, orange Chaos Control flash, dark red flames in Chaos Mode,
   yellow body glow with limiters off
   (`Modules/ChaosBlastEffects.cs`); jet-shoe trails while sprinting (`Components/ShadowJetTrails.cs`).
+- Standalone mod: own plugin ID (`com.BaronVonYone.ShadowTheHedgehog`), DLL (`ShadowTheHedgehog.dll`), namespace,
+  body name, text and unlock IDs, and its own copy of the asset bundle (`shadowthehedgehogassetbundle`), so it can be
+  installed next to the original Sonic mod. Package in `Thunderstore/ShadowTheHedgehog/`.

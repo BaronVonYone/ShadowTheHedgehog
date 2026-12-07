@@ -1,12 +1,12 @@
 ﻿using BepInEx.Configuration;
 using RoR2;
 using System;
-using SonicTheHedgehog.Modules.Characters;
+using ShadowTheHedgehog.Modules.Characters;
 using UnityEngine;
 using System.Collections.Generic;
 using RoR2.Skills;
 
-namespace SonicTheHedgehog.Modules.Survivors
+namespace ShadowTheHedgehog.Modules.Survivors
 {
     public abstract class SurvivorBase : CharacterBase
     {

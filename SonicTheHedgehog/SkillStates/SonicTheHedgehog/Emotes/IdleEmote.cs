@@ -1,11 +1,11 @@
 ﻿using HedgehogUtils.Emotes;
-using SonicTheHedgehog.Components;
+using ShadowTheHedgehog.Components;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-namespace SonicTheHedgehog.SkillStates.Emotes
+namespace ShadowTheHedgehog.SkillStates.Emotes
 {
     public class IdleEmote : BaseOverlayEmote
     {

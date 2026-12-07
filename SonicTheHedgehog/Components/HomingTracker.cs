@@ -3,12 +3,12 @@ using EntityStates;
 using HedgehogUtils.Miscellaneous;
 using RoR2;
 using RoR2.Audio;
-using SonicTheHedgehog.Modules.Survivors;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.SkillStates;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     [RequireComponent(typeof(InputBankTest))]
     [RequireComponent(typeof(CharacterBody))]
@@ -92,7 +92,7 @@ namespace SonicTheHedgehog.Components
             if (lockOnIndicator)
             {
                 lockOnIndicatorFound = true;
-                lockOnIndicator.SetColors(SonicTheHedgehogCharacter.sonicColor2, SonicTheHedgehogCharacter.sonicColor);
+                lockOnIndicator.SetColors(ShadowTheHedgehogCharacter.sonicColor2, ShadowTheHedgehogCharacter.sonicColor);
             }
         }
         public void SetColors(Color color, Color color2)

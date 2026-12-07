@@ -7,7 +7,7 @@ using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
 
-namespace SonicTheHedgehog.SkillStates.Cyloop
+namespace ShadowTheHedgehog.SkillStates.Cyloop
 {
     public struct CyloopLineRendererJob : IJobParallelFor
     {

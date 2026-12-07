@@ -8,7 +8,7 @@ using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 using EntityStates;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     // Shadow's own animations on top of Sonic's skeleton.
     // From CAG774's ShadowTheHedgehog mod (Apache License 2.0), adapted for this mod; see CREDITS.md.
@@ -366,7 +366,7 @@ namespace SonicTheHedgehog.Components
             try
             {
                 clips = new Dictionary<string, Clip>();
-                using (Stream input = SonicTheHedgehog.Modules.ShadowModel.Open("shadowanims.bin"))
+                using (Stream input = ShadowTheHedgehog.Modules.ShadowModel.Open("shadowanims.bin"))
                 {
                     using BinaryReader binaryReader = new BinaryReader(input);
                     string text = new string(binaryReader.ReadChars(4));

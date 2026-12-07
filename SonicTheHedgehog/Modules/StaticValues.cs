@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     internal static class StaticValues
     {

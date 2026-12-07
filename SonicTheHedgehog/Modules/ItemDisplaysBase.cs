@@ -1,7 +1,7 @@
 ﻿using RoR2;
 using System.Collections.Generic;
 
-namespace SonicTheHedgehog.Modules.Characters
+namespace ShadowTheHedgehog.Modules.Characters
 {
     public abstract class ItemDisplaysBase
     {

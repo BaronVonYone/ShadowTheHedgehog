@@ -3,13 +3,13 @@ using IL.RoR2.ConVar;
 using Rewired;
 using RoR2;
 using RoR2.Audio;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.Modules.Survivors;
 using System;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.SkillStates.SuperUpgrades
+namespace ShadowTheHedgehog.SkillStates.SuperUpgrades
 {
     public class SuperGrandSlamFinal : GrandSlamFinal
     {

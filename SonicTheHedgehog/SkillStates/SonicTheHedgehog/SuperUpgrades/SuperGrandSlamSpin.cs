@@ -1,4 +1,4 @@
-﻿namespace SonicTheHedgehog.SkillStates.SuperUpgrades
+﻿namespace ShadowTheHedgehog.SkillStates.SuperUpgrades
 {
     public class SuperGrandSlamSpin : GrandSlamSpin
     {

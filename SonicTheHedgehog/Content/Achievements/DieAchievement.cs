@@ -1,21 +1,21 @@
 ﻿using RoR2.Achievements;
 using RoR2;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.SkillStates;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SonicTheHedgehog.Modules.Achievements
+namespace ShadowTheHedgehog.Modules.Achievements
 {
     // Remember to uncomment the tokens and the unlockable def
     /*[RegisterAchievement(identifier, unlockableIdentifier, null, 1)]
     public class SonicDieAchievement : BaseAchievement
     {
-        public const string identifier = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICSAILORUNLOCKABLE";
-        public const string unlockableIdentifier = "Skin.Sonic.Sailor";
+        public const string identifier = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICSAILORUNLOCKABLE";
+        public const string unlockableIdentifier = "Skin.ShadowTheHedgehog.Sailor";
         public override BodyIndex LookUpRequiredBodyIndex()
         {
-            return BodyCatalog.FindBodyIndex("SonicTheHedgehog");
+            return BodyCatalog.FindBodyIndex("ShadowTheHedgehog");
         }
 
         public override void OnBodyRequirementMet()

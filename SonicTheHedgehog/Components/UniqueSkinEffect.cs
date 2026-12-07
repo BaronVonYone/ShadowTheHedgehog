@@ -1,15 +1,15 @@
 ﻿using R2API;
 using RoR2;
 using RoR2.ContentManagement;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Modules;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
-using static SonicTheHedgehog.Components.UniqueSkinEffect;
+using static ShadowTheHedgehog.Components.UniqueSkinEffect;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     public class UniqueSkinEffect : MonoBehaviour
     {
@@ -58,7 +58,7 @@ namespace SonicTheHedgehog.Components
         internal static void Bake()
         {
             RoR2.UI.MainMenu.MainMenuController.OnMainMenuInitialised -= UniqueSkinEffect.Bake;
-            SkinDef[] skins = SkinCatalog.GetBodySkinDefs(BodyCatalog.FindBodyIndex("SonicTheHedgehog"));
+            SkinDef[] skins = SkinCatalog.GetBodySkinDefs(BodyCatalog.FindBodyIndex("ShadowTheHedgehog"));
             skinEffects = new SkinEffects?[skins.Length];
             bool flying = false;
             bool sword = false;

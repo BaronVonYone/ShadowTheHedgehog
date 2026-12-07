@@ -2,15 +2,15 @@
 using RoR2;
 using RoR2.Audio;
 using RoR2.Skills;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
 using System;
 using UnityEngine;
 using UnityEngine.Networking;
 using HedgehogUtils.Boost;
 using HedgehogUtils.Voicelines;
 
-namespace SonicTheHedgehog.SkillStates
+namespace ShadowTheHedgehog.SkillStates
 {
     public class SonicBrake : HedgehogUtils.Boost.EntityStates.Brake
     {

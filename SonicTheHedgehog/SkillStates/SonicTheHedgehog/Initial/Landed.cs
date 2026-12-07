@@ -4,7 +4,7 @@ using RoR2;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.SkillStates.Initial
+namespace ShadowTheHedgehog.SkillStates.Initial
 {
     public class Landed : BaseState
     {

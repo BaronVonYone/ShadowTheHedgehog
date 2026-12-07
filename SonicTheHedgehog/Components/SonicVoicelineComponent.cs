@@ -9,7 +9,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using UnityEngine;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     internal class SonicVoicelineComponent : VoicelineComponent
     {

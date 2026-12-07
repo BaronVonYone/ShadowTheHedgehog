@@ -7,7 +7,7 @@ using UnityEngine;
 using Unity.Mathematics;
 using static UnityEngine.UIElements.UIR.Allocator2D;
 
-namespace SonicTheHedgehog.SkillStates.Cyloop
+namespace ShadowTheHedgehog.SkillStates.Cyloop
 {
     /// <summary>
     /// I don't think this works

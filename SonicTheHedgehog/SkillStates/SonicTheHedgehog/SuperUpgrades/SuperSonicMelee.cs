@@ -1,10 +1,10 @@
 ﻿using RoR2;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.Modules.Survivors;
 using System;
 using UnityEngine;
 
-namespace SonicTheHedgehog.SkillStates.SuperUpgrades
+namespace ShadowTheHedgehog.SkillStates.SuperUpgrades
 {
     public class SuperSonicMelee : SonicMelee
     {

@@ -2,14 +2,14 @@
 using RoR2;
 using RoR2.Audio;
 using RoR2.Skills;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.SkillStates.Cyloop;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.SkillStates.Cyloop;
 using System;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.SkillStates.SuperUpgrades
+namespace ShadowTheHedgehog.SkillStates.SuperUpgrades
 {
     public class SuperQuickCyloopDash : QuickCyloopDash
     {

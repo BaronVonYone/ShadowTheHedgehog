@@ -1,11 +1,11 @@
 ﻿using EntityStates;
 using RoR2;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Modules;
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace SonicTheHedgehog.SkillStates.SuperUpgrades
+namespace ShadowTheHedgehog.SkillStates.SuperUpgrades
 {
     public class SuperSonicBoom : SonicBoom
     {

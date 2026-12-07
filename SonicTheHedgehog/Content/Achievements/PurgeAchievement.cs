@@ -1,21 +1,21 @@
 ﻿using RoR2.Achievements;
 using RoR2;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.SkillStates;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using SonicTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.Modules.Survivors;
 
-namespace SonicTheHedgehog.Modules.Achievements
+namespace ShadowTheHedgehog.Modules.Achievements
 {
     [RegisterAchievement(identifier, unlockableIdentifier, null, 5U, typeof(KillSolusHeartServerAchievement))]
     public class SonicPurgeAchievement : BasePerSurvivorPurgeAchievement
     {
-        public const string identifier = SonicTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "PURGEACHIEVEMENT";
-        public const string unlockableIdentifier = SonicTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "PURGEUNLOCKABLE";
+        public const string identifier = ShadowTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "PURGEACHIEVEMENT";
+        public const string unlockableIdentifier = ShadowTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "PURGEUNLOCKABLE";
         public override BodyIndex LookUpRequiredBodyIndex()
         {
-            return BodyCatalog.FindBodyIndex("SonicTheHedgehog");
+            return BodyCatalog.FindBodyIndex("ShadowTheHedgehog");
         }
         protected class KillSolusHeartServerAchievement : BasePerSurvivorPurgeAchievement.BasePerSurvivorKillSolusHeartServerAchievement
         {

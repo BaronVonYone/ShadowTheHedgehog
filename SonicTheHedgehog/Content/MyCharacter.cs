@@ -11,12 +11,12 @@ using RoR2;
 using RoR2.ContentManagement;
 using RoR2.Skills;
 using RoR2.UI;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules.Achievements;
-using SonicTheHedgehog.Modules.Characters;
-using SonicTheHedgehog.SkillStates;
-using SonicTheHedgehog.SkillStates.Initial;
-using SonicTheHedgehog.SkillStates.SuperUpgrades;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules.Achievements;
+using ShadowTheHedgehog.Modules.Characters;
+using ShadowTheHedgehog.SkillStates;
+using ShadowTheHedgehog.SkillStates.Initial;
+using ShadowTheHedgehog.SkillStates.SuperUpgrades;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,18 +27,18 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.UI;
 using static BetterUI.ProcCoefficientCatalog;
 using static RoR2.TeleporterInteraction;
-using static SonicTheHedgehog.Modules.SkillDefs;
+using static ShadowTheHedgehog.Modules.SkillDefs;
 
-namespace SonicTheHedgehog.Modules.Survivors
+namespace ShadowTheHedgehog.Modules.Survivors
 {
-    public class SonicTheHedgehogCharacter : SurvivorBase
+    public class ShadowTheHedgehogCharacter : SurvivorBase
     {
         //used when building your character using the prefabs you set up in unity
         //don't upload to thunderstore without changing this
-        public override string prefabBodyName => "SonicTheHedgehog";
+        public override string prefabBodyName => "ShadowTheHedgehog";
 
         public const string SONIC_THE_HEDGEHOG_PREFIX =
-            SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_";
+            ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_";
 
         public static Color sonicColor = new Color(0.95f, 0.12f, 0.08f);   // Shadow red (name, homing reticle)
         public static Color sonicColor2 = new Color(0.973f, 0.635f, 0.173f); // Shadow orange-yellow (boost gauge, boost flash)
@@ -50,7 +50,7 @@ namespace SonicTheHedgehog.Modules.Survivors
 
         internal override BodyInfo bodyInfo { get; set; } = new BodyInfo
         {
-            bodyName = "SonicTheHedgehog",
+            bodyName = "ShadowTheHedgehog",
             bodyNameToken = SONIC_THE_HEDGEHOG_PREFIX + "NAME",
             subtitleNameToken = SONIC_THE_HEDGEHOG_PREFIX + "SUBTITLE",
 
@@ -113,8 +113,8 @@ namespace SonicTheHedgehog.Modules.Survivors
         {
             masterySkinUnlockableDef = ScriptableObject.CreateInstance<UnlockableDef>();
             masterySkinUnlockableDef.achievementIcon = Assets.mainAssetBundle.LoadAsset<Sprite>("texMetalSkinIcon");
-            masterySkinUnlockableDef.cachedName = "Skins.Sonic.Alt1";
-            masterySkinUnlockableDef.nameToken = "ACHIEVEMENT_" + SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICMASTERYUNLOCKABLE_NAME";
+            masterySkinUnlockableDef.cachedName = "Skins.ShadowTheHedgehog.Alt1";
+            masterySkinUnlockableDef.nameToken = "ACHIEVEMENT_" + ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICMASTERYUNLOCKABLE_NAME";
             Content.AddUnlockableDef(masterySkinUnlockableDef);
 
             grandMasterySkinUnlockableDef = ScriptableObject.CreateInstance<UnlockableDef>();
@@ -161,8 +161,8 @@ namespace SonicTheHedgehog.Modules.Survivors
 
             parryUnlockableDef = ScriptableObject.CreateInstance<UnlockableDef>();
             parryUnlockableDef.achievementIcon = Assets.mainAssetBundle.LoadAsset<Sprite>("texParryIcon");
-            parryUnlockableDef.cachedName = "SonicSkills.Parry";
-            parryUnlockableDef.nameToken = "ACHIEVEMENT_" + SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE_NAME";
+            parryUnlockableDef.cachedName = "ShadowTheHedgehogSkills.Parry";
+            parryUnlockableDef.nameToken = "ACHIEVEMENT_" + ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE_NAME";
             Content.AddUnlockableDef(parryUnlockableDef);
 
             /*dieUnlockableDef = ScriptableObject.CreateInstance<UnlockableDef>();
@@ -206,7 +206,7 @@ namespace SonicTheHedgehog.Modules.Survivors
             Log.Message("Unlock Parry Attempt");
 
             UserProfile user = LocalUserManager.readOnlyLocalUsersList.FirstOrDefault(v => v != null)?.userProfile;
-            string achievement = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE";
+            string achievement = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE";
 
             if (Config.ForceUnlockParry().Value)
             {
@@ -243,7 +243,7 @@ namespace SonicTheHedgehog.Modules.Survivors
             Log.Message("Unlock Mastery Attempt");
 
             UserProfile user = LocalUserManager.readOnlyLocalUsersList.FirstOrDefault(v => v != null)?.userProfile;
-            string achievement = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICMASTERYUNLOCKABLE";
+            string achievement = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICMASTERYUNLOCKABLE";
 
             if (Config.ForceUnlockMastery().Value)
             {
@@ -570,7 +570,7 @@ namespace SonicTheHedgehog.Modules.Survivors
         public override void InitializeSkills()
         {
             Modules.Skills.CreateSkillFamilies(bodyPrefab);
-            string prefix = SonicTheHedgehogPlugin.DEVELOPER_PREFIX;
+            string prefix = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX;
 
             //bodyPrefab.AddComponent<Components.PowerBoostLogic>();
             bodyPrefab.AddComponent<PowerBoostLogic>();
@@ -585,7 +585,7 @@ namespace SonicTheHedgehog.Modules.Survivors
             sfxComponent.deathSound = "Play_hedgehogutils_death";
             sfxComponent.jumpSound = "Play_hedgehogutils_jump_ball";
 
-            if (SonicTheHedgehogPlugin.emoteAPILoaded)
+            if (ShadowTheHedgehogPlugin.emoteAPILoaded)
             {
                 EmoteSupport();
             }
@@ -887,8 +887,8 @@ namespace SonicTheHedgehog.Modules.Survivors
             bodyPrefab.GetComponent<SkillLocator>().passiveSkill = new SkillLocator.PassiveSkill
             {
                 enabled = true,
-                skillNameToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_PASSIVE_NAME",
-                skillDescriptionToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_PASSIVE_DESCRIPTION",
+                skillNameToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_PASSIVE_NAME",
+                skillDescriptionToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_PASSIVE_DESCRIPTION",
                 icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texMomentumIcon"),
             };
             #endregion
@@ -939,7 +939,7 @@ namespace SonicTheHedgehog.Modules.Survivors
             });
             Skills.AddSkillsToFamily(voicelinesGenericSkill.skillFamily, voicelinesEnable, voicelinesDisable);
             SonicVoicelineComponent voiceline = bodyPrefab.AddComponent<SonicVoicelineComponent>();
-            string voicelineSoundBankPath = Assembly.GetExecutingAssembly().Location.Replace("SonicTheHedgehog.dll", "SonicTheHedgehogVoicelinesBank.bnk");
+            string voicelineSoundBankPath = Assembly.GetExecutingAssembly().Location.Replace("ShadowTheHedgehog.dll", "SonicTheHedgehogVoicelinesBank.bnk");
             voiceline.soundBankFilePath = voicelineSoundBankPath;
             voiceline.voicelinesEnableSkillDef = voicelinesEnable;
             voiceline.Initialize();
@@ -949,7 +949,7 @@ namespace SonicTheHedgehog.Modules.Survivors
 
             MakeSuperSonicStuff(primary, sonicBoom, parry, grandSlam, cyloop, quickCyloop);
 
-            if (SonicTheHedgehogPlugin.ancientScepterLoaded)
+            if (ShadowTheHedgehogPlugin.ancientScepterLoaded)
             {
                 ScepterSkill();
             }
@@ -961,9 +961,9 @@ namespace SonicTheHedgehog.Modules.Survivors
             Log.Message("Making Super Sonic: Starting Stuff");
 
             primary.activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.SuperUpgrades.SuperSonicMelee));
-            primary.skillName = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_PRIMARY_MELEE_NAME";
-            primary.skillNameToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_PRIMARY_MELEE_NAME";
-            primary.skillDescriptionToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_PRIMARY_MELEE_DESCRIPTION";
+            primary.skillName = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_PRIMARY_MELEE_NAME";
+            primary.skillNameToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_PRIMARY_MELEE_NAME";
+            primary.skillDescriptionToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_PRIMARY_MELEE_DESCRIPTION";
             primary.skillIcon = Assets.mainAssetBundle.LoadAsset<Sprite>("texSuperMeleeIcon");
 
             SuperSkillReplacer.melee = Modules.Skills.CreateSkillDef<SkillDefs.RequiresFormMeleeSkillDef>(primary);
@@ -971,18 +971,18 @@ namespace SonicTheHedgehog.Modules.Survivors
             SuperSkillReplacer.melee.homingAttackState = new EntityStates.SerializableEntityStateType(typeof(SuperHomingAttack));
 
             sonicBoom.activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.SuperUpgrades.SuperSonicBoom));
-            sonicBoom.skillName = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_SONIC_BOOM_NAME";
-            sonicBoom.skillNameToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_SONIC_BOOM_NAME";
-            sonicBoom.skillDescriptionToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_SONIC_BOOM_DESCRIPTION";
+            sonicBoom.skillName = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_SONIC_BOOM_NAME";
+            sonicBoom.skillNameToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_SONIC_BOOM_NAME";
+            sonicBoom.skillDescriptionToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_SONIC_BOOM_DESCRIPTION";
             sonicBoom.skillIcon = Assets.mainAssetBundle.LoadAsset<Sprite>("texCrossSlashIcon");
 
             SuperSkillReplacer.sonicBoom = Modules.Skills.CreateSkillDef<RequiresFormSonicBoomSkillDef>(sonicBoom);
             SuperSkillReplacer.sonicBoom.requiredForm = HedgehogUtils.Forms.SuperForm.SuperFormDef.superFormDef;
 
             parry.activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.SuperUpgrades.SuperParry));
-            parry.skillName = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_PARRY_NAME";
-            parry.skillNameToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_PARRY_NAME";
-            parry.skillDescriptionToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_PARRY_DESCRIPTION";
+            parry.skillName = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_PARRY_NAME";
+            parry.skillNameToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_PARRY_NAME";
+            parry.skillDescriptionToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_PARRY_DESCRIPTION";
             parry.skillIcon = Assets.mainAssetBundle.LoadAsset<Sprite>("texSuperParryIcon");
             parry.fullRestockOnAssign = true;
             SuperSkillReplacer.parry = Modules.Skills.CreateSkillDef<HedgehogUtils.Forms.SkillDefs.RequiresFormSkillDef>(parry);
@@ -991,19 +991,19 @@ namespace SonicTheHedgehog.Modules.Survivors
             HedgehogUtils.Forms.SkillDefs.RequiresFormSkillDef superFollowUp = HedgehogUtils.Helpers.CopySkillDef<HedgehogUtils.Forms.SkillDefs.RequiresFormSkillDef>(followUpSkillDef);
             superFollowUp.activationState = new EntityStates.SerializableEntityStateType(typeof(SuperFollowUp));
             superFollowUp.requiredForm = HedgehogUtils.Forms.SuperForm.SuperFormDef.superFormDef;
-            superFollowUp.skillDescriptionToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_PARRY_FOLLOW_UP_DESCRIPTION";
-            superFollowUp.skillNameToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_PARRY_FOLLOW_UP_NAME";
+            superFollowUp.skillDescriptionToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_PARRY_FOLLOW_UP_DESCRIPTION";
+            superFollowUp.skillNameToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_PARRY_FOLLOW_UP_NAME";
             superFollowUp.icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texSuperFollowUpIcon");
             superFollowUp.baseRechargeInterval = 5f;
             SuperSkillReplacer.afterIDWAttack = superFollowUp;
 
             SkillDefInfo idwAttack = new SkillDefInfo
             {
-                skillName = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_IDW_ATTACK_NAME",
-                skillNameToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_IDW_ATTACK_NAME",
-                skillDescriptionToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_IDW_ATTACK_DESCRIPTION",
+                skillName = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_IDW_ATTACK_NAME",
+                skillNameToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_IDW_ATTACK_NAME",
+                skillDescriptionToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SECONDARY_IDW_ATTACK_DESCRIPTION",
                 keywordTokens = new string[]
-                    { SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_HOMING_KEYWORD" },
+                    { ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_HOMING_KEYWORD" },
                 skillIcon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texIDWAttackIcon"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(IDWAttackSearch)),
                 activationStateMachineName = "Body",
@@ -1027,8 +1027,8 @@ namespace SonicTheHedgehog.Modules.Survivors
             SuperParryExit.idwAttackSkillDef.requiredForm = HedgehogUtils.Forms.SuperForm.SuperFormDef.superFormDef;
 
             SuperSkillReplacer.boost = HedgehogUtils.Boost.SkillDefs.CreateBoostSkillDef<HedgehogUtils.Boost.SkillDefs.RequiresFormBoostSkillDef>(
-                SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_UTILITY_BOOST_NAME",
-                SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_UTILITY_BOOST_DESCRIPTION",
+                ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_UTILITY_BOOST_NAME",
+                ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_UTILITY_BOOST_DESCRIPTION",
                 Assets.mainAssetBundle.LoadAsset<Sprite>("texSuperBoostIcon"),
                 new EntityStates.SerializableEntityStateType(typeof(NewSuperBoost)),
                 new EntityStates.SerializableEntityStateType(typeof(BoostIdle)),
@@ -1037,25 +1037,25 @@ namespace SonicTheHedgehog.Modules.Survivors
             SuperSkillReplacer.boost.requiredForm = HedgehogUtils.Forms.SuperForm.SuperFormDef.superFormDef;
 
             grandSlam.activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.SuperUpgrades.SuperGrandSlamDash));
-            grandSlam.skillName = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_GRAND_SLAM_NAME";
-            grandSlam.skillNameToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_GRAND_SLAM_NAME";
-            grandSlam.skillDescriptionToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_GRAND_SLAM_DESCRIPTION";
+            grandSlam.skillName = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_GRAND_SLAM_NAME";
+            grandSlam.skillNameToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_GRAND_SLAM_NAME";
+            grandSlam.skillDescriptionToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_GRAND_SLAM_DESCRIPTION";
             grandSlam.skillIcon = Assets.mainAssetBundle.LoadAsset<Sprite>("texSuperGrandSlamIcon");
             SuperSkillReplacer.grandSlam = Modules.Skills.CreateSkillDef<HedgehogUtils.Forms.SkillDefs.RequiresFormSkillDef>(grandSlam);
             SuperSkillReplacer.grandSlam.requiredForm = HedgehogUtils.Forms.SuperForm.SuperFormDef.superFormDef;
 
             cyloop.activationState = new EntityStates.SerializableEntityStateType(typeof(SuperCyloop));
-            cyloop.skillName = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_CYLOOP_NAME";
-            cyloop.skillNameToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_CYLOOP_NAME";
-            cyloop.skillDescriptionToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_CYLOOP_DESCRIPTION";
+            cyloop.skillName = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_CYLOOP_NAME";
+            cyloop.skillNameToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_CYLOOP_NAME";
+            cyloop.skillDescriptionToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_CYLOOP_DESCRIPTION";
             cyloop.skillIcon = Assets.mainAssetBundle.LoadAsset<Sprite>("texSuperCyloopIcon");
             SuperSkillReplacer.cyloop = Modules.Skills.CreateSkillDef<RequiresFormCyloopSkillDef>(cyloop);
             SuperSkillReplacer.cyloop.requiredForm = SuperFormDef.superFormDef;
 
             quickCyloop.activationState = new EntityStates.SerializableEntityStateType(typeof(SuperQuickCyloopDash));
-            quickCyloop.skillName = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_QUICK_CYLOOP_NAME";
-            quickCyloop.skillNameToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_QUICK_CYLOOP_NAME";
-            quickCyloop.skillDescriptionToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_QUICK_CYLOOP_DESCRIPTION";
+            quickCyloop.skillName = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_QUICK_CYLOOP_NAME";
+            quickCyloop.skillNameToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_QUICK_CYLOOP_NAME";
+            quickCyloop.skillDescriptionToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SPECIAL_QUICK_CYLOOP_DESCRIPTION";
             quickCyloop.skillIcon = Assets.mainAssetBundle.LoadAsset<Sprite>("texSuperQuickCyloopIcon");
             SuperSkillReplacer.quickCyloop = Modules.Skills.CreateSkillDef<RequiresFormTargetSkillDef>(quickCyloop);
             SuperSkillReplacer.quickCyloop.requiredForm = SuperFormDef.superFormDef;
@@ -1072,8 +1072,8 @@ namespace SonicTheHedgehog.Modules.Survivors
         {
             Log.Message("Sonic Scepter skill started");
             HedgehogUtils.Boost.SkillDefs.BoostSkillDef skillDef = HedgehogUtils.Boost.SkillDefs.CreateBoostSkillDef<HedgehogUtils.Boost.SkillDefs.BoostSkillDef>(
-                SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SCEPTER_UTILITY_BOOST_NAME",
-                SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SCEPTER_UTILITY_BOOST_DESCRIPTION",
+                ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SCEPTER_UTILITY_BOOST_NAME",
+                ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SCEPTER_UTILITY_BOOST_DESCRIPTION",
                 Assets.mainAssetBundle.LoadAsset<Sprite>("texScepterBoostIcon"),
                 new EntityStates.SerializableEntityStateType(typeof(NewScepterBoost)),
                 new EntityStates.SerializableEntityStateType(typeof(BoostIdle)),
@@ -1081,12 +1081,12 @@ namespace SonicTheHedgehog.Modules.Survivors
                 sonicColor2);
 
             Log.Message("Sonic Scepter skill created? " +
-                      (ItemBase<AncientScepterItem>.instance.RegisterScepterSkill(skillDef, "SonicTheHedgehog",
+                      (ItemBase<AncientScepterItem>.instance.RegisterScepterSkill(skillDef, "ShadowTheHedgehog",
                           boostSkillDef)).ToString());
 
             HedgehogUtils.Boost.SkillDefs.RequiresFormBoostSkillDef superSkillDef = HedgehogUtils.Boost.SkillDefs.CreateBoostSkillDef<HedgehogUtils.Boost.SkillDefs.RequiresFormBoostSkillDef>(
-                SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SCEPTER_UTILITY_BOOST_NAME",
-                SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SCEPTER_UTILITY_BOOST_DESCRIPTION",
+                ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SCEPTER_UTILITY_BOOST_NAME",
+                ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_SUPER_SCEPTER_UTILITY_BOOST_DESCRIPTION",
                 Assets.mainAssetBundle.LoadAsset<Sprite>("texSuperScepterBoostIcon"),
                 new EntityStates.SerializableEntityStateType(typeof(NewScepterSuperBoost)),
                 new EntityStates.SerializableEntityStateType(typeof(BoostIdle)),
@@ -1095,7 +1095,7 @@ namespace SonicTheHedgehog.Modules.Survivors
             superSkillDef.requiredForm = HedgehogUtils.Forms.SuperForm.SuperFormDef.superFormDef;
 
             Log.Message("Super Sonic Scepter skill created? " +
-                      (ItemBase<AncientScepterItem>.instance.RegisterScepterSkill(superSkillDef, "SonicTheHedgehog",
+                      (ItemBase<AncientScepterItem>.instance.RegisterScepterSkill(superSkillDef, "ShadowTheHedgehog",
                           SuperSkillReplacer.boost)).ToString());
         }
         [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
@@ -1204,7 +1204,7 @@ namespace SonicTheHedgehog.Modules.Survivors
             #endregion
 
             #region AnointedSkin EnemiesReturns
-            if (SonicTheHedgehogPlugin.enemiesReturnsLoaded)
+            if (ShadowTheHedgehogPlugin.enemiesReturnsLoaded)
             {
                 skins.Add(AnointedSkinEnemiesReturns(defaultSkin));
             }
@@ -1215,12 +1215,12 @@ namespace SonicTheHedgehog.Modules.Survivors
         [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
         private SkinDef AnointedSkinEnemiesReturns(SkinDef skinToCopy)
         {
-            SkinDef anointedSkin = EnemiesReturns.Enemies.Judgement.AnointedSkins.CreateAnointedSkin("SonicTheHedgehog", skinToCopy, true, Assets.mainAssetBundle.LoadAsset<Sprite>("texSluggerSkinIcon"));
+            SkinDef anointedSkin = EnemiesReturns.Enemies.Judgement.AnointedSkins.CreateAnointedSkin("ShadowTheHedgehog", skinToCopy, true, Assets.mainAssetBundle.LoadAsset<Sprite>("texSluggerSkinIcon"));
             anointedSkin.name = SONIC_THE_HEDGEHOG_PREFIX + "ENEMIES_RETURNS_JUDGEMENT_SKIN";
             anointedSkin.nameToken = "ENEMIES_RETURNS_JUDGEMENT_SKIN_ANOINTED_NAME";
             anointedSkin.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texSluggerSkinIcon"); // REPLACE THIS ICON?
-            anointedSkin.AddBoostFlashReplacement(HedgehogUtils.Assets.CreateBoostFlashEffect("SonicAnointedPowerBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampWispSoul_png).WaitForCompletion(), sonicColor2));
-            anointedSkin.AddBoostAuraReplacement(HedgehogUtils.Assets.CreateBoostAuraEffect("SonicAnointedPowerBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampWispSoul_png).WaitForCompletion(), sonicColor2));
+            anointedSkin.AddBoostFlashReplacement(HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowSonicAnointedPowerBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampWispSoul_png).WaitForCompletion(), sonicColor2));
+            anointedSkin.AddBoostAuraReplacement(HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowSonicAnointedPowerBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampWispSoul_png).WaitForCompletion(), sonicColor2));
             anointedSkin.rendererInfos = ArrayUtils.Clone(prefabCharacterModel.baseRendererInfos);
             anointedSkin.rendererInfos[0].defaultMaterial = new Material(prefabCharacterModel.baseRendererInfos[0].defaultMaterial).FresnelEmission(AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampMoonArenaWall_png)).WaitForCompletion(), Assets.mainAssetBundle.LoadAsset<Texture>("texSuperSonicFresnelMask"), 3f, 5f);
 

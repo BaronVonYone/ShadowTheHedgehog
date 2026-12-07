@@ -1,21 +1,21 @@
 ﻿using RoR2.Achievements;
 using RoR2;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.SkillStates;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using SonicTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.Modules.Survivors;
 
-namespace SonicTheHedgehog.Modules.Achievements
+namespace ShadowTheHedgehog.Modules.Achievements
 {
     [RegisterAchievement(identifier, unlockableIdentifier, null, 5U, typeof(SonicClearUltimaServerAchievement))]
     public class SonicClearUltimaAchievement : BasePerSurvivorClearGameHexesAchievement
     {
-        public const string identifier = SonicTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "CLEARULTIMAACHIEVEMENT";
-        public const string unlockableIdentifier = SonicTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "CLEARULTIMAUNLOCKABLE";
+        public const string identifier = ShadowTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "CLEARULTIMAACHIEVEMENT";
+        public const string unlockableIdentifier = ShadowTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "CLEARULTIMAUNLOCKABLE";
         public override BodyIndex LookUpRequiredBodyIndex()
         {
-            return BodyCatalog.FindBodyIndex("SonicTheHedgehog");
+            return BodyCatalog.FindBodyIndex("ShadowTheHedgehog");
         }
         protected class SonicClearUltimaServerAchievement : BasePerSurvivorClearUltimaAchievement.BasePerSurvivorClearUltimaServerAchievement
         {

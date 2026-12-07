@@ -2,14 +2,14 @@
 using RoR2;
 using RoR2.Audio;
 using RoR2.Skills;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
 using System;
 using UnityEngine;
 using UnityEngine.Networking;
 
 // OUTDATED. See New Super Boost folder for updated ones
-namespace SonicTheHedgehog.SkillStates.SuperUpgrades
+namespace ShadowTheHedgehog.SkillStates.SuperUpgrades
 {
     public class OldSuperBoost : OldBoost
     {

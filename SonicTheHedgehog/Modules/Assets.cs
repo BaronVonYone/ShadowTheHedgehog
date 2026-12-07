@@ -7,16 +7,16 @@ using System.IO;
 using System.Collections.Generic;
 using RoR2.UI;
 using System;
-using SonicTheHedgehog.Components;
+using ShadowTheHedgehog.Components;
 using RoR2.Audio;
 using UnityEngine.AddressableAssets;
-using SonicTheHedgehog.SkillStates;
-using SonicTheHedgehog.Modules.Survivors;
+using ShadowTheHedgehog.SkillStates;
+using ShadowTheHedgehog.Modules.Survivors;
 using ThreeEyedGames;
 using RoR2.ContentManagement;
 using System.Linq;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     public static class Assets
     {
@@ -101,10 +101,10 @@ namespace SonicTheHedgehog.Modules
         public static string AddressablesDirectory { get; private set; }
 
         // CHANGE THIS
-        private const string assetbundleName = "sonicthehedgehogassetbundle";
+        private const string assetbundleName = "shadowthehedgehogassetbundle";
         //change this to your project's name if/when you've renamed it
-        private const string csProjName = "SonicTheHedgehog";
-        private const string dllName = "SonicTheHedgehog.dll";
+        private const string csProjName = "ShadowTheHedgehog";
+        private const string dllName = "ShadowTheHedgehog.dll";
 
         internal static void Initialize()
         {
@@ -145,8 +145,14 @@ namespace SonicTheHedgehog.Modules
                 {
                     // This catalog shit is an enigma
                     mainAssetBundle = AssetBundle.LoadFromFile(Assembly.GetExecutingAssembly().Location.Replace(dllName, assetbundleName));
-                    AddressablesDirectory = System.IO.Path.GetDirectoryName(SonicTheHedgehogPlugin.instance.Info.Location);
-                    Addressables.LoadContentCatalogAsync(System.IO.Path.Combine(AddressablesDirectory, "catalog.json")).WaitForCompletion();
+                    AddressablesDirectory = System.IO.Path.GetDirectoryName(ShadowTheHedgehogPlugin.instance.Info.Location);
+                    // The Metal skin assets live in an Addressables catalog shared with the original Sonic mod.
+                    // If Sonic is installed it has already loaded the same catalog, so we use its copy
+                    // (loading the same bundles twice would fail).
+                    if (!BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(ShadowTheHedgehogPlugin.originalSonicGUID))
+                    {
+                        Addressables.LoadContentCatalogAsync(System.IO.Path.Combine(AddressablesDirectory, "catalog.json")).WaitForCompletion();
+                    }
                 }
             }
             catch (Exception e)
@@ -211,12 +217,12 @@ namespace SonicTheHedgehog.Modules
             scepterElectricMat.SetTexture("_RemapTex", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampTeslaCoil_png).WaitForCompletion());
             scepterElectricMat.SetColor("_TintColor", new Color(3.5f, 1f, 4f));
             mainAssetBundle.LoadAsset<GameObject>("ScepterBoostElectricEffect").GetComponent<ParticleSystemRenderer>().trailMaterial = scepterElectricMat;
-            powerBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("SonicPowerBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefSecondaryFlameVFX1_png).WaitForCompletion(), SonicTheHedgehogCharacter.sonicColor2);
+            powerBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowSonicPowerBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefSecondaryFlameVFX1_png).WaitForCompletion(), ShadowTheHedgehogCharacter.sonicColor2);
             // Limiter Release glow: flame aura in gold/red. Change the Color to recolor it.
             limiterAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowLimiterAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefSecondaryFlameVFX1_png).WaitForCompletion(), new Color(1f, 0.75f, 0.1f));
-            powerBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("SonicPowerBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefSecondaryFlameVFX1_png).WaitForCompletion(), SonicTheHedgehogCharacter.sonicColor2);
+            powerBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowSonicPowerBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefSecondaryFlameVFX1_png).WaitForCompletion(), ShadowTheHedgehogCharacter.sonicColor2);
 
-            scepterPowerBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("SonicScepterPowerBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampNullifier_png).WaitForCompletion(), new Color(0.15f, 0.15f, 1f));
+            scepterPowerBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowSonicScepterPowerBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampNullifier_png).WaitForCompletion(), new Color(0.15f, 0.15f, 1f));
             AddScepterToBoostFlash(scepterPowerBoostFlashEffect);
             if (scepterPowerBoostFlashEffect)
             {
@@ -233,10 +239,10 @@ namespace SonicTheHedgehog.Modules
                     cycleOffset = 0f
                 };
             }
-            scepterPowerBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("SonicScepterPowerBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampNullifier_png).WaitForCompletion(), new Color(0.15f, 0.15f, 1f));
+            scepterPowerBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowSonicScepterPowerBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampNullifier_png).WaitForCompletion(), new Color(0.15f, 0.15f, 1f));
 
             Color windColor = new Color(0.07f, 0.07f, 0.07f);
-            scepterBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("SonicScepterBoostFlash", null, windColor, Color.magenta, false, 0.9f);
+            scepterBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowSonicScepterBoostFlash", null, windColor, Color.magenta, false, 0.9f);
             AddScepterToBoostFlash(scepterBoostFlashEffect);
             if (scepterBoostFlashEffect)
             {
@@ -253,16 +259,16 @@ namespace SonicTheHedgehog.Modules
                     cycleOffset = 0f
                 };
             }
-            scepterBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("SonicBoostAura", null, windColor, Color.black, Color.black, 0.9f);
+            scepterBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowSonicBoostAura", null, windColor, Color.black, Color.black, 0.9f);
 
 
-            boostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("SonicBoostFlash", null, windColor, Color.black, false, 0.9f);
-            boostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("SonicBoostAura", null, windColor, Color.black, Color.black, 0.9f);
+            boostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowSonicBoostFlash", null, windColor, Color.black, false, 0.9f);
+            boostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowSonicBoostAura", null, windColor, Color.black, Color.black, 0.9f);
 
-            superBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("SonicSuperBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampDroneFire_png).WaitForCompletion(), Color.white, SonicTheHedgehogCharacter.superSonicColor, true, 1.25f);
-            superBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("SonicSuperBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampDroneFire_png).WaitForCompletion(), Color.white, SonicTheHedgehogCharacter.superSonicColor, new Color(1f, 0.8f, 0.6f), 1.25f);
+            superBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowSonicSuperBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampDroneFire_png).WaitForCompletion(), Color.white, ShadowTheHedgehogCharacter.superSonicColor, true, 1.25f);
+            superBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowSonicSuperBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampDroneFire_png).WaitForCompletion(), Color.white, ShadowTheHedgehogCharacter.superSonicColor, new Color(1f, 0.8f, 0.6f), 1.25f);
 
-            scepterSuperBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("SonicScepterSuperBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampBanditSlash_png).WaitForCompletion(), Color.white, SonicTheHedgehogCharacter.superSonicColor2, true, 1.25f);
+            scepterSuperBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowSonicScepterSuperBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampBanditSlash_png).WaitForCompletion(), Color.white, ShadowTheHedgehogCharacter.superSonicColor2, true, 1.25f);
             AddScepterToBoostFlash(scepterSuperBoostFlashEffect);
             if (scepterSuperBoostFlashEffect)
             {
@@ -279,7 +285,7 @@ namespace SonicTheHedgehog.Modules
                     cycleOffset = 0f
                 };
             }
-            scepterSuperBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("SonicScepterSuperBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampBanditSlash_png).WaitForCompletion(), Color.white, SonicTheHedgehogCharacter.superSonicColor2, new Color(1f, 0.15f, 0.5f), 1.25f);
+            scepterSuperBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowSonicScepterSuperBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampBanditSlash_png).WaitForCompletion(), Color.white, ShadowTheHedgehogCharacter.superSonicColor2, new Color(1f, 0.15f, 0.5f), 1.25f);
 
             grandSlamHitEffect = Assets.LoadEffect("SonicGrandSlamKickHit", "", true, 0.7f);
 
@@ -295,7 +301,7 @@ namespace SonicTheHedgehog.Modules
             powerBoostHud = Assets.mainAssetBundle.LoadAsset<GameObject>("PowerParticles");
             powerBoostHud.AddComponent<PowerBoostHUD>();
 
-            faceplantDecal = PrefabAPI.CreateEmptyPrefab("SonicFaceplantDecal", false);
+            faceplantDecal = PrefabAPI.CreateEmptyPrefab("ShadowSonicFaceplantDecal", false);
             faceplantDecal.transform.localScale = new Vector3(2.3f, 2.3f, 2.3f);
             Decal faceplantDecalComponent = faceplantDecal.AddComponent<Decal>();
             faceplantDecalComponent.Fade = 1f;

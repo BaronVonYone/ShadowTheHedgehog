@@ -1,6 +1,6 @@
 ﻿using EntityStates;
 
-namespace SonicTheHedgehog.SkillStates.Initial
+namespace ShadowTheHedgehog.SkillStates.Initial
 {
     public class Release : BaseState
     {

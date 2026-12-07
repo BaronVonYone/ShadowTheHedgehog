@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     // Limiter Release as a 5th skill icon on the skill bar, sitting above the special (M3) icon,
     // so it looks and reads like a normal skill:

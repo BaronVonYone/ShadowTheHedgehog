@@ -1,8 +1,8 @@
 ﻿using HedgehogUtils.Boost;
 using RoR2;
 using RoR2.HudOverlay;
-using SonicTheHedgehog.Modules;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.Modules;
+using ShadowTheHedgehog.SkillStates;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.Components
+namespace ShadowTheHedgehog.Components
 {
     public class PowerBoostLogic : HedgehogUtils.Boost.BoostLogic
     {  

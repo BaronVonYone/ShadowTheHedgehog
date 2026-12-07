@@ -1,12 +1,12 @@
 ﻿using BepInEx.Logging;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Modules;
 using System.Security;
 using System.Security.Permissions;
 
 [module: UnverifiableCode]
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
 
-namespace SonicTheHedgehog
+namespace ShadowTheHedgehog
 {
     internal static class Log
     {

@@ -2,12 +2,12 @@
 using HedgehogUtils.Voicelines;
 using RoR2;
 using RoR2.Skills;
-using SonicTheHedgehog.Components;
-using SonicTheHedgehog.Modules;
+using ShadowTheHedgehog.Components;
+using ShadowTheHedgehog.Modules;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace SonicTheHedgehog.SkillStates
+namespace ShadowTheHedgehog.SkillStates
 {
     public class ParryExit : BaseSkillState
     {

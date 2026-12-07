@@ -1,18 +1,18 @@
 ﻿using RoR2.Achievements;
 using RoR2;
-using SonicTheHedgehog.SkillStates;
+using ShadowTheHedgehog.SkillStates;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SonicTheHedgehog.Modules.Achievements
+namespace ShadowTheHedgehog.Modules.Achievements
 {
     // I have no god damn clue what SonicSkills.Parry is or what a reward identifier is I just ignore it and hope it works
     [RegisterAchievement(identifier, unlockableIdentifier, null, 3)]
     public class SonicHomingAttackAirborneAchievement : BaseAchievement
     {
-        public const string identifier = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE";
-        public const string unlockableIdentifier = "SonicSkills.Parry";
+        public const string identifier = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE";
+        public const string unlockableIdentifier = "ShadowTheHedgehogSkills.Parry";
         // Hit countRequired different enemies with a homing attack without touching the ground (Unlocks Parry)
         private int count;
         private readonly List<HealthComponent> hitEnemies = new List<HealthComponent>();
@@ -27,7 +27,7 @@ namespace SonicTheHedgehog.Modules.Achievements
 
         public override BodyIndex LookUpRequiredBodyIndex()
         {
-            return BodyCatalog.FindBodyIndex("SonicTheHedgehog");
+            return BodyCatalog.FindBodyIndex("ShadowTheHedgehog");
         }
 
         public override void OnBodyRequirementMet()

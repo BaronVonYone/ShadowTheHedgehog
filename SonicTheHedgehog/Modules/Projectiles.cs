@@ -2,14 +2,14 @@
 using RoR2;
 using RoR2.ContentManagement;
 using RoR2.Projectile;
-using SonicTheHedgehog.Components;
+using ShadowTheHedgehog.Components;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-namespace SonicTheHedgehog.Modules
+namespace ShadowTheHedgehog.Modules
 {
     public static class Projectiles
     {
