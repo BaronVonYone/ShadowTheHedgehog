@@ -42,6 +42,7 @@ namespace SonicTheHedgehog.Components
         private void Start()
         {
             this.bodyStateMachine = EntityStateMachine.FindByCustomName(gameObject, "Body");
+            AttachShadowAnimator();
         }
 
         private void Update()
@@ -64,6 +65,14 @@ namespace SonicTheHedgehog.Components
             {
                 this.bodyStateMachine.SetInterruptState(new LimiterRelease(), InterruptPriority.PrioritySkill);
             }
+        }
+
+        // Shadow's own animations (Components/ShadowAnimator.cs) go on the model's Animator
+        private void AttachShadowAnimator()
+        {
+            Transform model = this.body && this.body.modelLocator ? this.body.modelLocator.modelTransform : null;
+            Animator animator = model ? model.GetComponentInChildren<Animator>(true) : null;
+            if (animator && !animator.GetComponent<ShadowAnimator>()) animator.gameObject.AddComponent<ShadowAnimator>();
         }
 
         private void FixedUpdate()

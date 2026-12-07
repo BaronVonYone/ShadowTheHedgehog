@@ -8,28 +8,75 @@ using UnityEngine.Networking;
 namespace SonicTheHedgehog.SkillStates
 {
     // X with at least 25% gauge: take the limiters off.
-    // While off: Chaos Mode stats, infinite boost meter and upgraded skills. The gauge drains.
+    // Shadow plays his inhibitor-ring removal (invincible while it plays), then the limiters are off:
+    // Chaos Mode stats, infinite boost meter and upgraded skills while the gauge drains.
     public class LimiterRelease : BaseState
     {
-        private const float duration = 0.4f;
+        // ---- Values you can tune ----
+        public static float animSpeed = 1.5f;       // 1 = his full 3.7s animation, higher = quicker
+        public static float ringOneTime = 1.157f;   // moments in the animation where a ring comes off (at speed 1)
+        public static float ringTwoTime = 2.5f;
+        public const float animLength = 3.67f;
+
+        private float duration;
+        private bool ringOne;
+        private bool ringTwo;
+        private bool released;
 
         public override void OnEnter()
         {
             base.OnEnter();
-            Util.PlaySound("Play_shadow_ring_release", base.gameObject);
+            this.duration = animLength / Mathf.Max(0.1f, animSpeed);
+            Util.PlaySound("Play_shadow_chaosmode_start", base.gameObject);
             if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
-
-            if (NetworkServer.active && !base.characterBody.HasBuff(Buffs.limiterBuff))
-            {
-                base.characterBody.AddBuff(Buffs.limiterBuff);
-            }
+            ShadowAnimator.Play(base.GetModelTransform(), base.isGrounded ? "Shadow_Uninhibit" : "Shadow_UninhibitAir",
+                loop: false, stopOnMove: false, holdAtEnd: true, speed: animSpeed, restart: true);
+            if (NetworkServer.active) base.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if (base.characterMotor) base.characterMotor.velocity = Vector3.zero; // short power-up pose
-            if (base.isAuthority && base.fixedAge >= duration) this.outer.SetNextStateToMain();
+            if (base.characterMotor) base.characterMotor.velocity = Vector3.zero; // hang in place while the rings come off
+
+            if (!this.ringOne && base.fixedAge >= ringOneTime / animSpeed)
+            {
+                this.ringOne = true;
+                Util.PlaySound("Play_shadow_ring_release", base.gameObject);
+            }
+            if (!this.ringTwo && base.fixedAge >= ringTwoTime / animSpeed)
+            {
+                this.ringTwo = true;
+                Util.PlaySound("Play_shadow_ring_release", base.gameObject);
+            }
+
+            if (base.fixedAge >= this.duration)
+            {
+                Release();
+                if (base.isAuthority) this.outer.SetNextStateToMain();
+            }
+        }
+
+        // Limiters come off at the end of the animation (so the gauge doesn't drain while it plays)
+        private void Release()
+        {
+            if (this.released) return;
+            this.released = true;
+            if (NetworkServer.active && !base.characterBody.HasBuff(Buffs.limiterBuff) && base.healthComponent && base.healthComponent.alive)
+            {
+                base.characterBody.AddBuff(Buffs.limiterBuff);
+            }
+        }
+
+        public override void OnExit()
+        {
+            Release(); // also if something interrupted it
+            if (NetworkServer.active && base.characterBody.HasBuff(RoR2Content.Buffs.HiddenInvincibility))
+            {
+                base.characterBody.RemoveBuff(RoR2Content.Buffs.HiddenInvincibility);
+            }
+            ShadowAnimator.Stop(base.GetModelTransform());
+            base.OnExit();
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()
@@ -55,6 +102,9 @@ namespace SonicTheHedgehog.SkillStates
         {
             base.OnEnter();
             if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
+            // Shadow puts his rings back on; moving cancels the rest of the animation
+            ShadowAnimator.Play(base.GetModelTransform(), base.isGrounded ? "Shadow_Reinhibit" : "Shadow_ReinhibitAir",
+                loop: false, stopOnMove: true, restart: true);
 
             ShadowPowerController controller = base.GetComponent<ShadowPowerController>();
             float left = controller ? controller.Gauge / (float)ShadowPowerController.maxGauge : 0f;

@@ -53,7 +53,9 @@ namespace SonicTheHedgehog.SkillStates
             this.controlHoldTime = limitersOff ? limiterControlHoldTime : chaosControlHoldTime;
             this.blastHoldTime = limitersOff ? limiterBlastHoldTime : chaosBlastHoldTime;
             Util.PlaySound("Play_mage_m2_charge", base.gameObject);
-            base.PlayAnimation("FullBody, Override", "ParryEnter", "Slash.playbackRate", 0.3f); // charge-up pose (stand-in until Shadow has his own)
+            base.PlayAnimation("FullBody, Override", "ParryEnter", "Slash.playbackRate", 0.3f);
+            // Shadow's Chaos Blast charge pose, held on its first frame while you decide
+            ShadowAnimator.Play(base.GetModelTransform(), "Shadow_ChaosBlastCharge", loop: false, stopOnMove: false, holdAtEnd: true, speed: 0f);
         }
 
         public override void FixedUpdate()
@@ -97,6 +99,7 @@ namespace SonicTheHedgehog.SkillStates
                 base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
             }
             if (!this.finished) base.PlayAnimation("FullBody, Override", "BufferEmpty"); // interrupted: drop the pose
+            if (!this.finished) ShadowAnimator.Stop(base.GetModelTransform());
             base.OnExit();
         }
 
@@ -115,6 +118,15 @@ namespace SonicTheHedgehog.SkillStates
         {
             base.OnEnter();
             base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", duration);
+            if (this.power == 0)
+            {
+                // Chaos Mode: Shadow's activation pose; moving cancels it
+                ShadowAnimator.Play(base.GetModelTransform(), "Shadow_ChaosModeActivate", loop: false, stopOnMove: true, restart: true);
+            }
+            else
+            {
+                ShadowAnimator.Stop(base.GetModelTransform());
+            }
             if (NetworkServer.active)
             {
                 switch (this.power)
@@ -251,7 +263,8 @@ namespace SonicTheHedgehog.SkillStates
                 this.indicator.transform.localScale = Vector3.one * startRadius;
             }
             Util.PlaySound("Play_shadow_chaosblast_chargeup", base.gameObject);
-            base.PlayAnimation("FullBody, Override", "ParryEnter", "Slash.playbackRate", 0.3f); // hold the charge pose
+            base.PlayAnimation("FullBody, Override", "ParryEnter", "Slash.playbackRate", 0.3f);
+            ShadowAnimator.Play(base.GetModelTransform(), "Shadow_ChaosBlastCharge", loop: false, stopOnMove: false, holdAtEnd: true, speed: 1f, restart: true);
         }
 
         public override void FixedUpdate()
@@ -389,6 +402,7 @@ namespace SonicTheHedgehog.SkillStates
         {
             if (this.indicator) Destroy(this.indicator);
             base.PlayAnimation("FullBody, Override", "BufferEmpty");
+            ShadowAnimator.Stop(base.GetModelTransform());
             if (base.cameraTargetParams) base.cameraTargetParams.RemoveParamsOverride(this.cameraHandle, 0.8f);
             if (NetworkServer.active && base.characterBody.HasBuff(Buffs.chaosChargeBuff)) base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
             base.OnExit();

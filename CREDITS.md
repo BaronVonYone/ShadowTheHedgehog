@@ -9,7 +9,8 @@ Made by **BaronVonYone**.
 - **HedgehogUtils** by **ds_gaming** (dependency: boost, momentum, launch and form systems).
 - **Shadow model, textures, animations, sounds and icons:** from the **ShadowTheHedgehog** mod by **CAG774**,
   licensed under the Apache License 2.0. Packed in `SonicTheHedgehog/ShadowAssets/` and used by
-  `Modules/ShadowModel.cs` (model, textures, icons, sound bank). Huge thanks for the work on these.
+  `Modules/ShadowModel.cs` (model, textures, icons, sound bank). His animation player is adapted in
+  `Components/ShadowAnimator.cs`. Huge thanks for the work on these.
 - **Planned model (not used yet):** "Shadow The Hedgehog" by **HiddenMatrixYT** on Sketchfab,
   licensed under CC Attribution (CC BY 4.0):
   https://sketchfab.com/3d-models/shadow-the-hedgehog-14bd84573d5a437e89dbcd752d5993c1
@@ -37,3 +38,5 @@ Modified or added by BaronVonYone:
   `Modules/Config.cs`, `Modules/StaticValues.cs`, `Modules/Assets.cs`, `Content/MyCharacter.cs` and `SonicPlugin.cs`.
 - Shadow's model, textures, icons and sounds from CAG774's mod added in `SonicTheHedgehog/ShadowAssets/` and
   `Modules/ShadowModel.cs`; skill icons, portrait and sounds switched over in the skill files and `Content/MyCharacter.cs`.
+- Shadow's animations: `Components/ShadowAnimator.cs` (adapted from CAG774's mod), hooked into Chaos Power,
+  Chaos Blast, Chaos Mode and Limiter Release / End; Limiter Release now plays the ring-removal animation.
