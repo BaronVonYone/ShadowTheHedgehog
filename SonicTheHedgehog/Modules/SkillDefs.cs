@@ -38,7 +38,7 @@ namespace SonicTheHedgehog.Modules
                 if (homingTracker && homingTracker.CanHomingAttack())
                 {
                     Type homingType = ((MeleeSkillDef)skillSlot.skillDef).homingAttackState.stateType;
-                    // Shadow: teleport blink instead of the dash (only in Chaos Mode or with limiters off, see ChaosBlink.onlyWhenLimitersOff)
+                    // Shadow: Chaos Snap instead of the dash (see ChaosBlink.onlyWhenLimitersOff)
                     if (skillSlot.characterBody && skillSlot.characterBody.GetComponent<ShadowPowerController>()
                         && (!ChaosBlink.onlyWhenLimitersOff || skillSlot.characterBody.HasBuff(Buffs.limiterBuff) || skillSlot.characterBody.HasBuff(Buffs.chaosModeBuff)))
                     {

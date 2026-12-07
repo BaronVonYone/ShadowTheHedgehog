@@ -8,14 +8,17 @@ using UnityEngine.Networking;
 
 namespace SonicTheHedgehog.SkillStates
 {
-    // Chaos Mode / limiters-off homing attack ("Chaos Snap"):
-    // Shadow instantly snaps to just behind the locked-on enemy and the normal homing attack fires
-    // from there right away, so you get the same hit, freeze, launch-up and backflip with no travel time.
+    // Shadow's homing attack ("Chaos Snap"):
+    // Shadow vanishes, reappears just behind (and slightly above) the locked-on enemy, and the normal
+    // homing attack fires from there: same hit, freeze, launch-up and backflip.
+    // Normally there is a short moment between vanishing and reappearing; in Chaos Mode or with limiters off it is instant.
     // With no target, he blinks a short distance in the aim direction instead.
     public class ChaosBlink : BaseSkillState
     {
         // ---- Values you can tune ----
-        public static bool onlyWhenLimitersOff = true;   // true: normal dash homing attack, snap only in Chaos Mode or with limiters off. false: always snap
+        public static bool onlyWhenLimitersOff = false;  // false: always snap. true: normal dash, snap only in Chaos Mode / limiters off
+        public static float normalSnapDelay = 0.18f;     // time spent vanished before reappearing (normal mode)
+        public static float fastSnapDelay = 0f;          // same, in Chaos Mode / limiters off (0 = instant)
         public static float distanceBehindTarget = 1.5f; // gap between you and the enemy's back (added to its size)
         public static float heightAboveTarget = 0.5f;    // appear slightly above the enemy's back
         public static float noTargetBlinkDistance = 12f;
@@ -26,6 +29,11 @@ namespace SonicTheHedgehog.SkillStates
         public HurtBox target; // set by MeleeSkillDef.DecideNextState
 
         private Vector3 blinkDirection;
+        private float snapDelay;
+        private bool snapped;
+        private float snapTime;
+        private bool hidden;
+        private CharacterModel characterModel;
 
         public override void OnEnter()
         {
@@ -35,6 +43,9 @@ namespace SonicTheHedgehog.SkillStates
                 blinkEffect = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Huntress/HuntressBlinkEffect.prefab").WaitForCompletion();
             }
 
+            bool fast = base.characterBody.HasBuff(Buffs.chaosModeBuff) || base.characterBody.HasBuff(Buffs.limiterBuff);
+            this.snapDelay = fast ? fastSnapDelay : normalSnapDelay;
+
             this.blinkDirection = this.target
                 ? (this.target.transform.position - base.transform.position).normalized
                 : base.GetAimRay().direction;
@@ -42,7 +53,52 @@ namespace SonicTheHedgehog.SkillStates
             Util.PlaySound("Play_huntress_shift_mini_blink", base.gameObject);
             PlayBlinkEffect(base.characterBody.corePosition);
 
+            if (this.snapDelay > 0f)
+            {
+                // Vanish while "in transit"
+                Transform modelTransform = base.GetModelTransform();
+                if (modelTransform) this.characterModel = modelTransform.GetComponent<CharacterModel>();
+                if (this.characterModel)
+                {
+                    this.characterModel.invisibilityCount++;
+                    this.hidden = true;
+                }
+                if (NetworkServer.active) base.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
+            }
+            else
+            {
+                Snap();
+            }
+        }
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            if (!this.snapped)
+            {
+                if (base.isAuthority) base.characterMotor.velocity = Vector3.zero;
+                if (base.fixedAge >= this.snapDelay) Snap();
+                return;
+            }
+
+            // Only reached with no target: a short pause after the blink
+            if (base.isAuthority)
+            {
+                base.characterMotor.velocity = Vector3.zero;
+                if (base.fixedAge - this.snapTime >= noTargetDuration) this.outer.SetNextStateToMain();
+            }
+        }
+
+        private void Snap()
+        {
+            this.snapped = true;
+            this.snapTime = base.fixedAge;
+            Reappear();
+
             if (!base.isAuthority) return;
+
+            // The enemy might have died while we were vanished
+            if (this.target && (!this.target.healthComponent || !this.target.healthComponent.alive)) this.target = null;
 
             base.characterMotor.Motor.ForceUnground();
             Vector3 destination = FindDestination();
@@ -53,7 +109,7 @@ namespace SonicTheHedgehog.SkillStates
             facing.y = 0f;
             if (facing.sqrMagnitude > 0.01f) base.characterDirection.forward = facing.normalized;
 
-            PlayBlinkEffect(destination);
+            PlayBlinkEffect(destination, true); // only the owner runs this, so send it to everyone
 
             if (this.target)
             {
@@ -66,15 +122,23 @@ namespace SonicTheHedgehog.SkillStates
             }
         }
 
-        public override void FixedUpdate()
+        private void Reappear()
         {
-            base.FixedUpdate();
-            // Only reached with no target: a short pause after the blink
-            if (base.isAuthority)
+            if (this.hidden && this.characterModel)
             {
-                base.characterMotor.velocity = Vector3.zero;
-                if (base.fixedAge >= noTargetDuration) this.outer.SetNextStateToMain();
+                this.characterModel.invisibilityCount--;
+                this.hidden = false;
             }
+            if (NetworkServer.active && base.characterBody.HasBuff(RoR2Content.Buffs.HiddenInvincibility))
+            {
+                base.characterBody.RemoveBuff(RoR2Content.Buffs.HiddenInvincibility);
+            }
+        }
+
+        public override void OnExit()
+        {
+            Reappear();
+            base.OnExit();
         }
 
         private Vector3 FindDestination()
@@ -118,7 +182,7 @@ namespace SonicTheHedgehog.SkillStates
             return start + toWanted;
         }
 
-        private void PlayBlinkEffect(Vector3 position)
+        private void PlayBlinkEffect(Vector3 position, bool transmit = false)
         {
             if (blinkEffect)
             {
@@ -126,7 +190,7 @@ namespace SonicTheHedgehog.SkillStates
                 {
                     origin = position,
                     rotation = Util.QuaternionSafeLookRotation(this.blinkDirection)
-                }, false);
+                }, transmit);
             }
         }
 

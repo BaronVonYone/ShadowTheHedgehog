@@ -55,16 +55,6 @@ namespace SonicTheHedgehog.SkillStates
         protected GameObject homingAttackEffect;
 
         public float duration;
-
-        // Shadow: the normal dash homing attack is a bit slower than Sonic's.
-        // In Chaos Mode / with limiters off he uses the Chaos Snap (ChaosBlink) instead, so this doesn't matter there.
-        public static float shadowNormalHomingSpeedMultiplier = 0.85f;
-        protected float ShadowSpeedMultiplier()
-        {
-            if (!base.characterBody || !base.characterBody.GetComponent<ShadowPowerController>()) return 1f;
-            if (base.characterBody.HasBuff(Buffs.chaosModeBuff) || base.characterBody.HasBuff(Buffs.limiterBuff)) return 1f;
-            return shadowNormalHomingSpeedMultiplier;
-        }
         private bool hasFired;
         private float hitPauseTimer;
         private OverlapAttack attack;
@@ -89,7 +79,7 @@ namespace SonicTheHedgehog.SkillStates
             //this.homingAttackEffect = UnityEngine.GameObject.Instantiate<GameObject>(Assets.homingAttackTrailEffect, base.FindModelChild("MainHurtbox"));
             this.hasFired = false;
             this.maxHomingAttackRange = homingTracker.MaxRange();
-            this.homingAttackSpeed = homingTracker.Speed() * ShadowSpeedMultiplier();
+            this.homingAttackSpeed = homingTracker.Speed();
             this.homingAttackOvershoot = 1.4f;
 
             if (NetworkServer.active)
@@ -271,7 +261,7 @@ namespace SonicTheHedgehog.SkillStates
                 {
                     if (fixedAge < this.estimatedHomingAttackTime)
                     {
-                        this.homingAttackSpeed = homingTracker.Speed() * ShadowSpeedMultiplier();
+                        this.homingAttackSpeed = homingTracker.Speed();
                         if (this.target != null)
                         {
                             targetDirection = this.target.transform.position - base.characterMotor.transform.position;
