@@ -41,5 +41,6 @@ Modified or added by BaronVonYone:
   `Modules/ShadowModel.cs`; skill icons, portrait and sounds switched over in the skill files and `Content/MyCharacter.cs`.
 - Shadow's animations: `Components/ShadowAnimator.cs` (adapted from CAG774's mod), hooked into Chaos Power,
   Chaos Blast, Chaos Mode and Limiter Release / End; Limiter Release now plays the ring-removal animation.
-- Effects recolored for Shadow: red homing attack, orange Chaos Control flash, red flames in Chaos Mode
+- Effects recolored for Shadow: red homing attack, orange Chaos Control flash, dark red flames in Chaos Mode,
+  yellow body glow with limiters off
   (`Modules/ChaosBlastEffects.cs`); jet-shoe trails while sprinting (`Components/ShadowJetTrails.cs`).

@@ -38,7 +38,28 @@ namespace SonicTheHedgehog.Modules
             new Color(1f, 0.95f, 0.75f, 1f),
         };
         public static Color homingColor = new Color(1f, 0.1f, 0.05f, 1f); // homing attack launch/hit/trail
-        public static BurnEffectController.EffectParams chaosModeFire;  // red flames on the body in Chaos Mode
+        public static BurnEffectController.EffectParams chaosModeFire;
+        public static Color chaosFireColor = new Color(0.55f, 0.02f, 0.02f, 1f); // dark red Chaos Mode flames
+        public static Color[] darkRedRampColors =
+        {
+            new Color(0f, 0f, 0f, 0f),
+            new Color(0.12f, 0f, 0f, 0.6f),
+            new Color(0.35f, 0f, 0f, 0.85f),
+            new Color(0.65f, 0.02f, 0.02f, 1f),
+            new Color(0.9f, 0.12f, 0.08f, 1f),   // hottest spots stay red, never yellow
+        };
+        public static Material limiterGlowOverlay;   // yellow body glow with limiters off (rings mode)
+        public static Color limiterGlowColor = new Color(1f, 0.82f, 0.2f, 1f);
+        public static Color[] yellowRampColors =
+        {
+            new Color(0f, 0f, 0f, 0f),
+            new Color(0.3f, 0.2f, 0f, 0.5f),
+            new Color(0.9f, 0.7f, 0.1f, 0.85f),
+            new Color(1f, 0.88f, 0.3f, 1f),
+            new Color(1f, 1f, 0.8f, 1f),
+        };
+        private static Texture2D darkRedRamp;
+        private static Texture2D yellowRamp;  // red flames on the body in Chaos Mode
 
         private static Texture2D ramp;
         private static Texture2D orangeRamp;
@@ -47,6 +68,8 @@ namespace SonicTheHedgehog.Modules
         {
             ramp = MakeRamp(rampColors);
             orangeRamp = MakeRamp(orangeRampColors);
+            darkRedRamp = MakeRamp(darkRedRampColors);
+            yellowRamp = MakeRamp(yellowRampColors);
 
             // Homing attack effects: Sonic's blue -> Shadow's red (same prefabs, recolored in place)
             HueShift(Assets.homingAttackLaunchEffect, homingColor);
@@ -103,6 +126,13 @@ namespace SonicTheHedgehog.Modules
                 if (chaosModeOverlay.HasProperty("_TintColor")) chaosModeOverlay.SetColor("_TintColor", chaosModeGlowColor);
                 if (chaosModeOverlay.HasProperty("_Color")) chaosModeOverlay.SetColor("_Color", chaosModeGlowColor);
                 if (chaosModeOverlay.HasProperty("_RemapTex")) chaosModeOverlay.SetTexture("_RemapTex", ramp);
+
+                // Yellow glow for limiters off (rings mode)
+                limiterGlowOverlay = new Material(energized);
+                limiterGlowOverlay.name = "matShadowLimiterGlow";
+                if (limiterGlowOverlay.HasProperty("_TintColor")) limiterGlowOverlay.SetColor("_TintColor", limiterGlowColor);
+                if (limiterGlowOverlay.HasProperty("_Color")) limiterGlowOverlay.SetColor("_Color", limiterGlowColor);
+                if (limiterGlowOverlay.HasProperty("_RemapTex")) limiterGlowOverlay.SetTexture("_RemapTex", yellowRamp);
             }
 
             GameObject sphere = Load("RoR2/Base/Vagrant/VagrantNovaAreaIndicator.prefab");
@@ -165,15 +195,16 @@ namespace SonicTheHedgehog.Modules
                 if (normal.fireEffectPrefab)
                 {
                     fire = PrefabAPI.InstantiateClone(normal.fireEffectPrefab, "ShadowChaosModeFire", false);
-                    Recolor(fire);
+                    Recolor(fire, chaosFireColor, darkRedRamp);
+                    HueShift(fire, chaosFireColor);
                 }
                 Material overlay = null;
                 if (normal.overlayMaterial)
                 {
                     overlay = new Material(normal.overlayMaterial);
-                    if (overlay.HasProperty("_TintColor")) overlay.SetColor("_TintColor", mainColor);
-                    if (overlay.HasProperty("_Color")) overlay.SetColor("_Color", mainColor);
-                    if (overlay.HasProperty("_RemapTex")) overlay.SetTexture("_RemapTex", ramp);
+                    if (overlay.HasProperty("_TintColor")) overlay.SetColor("_TintColor", chaosFireColor);
+                    if (overlay.HasProperty("_Color")) overlay.SetColor("_Color", chaosFireColor);
+                    if (overlay.HasProperty("_RemapTex")) overlay.SetTexture("_RemapTex", darkRedRamp);
                 }
                 chaosModeFire = new BurnEffectController.EffectParams
                 {

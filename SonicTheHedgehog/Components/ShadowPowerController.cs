@@ -130,15 +130,9 @@ namespace SonicTheHedgehog.Components
 
         private void ShowGlow()
         {
-            // Flame aura around the body
-            if (Modules.Assets.limiterAuraEffect && this.body.coreTransform)
-            {
-                this.auraHelper = EffectManager.GetAndActivatePooledEffect(Modules.Assets.limiterAuraEffect, this.body.coreTransform, true);
-                if (this.auraHelper) this.aura = this.auraHelper.gameObject;
-            }
-
-            // Burning glow on the model itself
-            AddOverlay("Materials/matOnHelfire");
+            // Limiters off (rings mode): just a yellow glow on the body
+            if (Modules.ChaosBlastEffects.limiterGlowOverlay) AddOverlay(Modules.ChaosBlastEffects.limiterGlowOverlay);
+            else AddOverlay("Materials/matOnHelfire");
         }
 
         private void AddOverlay(string materialPath)
