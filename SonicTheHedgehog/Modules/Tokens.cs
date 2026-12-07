@@ -85,6 +85,12 @@ namespace SonicTheHedgehog.Modules
 
             #region Sonic Boom
 
+            LanguageAPI.Add(prefix + "SECONDARY_CHAOS_SPEAR_NAME", "Chaos Spear");
+            LanguageAPI.Add(prefix + "SECONDARY_CHAOS_SPEAR_DESCRIPTION",
+                "<style=cIsDamage>Stunning</style>. Hold to charge, then release to throw <style=cIsUtility>auto-aimed</style> spears. " +
+                "<style=cIsUtility>Lv1</style>: 3 spears for <style=cIsDamage>100% damage</style> each. " +
+                "<style=cIsUtility>Lv2</style>: 9 spears for <style=cIsDamage>80% damage</style> each. " +
+                "<style=cIsUtility>Lv3</style>: 15 spears for <style=cIsDamage>70% damage</style> each. Charges faster with <style=cIsDamage>attack speed</style>.");
             LanguageAPI.Add(prefix + "SECONDARY_SONIC_BOOM_NAME", "Sonic Boom");
             LanguageAPI.Add(prefix + "SECONDARY_SONIC_BOOM_DESCRIPTION",
                 $"Fire shockwaves dealing <style=cIsDamage>{Modules.StaticValues.sonicBoomCount}x{100f * StaticValues.sonicBoomDamageCoefficient}% damage</style> and reducing <style=cIsDamage>armor</style> by <style=cIsDamage>{Modules.StaticValues.sonicBoomCount}x{StaticValues.sonicBoomDebuffArmorReduction}</style>.");

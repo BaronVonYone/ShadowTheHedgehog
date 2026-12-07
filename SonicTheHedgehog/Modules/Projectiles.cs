@@ -16,6 +16,7 @@ namespace SonicTheHedgehog.Modules
         internal static Material superProjectileMaterial;
         
         internal static GameObject sonicBoomPrefab;
+        internal static GameObject chaosSpearPrefab;
         internal static GameObject superSonicBoomPrefab;
         internal static GameObject superMeleePunchProjectilePrefab;
         internal static GameObject superMeleeKickProjectilePrefab;
@@ -29,11 +30,13 @@ namespace SonicTheHedgehog.Modules
             CreateProjectileMaterial();
             
             CreateSonicBoom();
+            CreateChaosSpear();
             CreateSuperSonicBoom();
             CreateSuperMeleeProjectile();
             CreateSuperSonicAfterimageRain();
 
             AddProjectile(sonicBoomPrefab);
+            AddProjectile(chaosSpearPrefab);
             AddProjectile(superSonicBoomPrefab);
 
             AddProjectile(superMeleePunchProjectilePrefab);
@@ -95,6 +98,47 @@ namespace SonicTheHedgehog.Modules
             if (Modules.Assets.mainAssetBundle.LoadAsset<GameObject>("SonicBoomGhost") != null) bombController.ghostPrefab = CreateGhostPrefab("SonicBoomGhost");
             bombController.startSound = "";
             bombController.allowPrediction = true;
+        }
+
+        private static void CreateChaosSpear()
+        {
+            chaosSpearPrefab = CloneProjectilePrefab("LemurianBigFireball", "ChaosSpearProjectile");
+            chaosSpearPrefab.transform.localScale *= 0.35f;
+
+            ProjectileImpactExplosion impact = chaosSpearPrefab.GetComponent<ProjectileImpactExplosion>();
+            InitializeImpactExplosion(impact);
+            impact.blastRadius = 2.5f;
+            impact.blastProcCoefficient = 0.5f;
+            impact.destroyOnEnemy = true;
+            impact.destroyOnWorld = true;
+            impact.lifetime = 1.5f;
+            impact.impactEffect = Modules.Assets.sonicBoomImpactEffect;
+            impact.timerAfterImpact = false;
+            impact.lifetimeAfterImpact = 0f;
+
+            ProjectileDamage damage = chaosSpearPrefab.GetComponent<ProjectileDamage>();
+            damage.damageType = DamageType.Stun1s;
+            damage.damageType.damageSource = DamageSource.Secondary;
+
+            // Light homing so spears curve onto enemies that move
+            ProjectileSimple simple = chaosSpearPrefab.GetComponent<ProjectileSimple>();
+            simple.updateAfterFiring = true;
+            if (!chaosSpearPrefab.GetComponent<ProjectileTargetComponent>()) chaosSpearPrefab.AddComponent<ProjectileTargetComponent>();
+            ProjectileSphereTargetFinder finder = chaosSpearPrefab.AddComponent<ProjectileSphereTargetFinder>();
+            finder.lookRange = 12f;
+            finder.targetSearchInterval = 0.1f;
+            finder.onlySearchIfNoTarget = true;
+            finder.allowTargetLoss = false;
+            finder.testLoS = true;
+            ProjectileSteerTowardTarget steer = chaosSpearPrefab.AddComponent<ProjectileSteerTowardTarget>();
+            steer.rotationSpeed = 540f;
+
+            // Placeholder look: reuses the Sonic Boom visual. Swap "SonicBoomGhost" for your own spear ghost from the asset bundle.
+            ProjectileController controller = chaosSpearPrefab.GetComponent<ProjectileController>();
+            controller.ghostPrefabAddress = null;
+            if (Modules.Assets.mainAssetBundle.LoadAsset<GameObject>("SonicBoomGhost") != null) controller.ghostPrefab = CreateGhostPrefab("SonicBoomGhost");
+            controller.startSound = "";
+            controller.allowPrediction = true;
         }
 
         private static void CreateSuperSonicBoom()

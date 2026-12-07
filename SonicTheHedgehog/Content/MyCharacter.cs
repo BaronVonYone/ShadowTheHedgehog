@@ -652,7 +652,34 @@ namespace SonicTheHedgehog.Modules.Survivors
 
             sonicBoomSkillDef = Modules.Skills.CreateSkillDef<SonicBoomSkillDef>(sonicBoom);
 
-            Modules.Skills.AddSecondarySkills(bodyPrefab, sonicBoomSkillDef);
+            SkillDefInfo chaosSpear = new SkillDefInfo
+            {
+                skillName = prefix + "_SONIC_THE_HEDGEHOG_BODY_SECONDARY_CHAOS_SPEAR_NAME",
+                skillNameToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SECONDARY_CHAOS_SPEAR_NAME",
+                skillDescriptionToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SECONDARY_CHAOS_SPEAR_DESCRIPTION",
+                keywordTokens = new string[] { "KEYWORD_STUNNING" },
+                skillIcon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texSonicBoomIcon"), // placeholder icon
+                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.ChaosSpear)),
+                activationStateMachineName = "Body",
+                baseMaxStock = 1,
+                baseRechargeInterval = 5f,
+                beginSkillCooldownOnSkillEnd = true,
+                canceledFromSprinting = false,
+                forceSprintDuringState = false,
+                fullRestockOnAssign = true,
+                interruptPriority = EntityStates.InterruptPriority.Skill,
+                resetCooldownTimerOnUse = false,
+                isCombatSkill = true,
+                mustKeyPress = true,
+                cancelSprintingOnActivation = true,
+                rechargeStock = 1,
+                requiredStock = 1,
+                stockToConsume = 1,
+            };
+            SkillDef chaosSpearSkillDef = Modules.Skills.CreateSkillDef(chaosSpear);
+
+            // Chaos Spear is the default secondary; Sonic Boom stays as an alternative in the loadout
+            Modules.Skills.AddSecondarySkills(bodyPrefab, chaosSpearSkillDef, sonicBoomSkillDef);
 
             #endregion
 
