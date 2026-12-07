@@ -8,19 +8,17 @@ using UnityEngine.AddressableAssets;
 
 namespace SonicTheHedgehog.SkillStates
 {
-    // Replaces the Homing Attack: instead of dashing at the target, the character
-    // vanishes, reappears next to the target and hits it.
+    // Replaces the Homing Attack: the character vanishes and reappears BEHIND the
+    // locked-on enemy, facing it. It does no damage itself; because the enemy is
+    // now close, the next primary press does the normal melee combo.
     // With no target, it blinks a short distance in the aim direction.
     public class ChaosBlink : BaseSkillState
     {
         // ---- Values you can tune ----
         public static float vanishDuration = 0.08f;   // time spent invisible before reappearing
-        public static float baseEndLag = 0.3f;        // recovery after the strike (shorter with attack speed)
+        public static float baseEndLag = 0.1f;        // short pause after reappearing before you can attack
         public static float noTargetBlinkDistance = 12f;
-        public static float stopDistanceFromTarget = 2.5f; // how far in front of the enemy you appear
-        public static float strikeRadius = 5f;
-        public static float hitHopVelocity = 12f;
-        public static float launchForce = 250f;
+        public static float distanceBehindTarget = 1.5f; // gap between you and the enemy's back (added to its size)
 
         private static GameObject blinkEffect;
 
@@ -109,75 +107,50 @@ namespace SonicTheHedgehog.SkillStates
             {
                 Vector3 destination = FindDestination();
                 base.characterMotor.Motor.SetPositionAndRotation(destination, Quaternion.identity, true);
-                base.characterDirection.forward = new Vector3(this.blinkDirection.x, 0f, this.blinkDirection.z);
+                // Face the enemy (or keep facing the blink direction with no target)
+                Vector3 facing = this.target ? this.target.transform.position - destination : this.blinkDirection;
+                facing.y = 0f;
+                if (facing.sqrMagnitude > 0.01f) base.characterDirection.forward = facing.normalized;
                 base.characterMotor.velocity = Vector3.zero;
-
-                if (this.target)
-                {
-                    Strike();
-                    base.SmallHop(base.characterMotor, hitHopVelocity);
-                }
             }
 
             EndInvisibility();
             PlayBlinkEffect(base.characterBody.corePosition);
-            if (this.animator)
-            {
-                base.PlayAnimation("Body", "Backflip", "Slash.playbackRate", this.endLag * 2);
-            }
         }
 
         private Vector3 FindDestination()
         {
             Vector3 start = base.characterMotor.transform.position;
-            Vector3 wanted;
+            float radius = base.characterMotor.capsuleRadius;
+
             if (this.target)
             {
                 Vector3 targetPos = this.target.transform.position;
-                Vector3 fromTarget = start - targetPos;
-                fromTarget.y = 0f;
-                if (fromTarget.sqrMagnitude < 0.01f) fromTarget = -base.characterDirection.forward;
-                wanted = targetPos + fromTarget.normalized * stopDistanceFromTarget + Vector3.up * 0.5f;
-            }
-            else
-            {
-                wanted = start + this.blinkDirection * noTargetBlinkDistance;
+                // "Behind" = on the far side of the enemy, seen from where you are now
+                Vector3 behindDir = targetPos - start;
+                behindDir.y = 0f;
+                if (behindDir.sqrMagnitude < 0.01f) behindDir = base.characterDirection.forward;
+                behindDir.Normalize();
+
+                float targetSize = 1f;
+                CharacterBody targetBody = this.target.healthComponent ? this.target.healthComponent.body : null;
+                if (targetBody) targetSize = targetBody.radius;
+
+                float distance = targetSize + radius + distanceBehindTarget;
+                // Don't end up inside a wall behind the enemy
+                if (Physics.SphereCast(targetPos, radius, behindDir, out RaycastHit wallHit, distance, LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
+                {
+                    distance = Mathf.Max(0f, wallHit.distance - 0.3f);
+                }
+                return targetPos + behindDir * distance + Vector3.up * 0.3f;
             }
 
-            // Don't teleport into walls: stop short of anything in the way
-            Vector3 toWanted = wanted - start;
-            float radius = base.characterMotor.capsuleRadius;
+            Vector3 toWanted = this.blinkDirection * noTargetBlinkDistance;
             if (Physics.SphereCast(start, radius, toWanted.normalized, out RaycastHit hit, toWanted.magnitude, LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
             {
-                wanted = start + toWanted.normalized * Mathf.Max(0f, hit.distance - 0.5f);
+                return start + toWanted.normalized * Mathf.Max(0f, hit.distance - 0.5f);
             }
-            return wanted;
-        }
-
-        private void Strike()
-        {
-            BlastAttack blast = new BlastAttack
-            {
-                attacker = base.gameObject,
-                inflictor = base.gameObject,
-                teamIndex = base.GetTeam(),
-                position = this.target.transform.position,
-                radius = strikeRadius,
-                falloffModel = BlastAttack.FalloffModel.None,
-                baseDamage = StaticValues.homingAttackDamageCoefficient * this.damageStat,
-                procCoefficient = StaticValues.homingAttackProcCoefficient,
-                crit = base.RollCrit(),
-                damageType = DamageType.Generic,
-                baseForce = launchForce,
-                bonusForce = this.blinkDirection * launchForce,
-                attackerFiltering = AttackerFiltering.NeverHitSelf,
-                impactEffect = EffectCatalog.FindEffectIndexFromPrefab(Modules.Assets.meleeImpactEffect),
-            };
-            blast.damageType.damageSource = DamageSource.Primary;
-            blast.Fire();
-
-            EffectManager.SimpleEffect(Modules.Assets.homingAttackHitEffect, this.target.transform.position, Util.QuaternionSafeLookRotation(this.blinkDirection), true);
-            base.AddRecoil(-3f, -6f, -1.5f, 1.5f);
+            return start + toWanted;
         }
 
         private void PlayBlinkEffect(Vector3 position)
