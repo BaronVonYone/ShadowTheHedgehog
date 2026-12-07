@@ -25,6 +25,8 @@ namespace SonicTheHedgehog.SkillStates
         public static float freezeRadius = 10f;
         public static float freezeDuration = 2f;
         public static float hangVelocity = 4f;               // small upward push at the end so chains don't drop you
+        public static bool keepMomentum = true;        // true: zip flows into an air boost and you keep flying forward. false: stop after the zip
+        public static float exitSpeedMultiplier = 1.7f; // forward speed right after the zip, times your move speed (boost is +70%)
 
         private static GameObject blinkEffect;
 
@@ -110,8 +112,20 @@ namespace SonicTheHedgehog.SkillStates
             if (base.isAuthority && base.fixedAge >= duration)
             {
                 if (base.characterDirection) base.characterDirection.forward = this.direction;
-                base.characterMotor.velocity = Vector3.up * hangVelocity;
-                this.outer.SetNextStateToMain(); // press Left Alt again in the air to chain
+
+                // Keep the momentum: come out of the zip still flying forward, straight into an air boost
+                // (like holding boost in the air). Release Left Alt to stop boosting, press again to chain.
+                GenericSkill utility = base.skillLocator ? base.skillLocator.utility : null;
+                if (keepMomentum && utility && utility.skillDef)
+                {
+                    base.characterMotor.velocity = this.direction * (base.moveSpeedStat * exitSpeedMultiplier) + Vector3.up * hangVelocity;
+                    this.outer.SetNextState(HedgehogUtils.Boost.SkillDefs.BoostSkillDef.InstantiateAirBoost(utility, utility.skillDef.activationState));
+                }
+                else
+                {
+                    base.characterMotor.velocity = Vector3.up * hangVelocity;
+                    this.outer.SetNextStateToMain(); // press Left Alt again in the air to chain
+                }
             }
         }
 

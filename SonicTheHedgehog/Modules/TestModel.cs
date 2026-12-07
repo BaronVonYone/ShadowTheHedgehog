@@ -15,6 +15,22 @@ namespace SonicTheHedgehog.Modules
     // Turn it off in the config: [Testing] Borrow test Shadow model = false.
     public static class TestModel
     {
+        public static Mesh testMesh;      // set when the borrowed model loaded
+        private static Mesh originalMesh; // Sonic's mesh it replaces
+
+        // Called every frame by ShadowPowerController: if anything (like the skin) put Sonic's mesh back, swap it again.
+        public static void Enforce(Transform modelTransform)
+        {
+            if (!testMesh || !modelTransform) return;
+            foreach (SkinnedMeshRenderer r in modelTransform.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if (r.sharedMesh && r.sharedMesh != testMesh && (r.sharedMesh == originalMesh || r.sharedMesh.name.StartsWith("SonicMesh") || r.sharedMesh.name.StartsWith("SuperSonicMesh")))
+                {
+                    r.sharedMesh = testMesh;
+                }
+            }
+        }
+
         public static bool Apply(GameObject sonicMeshObject)
         {
             try
@@ -32,11 +48,18 @@ namespace SonicTheHedgehog.Modules
                 if (!renderer || !renderer.sharedMesh) return false;
 
                 Mesh mesh = ReadMesh(source, "shadowmesh.bin", renderer.sharedMesh);
-                if (!mesh) return false;
+                if (!mesh)
+                {
+                    Log.Warning("[Test model] shadowmesh.bin not found inside " + source.GetName().Name + ".");
+                    return false;
+                }
 
                 Texture2D texture = ReadTexture(source, "texShadow");
                 Texture2D superTexture = ReadTexture(source, "texSuperShadow");
 
+                originalMesh = renderer.sharedMesh;
+                testMesh = mesh;
+                Log.Message($"[Test model] Loaded {mesh.vertexCount} vertices from {source.GetName().Name}; replacing {originalMesh.name}.");
                 renderer.sharedMesh = mesh;
                 Assets.sonicMesh = mesh;
                 Assets.superSonicMesh = mesh;
@@ -151,7 +174,7 @@ namespace SonicTheHedgehog.Modules
                 }
 
                 Mesh mesh = new Mesh();
-                mesh.name = "SonicMeshNew"; // keeps any name checks on the original mesh happy
+                mesh.name = "ShadowTestMesh";
                 if (vertexCount > 65535) mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32; // must be set before the triangles
                 mesh.vertices = positions;
                 mesh.normals = normals;

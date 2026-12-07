@@ -47,6 +47,7 @@ namespace SonicTheHedgehog.Components
         private void Update()
         {
             UpdateVisuals();
+            if (Modules.TestModel.testMesh && this.body && this.body.modelLocator) Modules.TestModel.Enforce(this.body.modelLocator.modelTransform); // TEST ONLY
             if (!this.body || !this.body.hasEffectiveAuthority || !this.bodyStateMachine) return;
             if (!Config.LimiterReleaseKey().Value.IsDown()) return;
 

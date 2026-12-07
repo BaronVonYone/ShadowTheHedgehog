@@ -28,7 +28,7 @@ namespace SonicTheHedgehog.SkillStates
 
         public static float blastRadius = 40f;
         public static float blastMinDamage = 5f;   // 500% damage with an empty boost meter
-        public static float blastMaxDamage = 20f;  // 2000% damage with a full boost meter
+        public static float blastMaxDamage = 30f;  // 3000% damage with a full boost meter
         public static float blastForce = 3000f;
 
         // Limiters off: faster holds, and Chaos Blast is free and always at full power
@@ -186,19 +186,19 @@ namespace SonicTheHedgehog.SkillStates
 
     // Chaos Blast: a short red/black charge, then the sphere grows while smaller hits tick inside it,
     // and it ends with one big explosion.
-    //   Ticks:  4 hits of 50-150% (based on the boost meter)
-    //   Finale: 500-2000% (based on the boost meter). Limiters off: free and always full power.
+    //   Ticks:  8 hits over 4s of 100-300% (based on the boost meter)
+    //   Finale: 500-3000% (based on the boost meter). Limiters off: free and always full power.
     public class ChaosBlastDetonate : BaseState
     {
         // ---- Values you can tune ----
         public static float chargeTime = 0.5f;       // freeze + gathering before it goes off
         public static float expandTime = 0.35f;      // how fast the sphere grows to full size
-        public static float tickPhaseDuration = 1f;  // time between going off and the big final explosion
-        public static int tickCount = 4;             // smaller hits during that time
-        public static float tickMinDamage = 0.5f;    // 50% per tick with an empty meter
-        public static float tickMaxDamage = 1.5f;    // 150% per tick with a full meter
+        public static float tickPhaseDuration = 4f;  // explosions keep going for this long before the big final explosion
+        public static int tickCount = 8;             // smaller hits during that time (one every 0.5s)
+        public static float tickMinDamage = 1f;      // 100% per tick with an empty meter
+        public static float tickMaxDamage = 3f;      // 300% per tick with a full meter
         public static float tickProcCoefficient = 0.5f;
-        public static float burstInterval = 0.1f;
+        public static float burstInterval = 0.15f;
         public static int burstsPerTick = 3;
         public static float endDelay = 0.4f;
         public static float startRadius = 4f;
