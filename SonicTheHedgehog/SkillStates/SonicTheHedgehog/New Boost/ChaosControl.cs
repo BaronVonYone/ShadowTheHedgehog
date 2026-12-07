@@ -11,15 +11,14 @@ namespace SonicTheHedgehog.SkillStates
     // Pressing Boost (Left Alt) in the air: Chaos Control.
     // Shadow turns invisible and zips very fast (about 25m in 0.2s) in the direction of the movement keys
     // (W/A/S/D; nothing held = where the camera faces, level). Invincible while doing it.
-    // Costs boost meter, and the meter stops refilling until you land (Chaos Energy from hits still adds).
+    // Costs boost meter: 3 from a normal full meter, 6 in Chaos Mode, free with limiters off.
+    // The last one uses up whatever is left; at 0 the meter turns red and boost is locked until it refills.
     // Chain it by pressing Left Alt again while you have meter.
-    //   Chaos Mode (M3 tap): half cost and the meter keeps refilling.
-    //   Limiters off (X): free.
     public class ChaosControl : BaseState
     {
         // ---- Values you can tune ----
-        public static float meterCostFraction = 0.25f;       // 25% of the NORMAL boost meter (25 points)
-        public static float chaosModeCostMultiplier = 0.5f;  // during Chaos Mode it costs half
+        public static float meterCostFraction = 0.334f;      // 1/3 of the NORMAL boost meter: 3 teleports from full
+        public static float chaosModeCostMultiplier = 0.5f;  // Chaos Mode: half cost, so 6 teleports from full
         public static float distance = 25f;                  // grows with your move speed (speed items)
         public static float duration = 0.2f;                 // time spent zipping (invincible the whole time)
         public static float freezeRadius = 10f;
@@ -46,7 +45,8 @@ namespace SonicTheHedgehog.SkillStates
             if (!boostLogic || !motor || motor.isGrounded) return false;
             CharacterBody body = motor.body;
             if (body && body.HasBuff(Buffs.limiterBuff)) return true;
-            return boostLogic.boostMeter >= Cost(body) - 0.01f;
+            // Any meter left is enough; the last teleport takes the rest and locks the meter (red) at 0
+            return boostLogic.boostAvailable && boostLogic.boostMeter > 0f;
         }
 
         public override void OnEnter()
@@ -87,13 +87,8 @@ namespace SonicTheHedgehog.SkillStates
                 PowerBoostLogic boostLogic = base.GetComponent<PowerBoostLogic>();
                 if (boostLogic)
                 {
-                    float cost = Cost(base.characterBody);
-                    if (cost > 0f) boostLogic.RemoveBoost(cost);
-                    // Meter stops refilling until landing (not during Chaos Mode or with limiters off)
-                    if (!base.characterBody.HasBuff(Buffs.chaosModeBuff) && !base.characterBody.HasBuff(Buffs.limiterBuff))
-                    {
-                        boostLogic.PauseRegenUntilLanding();
-                    }
+                    float cost = Mathf.Min(Cost(base.characterBody), boostLogic.boostMeter);
+                    if (cost > 0f) boostLogic.RemoveBoost(cost); // reaching 0 turns the meter red until it refills
                 }
                 base.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
                 FreezeNearbyEnemies();

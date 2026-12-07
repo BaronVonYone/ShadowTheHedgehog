@@ -74,7 +74,6 @@ namespace SonicTheHedgehog.Components
             if (this.boostLogic)
             {
                 this.boostLogic.alwaysMaxBoost = active; // infinite boost while limiters are off
-                this.boostLogic.UpdateRegenPause();
             }
 
             if (active)

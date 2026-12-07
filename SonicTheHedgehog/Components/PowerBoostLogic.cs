@@ -20,43 +20,11 @@ namespace SonicTheHedgehog.Components
         // The boost meter gets bigger with it: see StaticValues.boostMeterPerItemSpeed.
         public float itemSpeedBonus = 0f;
 
-        // ---- Regen pause after air Chaos Control (server only) ----
-        // While paused the meter can't go above pausedMeter (natural regen is cancelled),
-        // but Chaos Energy (hits/kills) still raises it. Ends when you land.
-        private bool regenPaused;
-        private float pausedMeter;
-
-        public void PauseRegenUntilLanding()
-        {
-            if (!NetworkServer.active) return;
-            regenPaused = true;
-            pausedMeter = boostMeter;
-        }
-
+        // Chaos Energy (hits/kills) refills the meter
         public void AddChaosEnergy(float amount)
         {
             if (!NetworkServer.active || amount <= 0f) return;
             AddBoost(amount);
-            if (regenPaused) pausedMeter = Mathf.Min(maxBoostMeter, pausedMeter + amount);
-        }
-
-        // Called every physics tick by ShadowPowerController
-        public void UpdateRegenPause()
-        {
-            if (!NetworkServer.active || !regenPaused || !body) return;
-            bool landed = body.characterMotor && body.characterMotor.isGrounded;
-            if (landed || alwaysMaxBoost)
-            {
-                regenPaused = false;
-                return;
-            }
-            pausedMeter = Mathf.Min(pausedMeter, boostMeter); // spending (boost, more Chaos Control) lowers it
-            if (boostMeter > pausedMeter) NetworkboostMeter = pausedMeter;
-        }
-
-        private void LateUpdate()
-        {
-            UpdateRegenPause(); // also after the boost system's own refill this frame
         }
 
         public override void CalculateBoostVariables(CharacterBody body)
