@@ -69,7 +69,7 @@ namespace SonicTheHedgehog.Modules
 
             LanguageAPI.Add(prefix + "PRIMARY_MELEE_NAME", "Melee");
             string meleeDescription =
-                $". Melee nearby enemies dealing <style=cIsDamage>{100f * StaticValues.meleeDamageCoefficient}% damage</style>. Every 5th hit deals <style=cIsDamage>{100f * StaticValues.finalMeleeDamageCoefficient}% damage</style>. Targeting an enemy in the distance will use the <style=cIsUtility>Homing Attack</style>, dealing <style=cIsDamage>{100f * StaticValues.homingAttackDamageCoefficient}% damage</style>.";
+                $". Melee nearby enemies dealing <style=cIsDamage>{100f * StaticValues.meleeDamageCoefficient}% damage</style>. Every 5th hit deals <style=cIsDamage>{100f * StaticValues.finalMeleeDamageCoefficient}% damage</style>. Targeting an enemy in the distance will use the <style=cIsUtility>Homing Attack</style>, dealing <style=cIsDamage>{100f * StaticValues.homingAttackDamageCoefficient}% damage</style>. In <style=cIsUtility>Chaos Mode</style> or with limiters off, Shadow <style=cIsUtility>teleports</style> behind the enemy instead of dashing.";
             LanguageAPI.Add(prefix + "PRIMARY_MELEE_DESCRIPTION", "<style=cIsUtility>Launching</style>"+meleeDescription);
 
             #endregion
@@ -90,7 +90,7 @@ namespace SonicTheHedgehog.Modules
                 "<style=cIsDamage>Stunning</style>. Hold to charge, then release to throw <style=cIsUtility>homing</style> spears shared between all enemies in front of you. " +
                 "<style=cIsUtility>Lv1</style>: 5 spears for <style=cIsDamage>200% damage</style> each. " +
                 "<style=cIsUtility>Lv2</style>: 9 spears for <style=cIsDamage>150% damage</style> each. " +
-                "<style=cIsUtility>Lv3</style>: 15 spears for <style=cIsDamage>125% damage</style> each, every hit removes <style=cIsDamage>3 armor</style>. Holds <style=cIsUtility>3 charges</style>.");
+                "<style=cIsUtility>Lv3</style>: 15 spears for <style=cIsDamage>125% damage</style> each, every hit removes <style=cIsDamage>3 armor</style>, uses <style=cIsUtility>all 3 charges</style>. Holds <style=cIsUtility>3 charges</style>.");
             LanguageAPI.Add(prefix + "SECONDARY_SONIC_BOOM_NAME", "Sonic Boom");
             LanguageAPI.Add(prefix + "SECONDARY_SONIC_BOOM_DESCRIPTION",
                 $"Fire shockwaves dealing <style=cIsDamage>{Modules.StaticValues.sonicBoomCount}x{100f * StaticValues.sonicBoomDamageCoefficient}% damage</style> and reducing <style=cIsDamage>armor</style> by <style=cIsDamage>{Modules.StaticValues.sonicBoomCount}x{StaticValues.sonicBoomDebuffArmorReduction}</style>.");

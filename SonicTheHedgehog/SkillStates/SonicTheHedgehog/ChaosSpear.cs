@@ -30,6 +30,7 @@ namespace SonicTheHedgehog.SkillStates
         public static float launchSpread = 40f;             // spears leave in a fan this wide, then curve onto their target
         public static float projectileSpeed = 110f;
         public static float force = 100f;
+        public static int lv3ExtraStockCost = 2;            // Lv3 eats this many extra charges (so all 3 in total)
         public static float movementWhileCharging = 0.5f;   // move speed multiplier while charging
 
         private float chargeTimePerLevel;
@@ -66,12 +67,12 @@ namespace SonicTheHedgehog.SkillStates
                 base.characterBody.isSprinting = false;
                 if (base.characterMotor) base.characterMotor.moveDirection *= movementWhileCharging;
 
-                int newLevel = Mathf.Min(spearsPerLevel.Length, 1 + Mathf.FloorToInt(base.fixedAge / this.chargeTimePerLevel));
+                int newLevel = Mathf.Min(MaxReachableLevel(), 1 + Mathf.FloorToInt(base.fixedAge / this.chargeTimePerLevel));
                 if (newLevel > this.level)
                 {
                     this.level = newLevel;
                     Util.PlaySound("Play_hedgehogutils_lockon", base.gameObject); // little "ding" per level
-                    if (this.level == spearsPerLevel.Length) this.maxLevelTime = base.fixedAge;
+                    if (this.level == MaxReachableLevel()) this.maxLevelTime = base.fixedAge;
                 }
 
                 if (base.isAuthority)
@@ -96,9 +97,23 @@ namespace SonicTheHedgehog.SkillStates
             }
         }
 
+        // Lv3 uses all 3 charges: one was already spent when the skill started,
+        // so Lv3 is only reachable while 2 more are stored (limiters off: no extra cost).
+        private int MaxReachableLevel()
+        {
+            if (this.limitersOff) return spearsPerLevel.Length;
+            GenericSkill slot = this.activatorSkillSlot;
+            if (slot && slot.stock < lv3ExtraStockCost) return spearsPerLevel.Length - 1;
+            return spearsPerLevel.Length;
+        }
+
         private void StartFiring()
         {
             this.firing = true;
+            if (this.level == spearsPerLevel.Length && !this.limitersOff && this.activatorSkillSlot)
+            {
+                this.activatorSkillSlot.DeductStock(lv3ExtraStockCost);
+            }
             this.fireStartTime = base.fixedAge;
             this.spearsToFire = spearsPerLevel[this.level - 1];
             float fireDuration = timeBetweenSpears * this.spearsToFire / this.attackSpeedStat;
