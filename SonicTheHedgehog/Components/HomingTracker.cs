@@ -211,7 +211,9 @@ namespace SonicTheHedgehog.Components
 
         public float MaxRange()
         {
-            return 15f + characterBody.moveSpeed * 2.5f * (characterBody.isSprinting ? 1 : characterBody.sprintingSpeedMultiplier);
+            float range = 15f + characterBody.moveSpeed * 2.5f * (characterBody.isSprinting ? 1 : characterBody.sprintingSpeedMultiplier);
+            if (characterBody.HasBuff(Modules.Buffs.limiterBuff)) range *= 1.5f; // Limiters off: blink from further away
+            return range;
         }
 
         public float Speed()

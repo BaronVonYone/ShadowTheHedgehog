@@ -17,6 +17,7 @@ namespace SonicTheHedgehog.Modules
         
         internal static GameObject sonicBoomPrefab;
         internal static GameObject chaosSpearPrefab;
+        internal static GameObject chaosSpearPiercePrefab;
         internal static GameObject superSonicBoomPrefab;
         internal static GameObject superMeleePunchProjectilePrefab;
         internal static GameObject superMeleeKickProjectilePrefab;
@@ -31,12 +32,14 @@ namespace SonicTheHedgehog.Modules
             
             CreateSonicBoom();
             CreateChaosSpear();
+            CreateChaosSpearPierce();
             CreateSuperSonicBoom();
             CreateSuperMeleeProjectile();
             CreateSuperSonicAfterimageRain();
 
             AddProjectile(sonicBoomPrefab);
             AddProjectile(chaosSpearPrefab);
+            AddProjectile(chaosSpearPiercePrefab);
             AddProjectile(superSonicBoomPrefab);
 
             AddProjectile(superMeleePunchProjectilePrefab);
@@ -138,6 +141,31 @@ namespace SonicTheHedgehog.Modules
             controller.ghostPrefabAddress = null;
             if (Modules.Assets.mainAssetBundle.LoadAsset<GameObject>("SonicBoomGhost") != null) controller.ghostPrefab = CreateGhostPrefab("SonicBoomGhost");
             controller.startSound = "";
+            controller.allowPrediction = true;
+        }
+
+        // Limiters-off version: goes through enemies (based on Commando's piercing round)
+        private static void CreateChaosSpearPierce()
+        {
+            chaosSpearPiercePrefab = CloneProjectilePrefab("FMJ", "ChaosSpearPierceProjectile");
+
+            ProjectileDamage damage = chaosSpearPiercePrefab.GetComponent<ProjectileDamage>();
+            damage.damageType = DamageType.Stun1s;
+            damage.damageType.damageSource = DamageSource.Secondary;
+
+            ProjectileOverlapAttack overlap = chaosSpearPiercePrefab.GetComponent<ProjectileOverlapAttack>();
+            if (overlap)
+            {
+                overlap.damageCoefficient = 1f;
+                overlap.impactEffect = Modules.Assets.sonicBoomImpactEffect;
+            }
+
+            ProjectileSimple simple = chaosSpearPiercePrefab.GetComponent<ProjectileSimple>();
+            if (simple) simple.lifetime = 1.5f;
+
+            ProjectileController controller = chaosSpearPiercePrefab.GetComponent<ProjectileController>();
+            controller.ghostPrefabAddress = null;
+            if (Modules.Assets.mainAssetBundle.LoadAsset<GameObject>("SonicBoomGhost") != null) controller.ghostPrefab = CreateGhostPrefab("SonicBoomGhost");
             controller.allowPrediction = true;
         }
 

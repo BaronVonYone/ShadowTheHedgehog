@@ -32,6 +32,7 @@ namespace SonicTheHedgehog.Modules
             Modules.Content.AddEntityState(typeof(ChaosControl));
             Modules.Content.AddEntityState(typeof(ChaosPower));
             Modules.Content.AddEntityState(typeof(LimiterRelease));
+            Modules.Content.AddEntityState(typeof(LimiterEnd));
             Modules.Content.AddEntityState(typeof(ChaosPowerRelease));
 
             Modules.Content.AddEntityState(typeof(SuperSonicBoom));

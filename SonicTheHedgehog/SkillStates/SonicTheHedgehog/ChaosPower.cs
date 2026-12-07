@@ -1,4 +1,4 @@
-using EntityStates;
+﻿using EntityStates;
 using RoR2;
 using RoR2.Projectile;
 using SonicTheHedgehog.Components;
@@ -31,13 +31,22 @@ namespace SonicTheHedgehog.SkillStates
         public static float blastMaxDamage = 20f;  // 2000% damage with a full boost meter
         public static float blastForce = 3000f;
 
+        // Limiters off: faster holds, and Chaos Blast is free and always at full power
+        public static float limiterControlHoldTime = 1.25f;
+        public static float limiterBlastHoldTime = 2.5f;
+
         private bool reachedControl;
+        private float controlHoldTime;
+        private float blastHoldTime;
         private bool finished;
 
         public override void OnEnter()
         {
             base.OnEnter();
             if (NetworkServer.active) base.characterBody.AddBuff(Buffs.chaosChargeBuff);
+            bool limitersOff = base.characterBody.HasBuff(Buffs.limiterBuff);
+            this.controlHoldTime = limitersOff ? limiterControlHoldTime : chaosControlHoldTime;
+            this.blastHoldTime = limitersOff ? limiterBlastHoldTime : chaosBlastHoldTime;
             Util.PlaySound("Play_mage_m2_charge", base.gameObject);
         }
 
@@ -47,7 +56,7 @@ namespace SonicTheHedgehog.SkillStates
             if (base.characterMotor && base.inputBank) base.characterMotor.moveDirection = base.inputBank.moveVector * holdMoveSpeedMultiplier; // walk slowly while holding
             base.characterBody.isSprinting = false;
 
-            if (!this.reachedControl && base.fixedAge >= chaosControlHoldTime)
+            if (!this.reachedControl && base.fixedAge >= this.controlHoldTime)
             {
                 this.reachedControl = true;
                 Util.PlaySound("Play_hedgehogutils_lockon", base.gameObject); // "ding": Chaos Control is ready
@@ -55,13 +64,13 @@ namespace SonicTheHedgehog.SkillStates
 
             if (!base.isAuthority || this.finished) return;
 
-            if (base.fixedAge >= chaosBlastHoldTime)
+            if (base.fixedAge >= this.blastHoldTime)
             {
                 Finish(2);
             }
             else if (!base.inputBank.skill4.down)
             {
-                Finish(base.fixedAge >= chaosControlHoldTime ? 1 : 0);
+                Finish(base.fixedAge >= this.controlHoldTime ? 1 : 0);
             }
         }
 
@@ -148,7 +157,11 @@ namespace SonicTheHedgehog.SkillStates
         {
             float meterFraction = 0f;
             PowerBoostLogic boostLogic = base.GetComponent<PowerBoostLogic>();
-            if (boostLogic && boostLogic.maxBoostMeter > 0f)
+            if (base.characterBody.HasBuff(Buffs.limiterBuff))
+            {
+                meterFraction = 1f; // Limiters off: free and always full power
+            }
+            else if (boostLogic && boostLogic.maxBoostMeter > 0f)
             {
                 meterFraction = Mathf.Clamp01(boostLogic.boostMeter / boostLogic.maxBoostMeter);
                 boostLogic.RemoveBoost(boostLogic.boostMeter); // all of it

@@ -12,7 +12,8 @@ namespace SonicTheHedgehog.Modules
         internal static BuffDef boostBuff;
         internal static BuffDef chaosModeBuff;
         internal static BuffDef limiterBuff;
-        internal static BuffDef limiterCooldownDebuff;
+        internal static BuffDef limiterGaugeBuff;
+        internal static BuffDef limiterExhaustedDebuff;
         internal static BuffDef chaosChargeBuff;
         internal static BuffDef chaosControlBuff;
         internal static BuffDef chaosControlSlowDebuff;
@@ -31,10 +32,13 @@ namespace SonicTheHedgehog.Modules
             limiterBuff = AddNewBuff("bdShadowLimiterRelease",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/FullCrit").iconSprite,
                 new Color(1f, 0.85f, 0.1f), false, false);
-            limiterCooldownDebuff = AddNewBuff("bdShadowLimiterCooldown",
+            // The limiter gauge: its stack count (0-100) is the gauge, shown as the number on the icon
+            limiterGaugeBuff = AddNewBuff("bdShadowLimiterGauge",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/FullCrit").iconSprite,
+                new Color(0.6f, 0.6f, 0.6f), true, false);
+            limiterExhaustedDebuff = AddNewBuff("bdShadowLimiterExhausted",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Slow50").iconSprite,
                 new Color(0.4f, 0.4f, 0.4f), false, true);
-            limiterCooldownDebuff.isCooldown = true;
             chaosModeBuff = AddNewBuff("bdShadowChaosMode",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/WarCryBuff").iconSprite,
                 new Color(1f, 0.15f, 0.15f), false, false);

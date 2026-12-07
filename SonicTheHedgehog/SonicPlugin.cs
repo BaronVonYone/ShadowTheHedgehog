@@ -249,7 +249,7 @@ namespace SonicTheHedgehog
                     stats.armorAdd += StaticValues.boostArmor;
                 }
 
-                if (self.HasBuff(Buffs.chaosModeBuff))
+                if (self.HasBuff(Buffs.chaosModeBuff) || self.HasBuff(Buffs.limiterBuff)) // Limiters off = Chaos Mode stats (they don't stack)
                 {
                     stats.baseRegenAdd += 2f;
                     stats.levelRegenAdd += 0.4f;
@@ -258,12 +258,9 @@ namespace SonicTheHedgehog
                     stats.damageMultAdd += 0.5f;
                     stats.armorAdd += 17.65f;  // about 15% less damage taken
                 }
-                if (self.HasBuff(Buffs.limiterBuff))
+                if (self.HasBuff(Buffs.limiterExhaustedDebuff))
                 {
-                    stats.damageMultAdd += 0.5f;      // +50% damage
-                    stats.attackSpeedMultAdd += 0.4f; // +40% attack speed
-                    stats.moveSpeedMultAdd += 0.3f;   // +30% move speed
-                    stats.cooldownMultAdd -= 0.3f;    // skills recharge 30% faster
+                    stats.moveSpeedReductionMultAdd += 0.43f; // about 30% slower
                 }
                 if (self.HasBuff(Buffs.chaosChargeBuff))
                 {
@@ -328,9 +325,15 @@ namespace SonicTheHedgehog
             if (report.victimBody && report.victimBody.teamComponent && report.attackerBody.teamComponent
                 && report.victimBody.teamComponent.teamIndex == report.attackerBody.teamComponent.teamIndex) return;
             PowerBoostLogic boostLogic = report.attackerBody.GetComponent<PowerBoostLogic>();
-            if (boostLogic && report.attackerBody.GetComponent<ShadowPowerController>())
+            ShadowPowerController shadow = report.attackerBody.GetComponent<ShadowPowerController>();
+            if (boostLogic && shadow)
             {
                 boostLogic.AddBoost(chaosEnergyPerHit * Mathf.Max(0f, report.damageInfo.procCoefficient));
+            }
+            // Limiter gauge fills from damage dealt
+            if (shadow && report.attackerBody.damage > 0f)
+            {
+                shadow.AddGaugeFromDamage(report.damageDealt / report.attackerBody.damage);
             }
         }
 

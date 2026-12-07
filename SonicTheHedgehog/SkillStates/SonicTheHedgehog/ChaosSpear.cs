@@ -1,4 +1,4 @@
-using EntityStates;
+﻿using EntityStates;
 using RoR2;
 using RoR2.Projectile;
 using SonicTheHedgehog.Modules;
@@ -37,11 +37,14 @@ namespace SonicTheHedgehog.SkillStates
         private int spearsFired;
         private float endTime;
         private List<HurtBox> targets;
+        private bool limitersOff;
 
         public override void OnEnter()
         {
             base.OnEnter();
+            this.limitersOff = base.characterBody.HasBuff(Buffs.limiterBuff);
             this.chargeTimePerLevel = baseChargeTimePerLevel / this.attackSpeedStat;
+            if (this.limitersOff) this.chargeTimePerLevel *= 0.5f; // Limiters off: charges twice as fast
             base.characterBody.SetAimTimer(2f);
             base.characterMotor.disableAirControlUntilCollision = false;
             Util.PlaySound("Play_mage_m2_charge", base.gameObject);
@@ -145,7 +148,7 @@ namespace SonicTheHedgehog.SkillStates
             }
 
             base.characterBody.AddSpreadBloom(0.3f);
-            ProjectileManager.instance.FireProjectile(Projectiles.chaosSpearPrefab, origin, Util.QuaternionSafeLookRotation(direction), base.gameObject,
+            ProjectileManager.instance.FireProjectile(this.limitersOff ? Projectiles.chaosSpearPiercePrefab : Projectiles.chaosSpearPrefab, origin, Util.QuaternionSafeLookRotation(direction), base.gameObject,
                 damagePerSpear[this.level - 1] * this.damageStat, force, base.RollCrit(), DamageColorIndex.Default, null, projectileSpeed);
         }
 
