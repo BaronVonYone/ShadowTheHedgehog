@@ -261,3 +261,6 @@ paket-files/
 __pycache__/
 *.pyc
 /SonicUnityProjectOld
+
+# Local build output shared with the user
+Build/
