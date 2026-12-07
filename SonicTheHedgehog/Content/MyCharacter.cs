@@ -619,7 +619,7 @@ namespace SonicTheHedgehog.Modules.Survivors
             };
             primarySkillDef = Modules.Skills.CreateSkillDef<SkillDefs.MeleeSkillDef>(primary);
 
-            primarySkillDef.homingAttackState = new EntityStates.SerializableEntityStateType(typeof(ChaosBlink));
+            primarySkillDef.homingAttackState = new EntityStates.SerializableEntityStateType(typeof(HomingAttack)); // normal dash; ChaosBlink while limiters are off
 
             Modules.Skills.AddPrimarySkills(bodyPrefab, primarySkillDef);
 

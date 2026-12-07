@@ -37,13 +37,20 @@ namespace SonicTheHedgehog.Modules
             {
                 if (homingTracker && homingTracker.CanHomingAttack())
                 {
-                    EntityState entityState = EntityStateCatalog.InstantiateState(((MeleeSkillDef)skillSlot.skillDef).homingAttackState.stateType);
+                    Type homingType = ((MeleeSkillDef)skillSlot.skillDef).homingAttackState.stateType;
+                    // Shadow: teleport blink instead of the dash (only while limiters are off, see ChaosBlink.onlyWhenLimitersOff)
+                    if (skillSlot.characterBody && skillSlot.characterBody.GetComponent<ShadowPowerController>()
+                        && (!ChaosBlink.onlyWhenLimitersOff || skillSlot.characterBody.HasBuff(Buffs.limiterBuff)))
+                    {
+                        homingType = typeof(ChaosBlink);
+                    }
+                    EntityState entityState = EntityStateCatalog.InstantiateState(homingType);
                     ISkillState skillState = entityState as ISkillState;
                     if (skillState != null)
                     {
                         skillState.activatorSkillSlot = skillSlot;
                     }
-                    if (typeof(HomingAttack).IsAssignableFrom(((MeleeSkillDef)skillSlot.skillDef).homingAttackState.stateType))
+                    if (entityState is HomingAttack)
                     {
                         ((HomingAttack)entityState).target = homingTracker.GetTrackingTarget();
                     }

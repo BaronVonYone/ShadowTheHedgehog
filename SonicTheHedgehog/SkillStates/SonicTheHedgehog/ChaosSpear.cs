@@ -18,13 +18,14 @@ namespace SonicTheHedgehog.SkillStates
         public static float[] damagePerSpear = { 1.0f, 0.8f, 0.7f }; // 100% / 80% / 70% damage each
         public static float baseChargeTimePerLevel = 0.6f;  // time to reach the next level (faster with attack speed)
         public static float autoFireDelayAtMax = 0.6f;      // fires by itself this long after reaching level 3
-        public static float baseFireDuration = 0.45f;       // time to fire the whole stream (faster with attack speed)
+        public static float timeBetweenSpears = 0.07f;      // 15 spears take about 1s, 3 spears about 0.2s (faster with attack speed)
+        public static float spawnRadius = 1.4f;             // spears appear around Shadow in a ring this wide
         public static float baseEndLag = 0.2f;
         public static float targetRange = 60f;
         public static float targetConeAngle = 45f;          // enemies within this angle of your aim can be picked
         public static float spreadWithoutTarget = 4f;       // random spread (degrees) when there's nothing to aim at
-        public static float launchSpread = 25f;             // spears leave in a fan this wide, then curve onto their target
-        public static float projectileSpeed = 140f;
+        public static float launchSpread = 40f;             // spears leave in a fan this wide, then curve onto their target
+        public static float projectileSpeed = 110f;
         public static float force = 100f;
         public static float movementWhileCharging = 0.5f;   // move speed multiplier while charging
 
@@ -97,7 +98,7 @@ namespace SonicTheHedgehog.SkillStates
             this.firing = true;
             this.fireStartTime = base.fixedAge;
             this.spearsToFire = spearsPerLevel[this.level - 1];
-            float fireDuration = baseFireDuration / this.attackSpeedStat;
+            float fireDuration = timeBetweenSpears * this.spearsToFire / this.attackSpeedStat;
             this.fireInterval = fireDuration / this.spearsToFire;
             this.endTime = this.fireStartTime + fireDuration + baseEndLag / this.attackSpeedStat;
             this.targets = FindTargets();
@@ -134,7 +135,13 @@ namespace SonicTheHedgehog.SkillStates
             if (!base.isAuthority) return;
 
             Ray aimRay = base.GetAimRay();
-            Vector3 origin = aimRay.origin;
+            // Appear at a random spot on a ring around Shadow (sideways and up/down from the aim), slightly behind
+            Vector3 side = Vector3.Cross(aimRay.direction, Vector3.up);
+            if (side.sqrMagnitude < 0.01f) side = Vector3.right;
+            side.Normalize();
+            Vector3 up = Vector3.Cross(side, aimRay.direction).normalized;
+            float angle = Random.Range(0f, Mathf.PI * 2f);
+            Vector3 origin = aimRay.origin + (side * Mathf.Cos(angle) + up * Mathf.Abs(Mathf.Sin(angle))) * spawnRadius - aimRay.direction * 0.5f;
             Vector3 direction;
             GameObject targetObject = null;
 

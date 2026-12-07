@@ -15,6 +15,7 @@ namespace SonicTheHedgehog.SkillStates
     public class ChaosBlink : BaseSkillState
     {
         // ---- Values you can tune ----
+        public static bool onlyWhenLimitersOff = true;  // true: normal dash homing attack, blink only with limiters off. false: always blink
         public static float vanishDuration = 0.08f;   // time spent invisible before reappearing
         public static float baseEndLag = 0.1f;        // short pause after reappearing before you can attack
         public static float noTargetBlinkDistance = 12f;
