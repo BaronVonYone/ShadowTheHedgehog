@@ -32,6 +32,7 @@ namespace SonicTheHedgehog.Modules
             
             CreateSonicBoom();
             ChaosSpearGhost.Create();
+            ChaosBlastEffects.Create();
             CreateChaosSpear();
             CreateChaosSpearPierce();
             CreateSuperSonicBoom();

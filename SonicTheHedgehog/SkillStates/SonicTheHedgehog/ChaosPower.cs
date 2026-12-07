@@ -85,7 +85,8 @@ namespace SonicTheHedgehog.SkillStates
         private void Finish(int power)
         {
             this.finished = true;
-            this.outer.SetNextState(new ChaosPowerRelease { power = power });
+            if (power == 2) this.outer.SetNextState(new ChaosBlastDetonate());
+            else this.outer.SetNextState(new ChaosPowerRelease { power = power });
         }
 
         public override void OnExit()
@@ -117,7 +118,6 @@ namespace SonicTheHedgehog.SkillStates
                 {
                     case 0: ChaosMode(); break;
                     case 1: ChaosControlTime(); break;
-                    case 2: ChaosBlast(); break;
                 }
             }
         }
@@ -159,49 +159,6 @@ namespace SonicTheHedgehog.SkillStates
             }
         }
 
-        private void ChaosBlast()
-        {
-            float meterFraction = 0f;
-            PowerBoostLogic boostLogic = base.GetComponent<PowerBoostLogic>();
-            if (base.characterBody.HasBuff(Buffs.limiterBuff))
-            {
-                meterFraction = 1f; // Limiters off: free and always full power
-            }
-            else if (boostLogic && boostLogic.maxBoostMeter > 0f)
-            {
-                meterFraction = Mathf.Clamp01(boostLogic.boostMeter / boostLogic.maxBoostMeter);
-                boostLogic.RemoveBoost(boostLogic.boostMeter); // all of it
-            }
-            float damageCoefficient = Mathf.Lerp(ChaosPower.blastMinDamage, ChaosPower.blastMaxDamage, meterFraction);
-
-            new BlastAttack
-            {
-                attacker = base.gameObject,
-                inflictor = base.gameObject,
-                teamIndex = base.GetTeam(),
-                position = base.characterBody.corePosition,
-                radius = ChaosPower.blastRadius,
-                falloffModel = BlastAttack.FalloffModel.None,
-                baseDamage = damageCoefficient * this.damageStat,
-                baseForce = ChaosPower.blastForce,
-                procCoefficient = 1f,
-                crit = base.RollCrit(),
-                damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Special),
-                attackerFiltering = AttackerFiltering.NeverHitSelf,
-            }.Fire();
-
-            GameObject explosion = LegacyResourcesAPI.Load<GameObject>("Prefabs/Effects/OmniEffect/OmniExplosionVFX");
-            if (explosion)
-            {
-                EffectManager.SpawnEffect(explosion, new EffectData
-                {
-                    origin = base.characterBody.corePosition,
-                    scale = ChaosPower.blastRadius
-                }, true);
-            }
-            Util.PlaySound("Play_item_use_BFG_explode", base.gameObject);
-        }
-
         public override void FixedUpdate()
         {
             base.FixedUpdate();
@@ -224,6 +181,178 @@ namespace SonicTheHedgehog.SkillStates
         public override InterruptPriority GetMinimumInterruptPriority()
         {
             return InterruptPriority.PrioritySkill;
+        }
+    }
+
+    // Chaos Blast: a short red/black charge, then a big explosion that expands with bursts going off inside it.
+    // Damage is one big hit when it goes off (500-2000% based on the boost meter, full power with limiters off).
+    public class ChaosBlastDetonate : BaseState
+    {
+        // ---- Values you can tune ----
+        public static float chargeTime = 0.5f;       // freeze + gathering before it goes off
+        public static float expandTime = 0.35f;      // how fast the sphere grows to full size
+        public static float burstDuration = 0.9f;    // how long explosions keep popping inside the sphere
+        public static float burstInterval = 0.1f;
+        public static int burstsPerTick = 3;
+        public static float endDelay = 0.2f;
+        public static float startRadius = 4f;
+        public static float cameraDistance = 26f;    // camera pulls back this far while it goes off
+
+        private Vector3 origin;
+        private bool detonated;
+        private float detonateTime;
+        private float burstTimer;
+        private float spin;
+        private GameObject indicator;
+        private CameraTargetParams.CameraParamsOverrideHandle cameraHandle;
+        private static readonly Vector3 spinAxis = new Vector3(0.25f, 1f, 0.15f).normalized;
+
+        public override void OnEnter()
+        {
+            base.OnEnter();
+            this.origin = base.characterBody.corePosition;
+            if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
+            if (NetworkServer.active) base.characterBody.AddBuff(Buffs.chaosChargeBuff); // keeps the +armor while charging
+
+            if (base.cameraTargetParams)
+            {
+                this.cameraHandle = base.cameraTargetParams.AddParamsOverride(new CameraTargetParams.CameraParamsOverrideRequest
+                {
+                    cameraParamsData = new CharacterCameraParamsData
+                    {
+                        idealLocalCameraPos = new Vector3(0f, 2f, -cameraDistance),
+                        pivotVerticalOffset = 1.1f
+                    },
+                    priority = 2f
+                }, 0.5f);
+            }
+
+            if (ChaosBlastEffects.areaIndicator)
+            {
+                this.indicator = Object.Instantiate(ChaosBlastEffects.areaIndicator, this.origin, Quaternion.identity);
+                this.indicator.transform.localScale = Vector3.one * startRadius;
+            }
+            Util.PlaySound("Play_vagrant_R_charge", base.gameObject);
+        }
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            if (base.isAuthority && base.characterMotor) base.characterMotor.velocity = Vector3.zero;
+            this.spin = (this.spin + 25f * Time.fixedDeltaTime) % 360f;
+
+            if (!this.detonated)
+            {
+                // Gathering: the sphere throbs at a small size
+                float pulse = 1f + 0.25f * Mathf.Sin(base.fixedAge * 25f);
+                SetIndicator(startRadius * pulse);
+                if (base.fixedAge >= chargeTime) Detonate();
+                return;
+            }
+
+            float since = base.fixedAge - this.detonateTime;
+            float radius = Mathf.Lerp(startRadius, ChaosPower.blastRadius, Mathf.Clamp01(since / expandTime));
+
+            if (since < burstDuration)
+            {
+                SetIndicator(radius);
+                this.burstTimer -= Time.fixedDeltaTime;
+                if (this.burstTimer <= 0f)
+                {
+                    this.burstTimer += burstInterval;
+                    SpawnBursts(radius);
+                }
+            }
+            else if (this.indicator)
+            {
+                Destroy(this.indicator);
+            }
+
+            if (base.isAuthority && since >= burstDuration + endDelay) this.outer.SetNextStateToMain();
+        }
+
+        private void SetIndicator(float radius)
+        {
+            if (!this.indicator) return;
+            this.indicator.transform.position = this.origin;
+            this.indicator.transform.localScale = Vector3.one * radius;
+            this.indicator.transform.rotation = Quaternion.AngleAxis(this.spin, spinAxis);
+        }
+
+        // Runs on every player's game, so the bursts don't need to be sent over the network
+        private void SpawnBursts(float radius)
+        {
+            if (!ChaosBlastEffects.burstEffect) return;
+            for (int i = 0; i < burstsPerTick; i++)
+            {
+                Vector3 pos = this.origin;
+                if (i > 0)
+                {
+                    Vector2 flat = Random.insideUnitCircle * radius * 0.85f;
+                    pos += new Vector3(flat.x, Random.Range(-0.25f, 0.4f) * radius * 0.5f, flat.y);
+                }
+                EffectManager.SpawnEffect(ChaosBlastEffects.burstEffect, new EffectData
+                {
+                    origin = pos,
+                    scale = Random.Range(6f, 12f)
+                }, false);
+            }
+        }
+
+        private void Detonate()
+        {
+            this.detonated = true;
+            this.detonateTime = base.fixedAge;
+            this.burstTimer = 0f;
+            Util.PlaySound("Play_vagrant_R_explode", base.gameObject);
+            Util.PlaySound("Play_item_use_BFG_explode", base.gameObject);
+            if (base.isAuthority) base.AddRecoil(-2f, 2f, -1f, 1f);
+
+            if (!NetworkServer.active) return;
+
+            float meterFraction = 0f;
+            PowerBoostLogic boostLogic = base.GetComponent<PowerBoostLogic>();
+            if (base.characterBody.HasBuff(Buffs.limiterBuff))
+            {
+                meterFraction = 1f; // Limiters off: free and always full power
+            }
+            else if (boostLogic && boostLogic.maxBoostMeter > 0f)
+            {
+                meterFraction = Mathf.Clamp01(boostLogic.boostMeter / boostLogic.maxBoostMeter);
+                boostLogic.RemoveBoost(boostLogic.boostMeter); // all of it
+            }
+            float damageCoefficient = Mathf.Lerp(ChaosPower.blastMinDamage, ChaosPower.blastMaxDamage, meterFraction);
+
+            new BlastAttack
+            {
+                attacker = base.gameObject,
+                inflictor = base.gameObject,
+                teamIndex = base.GetTeam(),
+                position = this.origin,
+                radius = ChaosPower.blastRadius,
+                falloffModel = BlastAttack.FalloffModel.None,
+                baseDamage = damageCoefficient * this.damageStat,
+                baseForce = ChaosPower.blastForce,
+                procCoefficient = 1f,
+                crit = base.RollCrit(),
+                damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Special),
+                attackerFiltering = AttackerFiltering.NeverHitSelf,
+            }.Fire();
+
+            if (base.characterBody.HasBuff(Buffs.chaosChargeBuff)) base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
+        }
+
+        public override void OnExit()
+        {
+            if (this.indicator) Destroy(this.indicator);
+            if (base.cameraTargetParams) base.cameraTargetParams.RemoveParamsOverride(this.cameraHandle, 0.8f);
+            if (NetworkServer.active && base.characterBody.HasBuff(Buffs.chaosChargeBuff)) base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
+            base.OnExit();
+        }
+
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            return InterruptPriority.Frozen;
         }
     }
 }
