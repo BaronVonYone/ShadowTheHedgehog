@@ -329,7 +329,7 @@ namespace SonicTheHedgehog
             ShadowPowerController shadow = report.attackerBody.GetComponent<ShadowPowerController>();
             if (boostLogic && shadow)
             {
-                boostLogic.AddBoost(chaosEnergyPerHit * Mathf.Max(0f, report.damageInfo.procCoefficient));
+                boostLogic.AddChaosEnergy(chaosEnergyPerHit * Mathf.Max(0f, report.damageInfo.procCoefficient));
             }
             // Limiter gauge fills from damage dealt
             if (shadow && report.attackerBody.damage > 0f)
@@ -344,7 +344,7 @@ namespace SonicTheHedgehog
             PowerBoostLogic boostLogic = report.attackerBody.GetComponent<PowerBoostLogic>();
             if (boostLogic && report.attackerBody.GetComponent<ShadowPowerController>())
             {
-                boostLogic.AddBoost(chaosEnergyPerKill);
+                boostLogic.AddChaosEnergy(chaosEnergyPerKill);
             }
         }
 

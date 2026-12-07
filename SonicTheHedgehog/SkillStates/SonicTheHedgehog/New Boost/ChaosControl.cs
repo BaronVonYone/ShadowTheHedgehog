@@ -8,30 +8,45 @@ using UnityEngine.Networking;
 
 namespace SonicTheHedgehog.SkillStates
 {
-    // Pressing Boost in the air: spend 20% of the boost meter to teleport in the aim direction.
-    // You are invincible while teleporting and enemies near where you vanished are frozen (stunned).
-    // Press Boost again in the air to chain another one, as long as there is meter left.
+    // Pressing Boost (Left Alt) in the air: Chaos Control.
+    // Shadow turns invisible and zips very fast (about 25m in 0.2s) in the direction of the movement keys
+    // (W/A/S/D; nothing held = where the camera faces, level). Invincible while doing it.
+    // Costs boost meter, and the meter stops refilling until you land (Chaos Energy from hits still adds).
+    // Chain it by pressing Left Alt again while you have meter.
+    //   Chaos Mode (M3 tap): half cost and the meter keeps refilling.
+    //   Limiters off (X): free.
     public class ChaosControl : BaseState
     {
         // ---- Values you can tune ----
-        public static float meterCostFraction = 0.2f;  // 20% of the NORMAL boost meter (20 points); a bigger meter means more teleports
-        public static float teleportDistance = 15f;
-        public static float duration = 0.2f;           // how long the teleport lasts (invincible the whole time)
+        public static float meterCostFraction = 0.25f;       // 25% of the NORMAL boost meter (25 points)
+        public static float chaosModeCostMultiplier = 0.5f;  // during Chaos Mode it costs half
+        public static float distance = 25f;                  // grows with your move speed (speed items)
+        public static float duration = 0.2f;                 // time spent zipping (invincible the whole time)
         public static float freezeRadius = 10f;
         public static float freezeDuration = 2f;
-        public static float hangVelocity = 4f;         // small upward push after teleporting so chains don't drop you
+        public static float hangVelocity = 4f;               // small upward push at the end so chains don't drop you
 
         private static GameObject blinkEffect;
 
         private CharacterModel characterModel;
         private Vector3 direction;
+        private float speed;
         private bool invisible;
-        private bool teleported;
+
+        public static float Cost(CharacterBody body)
+        {
+            if (body && body.HasBuff(Buffs.limiterBuff)) return 0f;
+            float cost = StaticValues.baseBoostMeter * meterCostFraction;
+            if (body && body.HasBuff(Buffs.chaosModeBuff)) cost *= chaosModeCostMultiplier;
+            return cost;
+        }
 
         public static bool CanUse(PowerBoostLogic boostLogic, CharacterMotor motor)
         {
-            return boostLogic && motor && !motor.isGrounded && boostLogic.boostAvailable
-                && boostLogic.boostMeter >= StaticValues.baseBoostMeter * meterCostFraction;
+            if (!boostLogic || !motor || motor.isGrounded) return false;
+            CharacterBody body = motor.body;
+            if (body && body.HasBuff(Buffs.limiterBuff)) return true;
+            return boostLogic.boostMeter >= Cost(body) - 0.01f;
         }
 
         public override void OnEnter()
@@ -42,6 +57,20 @@ namespace SonicTheHedgehog.SkillStates
                 blinkEffect = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Huntress/HuntressBlinkEffect.prefab").WaitForCompletion();
             }
 
+            // Direction: movement keys (relative to the camera, but always level).
+            // Nothing held: the way the camera faces, flattened.
+            Vector3 move = base.inputBank ? base.inputBank.moveVector : Vector3.zero;
+            move.y = 0f;
+            if (move.sqrMagnitude < 0.01f && base.inputBank) move = base.inputBank.aimDirection;
+            move.y = 0f;
+            if (move.sqrMagnitude < 0.01f && base.characterDirection) move = base.characterDirection.forward;
+            this.direction = move.sqrMagnitude > 0.0001f ? move.normalized : base.transform.forward;
+
+            // Further with more move speed (from items), like his
+            float normalSpeed = base.characterBody.baseMoveSpeed * (base.characterBody.isSprinting ? base.characterBody.sprintingSpeedMultiplier : 1f);
+            float scale = normalSpeed > 0f ? Mathf.Max(1f, base.moveSpeedStat / normalSpeed) : 1f;
+            this.speed = distance * scale / duration;
+
             Transform modelTransform = base.GetModelTransform();
             if (modelTransform) this.characterModel = modelTransform.GetComponent<CharacterModel>();
             if (this.characterModel)
@@ -50,65 +79,44 @@ namespace SonicTheHedgehog.SkillStates
                 this.invisible = true;
             }
 
-            // Direction comes from the movement keys, not the camera: W forward, S back, A left, D right.
-            // No key held: the way Shadow is facing. Always level (no up/down).
-            Vector3 move = base.inputBank ? base.inputBank.moveVector : Vector3.zero;
-            move.y = 0f;
-            if (move.sqrMagnitude < 0.01f) move = base.characterDirection ? base.characterDirection.forward : base.transform.forward;
-            move.y = 0f;
-            this.direction = move.sqrMagnitude > 0.0001f ? move.normalized : Vector3.forward;
             Util.PlaySound("Play_huntress_shift_mini_blink", base.gameObject);
             PlayEffect();
 
             if (NetworkServer.active)
             {
                 PowerBoostLogic boostLogic = base.GetComponent<PowerBoostLogic>();
-                if (boostLogic) boostLogic.RemoveBoost(StaticValues.baseBoostMeter * meterCostFraction);
+                if (boostLogic)
+                {
+                    float cost = Cost(base.characterBody);
+                    if (cost > 0f) boostLogic.RemoveBoost(cost);
+                    // Meter stops refilling until landing (not during Chaos Mode or with limiters off)
+                    if (!base.characterBody.HasBuff(Buffs.chaosModeBuff) && !base.characterBody.HasBuff(Buffs.limiterBuff))
+                    {
+                        boostLogic.PauseRegenUntilLanding();
+                    }
+                }
                 base.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
                 FreezeNearbyEnemies();
-            }
-
-            if (base.isAuthority)
-            {
-                base.characterMotor.velocity = Vector3.zero;
             }
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if (!base.isAuthority) return;
 
-            base.characterMotor.velocity = Vector3.zero;
-
-            // Teleport halfway through, while invisible
-            if (!this.teleported && base.fixedAge >= duration * 0.5f)
+            // Zip along: moved by the character controller, so walls and floors stop you naturally
+            if (base.characterMotor)
             {
-                this.teleported = true;
-                Teleport();
+                base.characterMotor.velocity = Vector3.zero;
+                base.characterMotor.rootMotion += this.direction * (this.speed * Time.fixedDeltaTime);
             }
 
-            if (base.fixedAge >= duration)
+            if (base.isAuthority && base.fixedAge >= duration)
             {
+                if (base.characterDirection) base.characterDirection.forward = this.direction;
                 base.characterMotor.velocity = Vector3.up * hangVelocity;
-                this.outer.SetNextStateToMain(); // back to normal; press Left Alt again in the air to chain
+                this.outer.SetNextStateToMain(); // press Left Alt again in the air to chain
             }
-        }
-
-        private void Teleport()
-        {
-            Vector3 start = base.characterMotor.transform.position;
-            float radius = base.characterMotor.capsuleRadius;
-            float distance = teleportDistance;
-            if (Physics.SphereCast(start, radius, this.direction, out RaycastHit hit, distance, LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
-            {
-                distance = Mathf.Max(0f, hit.distance - 0.5f);
-            }
-            Vector3 destination = start + this.direction * distance;
-            base.characterMotor.Motor.SetPositionAndRotation(destination, Quaternion.identity, true);
-
-            Vector3 facing = new Vector3(this.direction.x, 0f, this.direction.z);
-            if (facing.sqrMagnitude > 0.01f) base.characterDirection.forward = facing.normalized;
         }
 
         private void FreezeNearbyEnemies()

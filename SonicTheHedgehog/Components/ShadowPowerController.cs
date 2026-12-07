@@ -71,7 +71,11 @@ namespace SonicTheHedgehog.Components
             if (!NetworkServer.active || !this.body) return;
 
             bool active = LimitersOff;
-            if (this.boostLogic) this.boostLogic.alwaysMaxBoost = active; // infinite boost while limiters are off
+            if (this.boostLogic)
+            {
+                this.boostLogic.alwaysMaxBoost = active; // infinite boost while limiters are off
+                this.boostLogic.UpdateRegenPause();
+            }
 
             if (active)
             {
