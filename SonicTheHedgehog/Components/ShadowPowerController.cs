@@ -107,7 +107,7 @@ namespace SonicTheHedgehog.Components
 
         // 0 = nothing, 1 = Chaos Mode, 2 = limiters off (limiters off wins if both are active)
         private int visualMode;
-        public static string chaosModeOverlayMaterial = "Materials/matMercEnergized"; // electric glow while Chaos Mode is on
+        public static string chaosModeOverlayMaterial = "Materials/matMercEnergized"; // fallback only; Chaos Mode uses the red glow from ChaosBlastEffects.chaosModeOverlay
 
         public bool ChaosModeOn => this.body && this.body.HasBuff(Buffs.chaosModeBuff);
 
@@ -118,7 +118,11 @@ namespace SonicTheHedgehog.Components
             HideGlow();
             this.visualMode = wanted;
             if (wanted == 2) ShowGlow();
-            else if (wanted == 1) AddOverlay(chaosModeOverlayMaterial);
+            else if (wanted == 1)
+            {
+                if (Modules.ChaosBlastEffects.chaosModeOverlay) AddOverlay(Modules.ChaosBlastEffects.chaosModeOverlay);
+                else AddOverlay(chaosModeOverlayMaterial);
+            }
         }
 
         private void ShowGlow()
@@ -136,7 +140,11 @@ namespace SonicTheHedgehog.Components
 
         private void AddOverlay(string materialPath)
         {
-            Material glow = LegacyResourcesAPI.Load<Material>(materialPath);
+            AddOverlay(LegacyResourcesAPI.Load<Material>(materialPath));
+        }
+
+        private void AddOverlay(Material glow)
+        {
             CharacterModel model = this.body.modelLocator && this.body.modelLocator.modelTransform
                 ? this.body.modelLocator.modelTransform.GetComponent<CharacterModel>() : null;
             if (glow && model)

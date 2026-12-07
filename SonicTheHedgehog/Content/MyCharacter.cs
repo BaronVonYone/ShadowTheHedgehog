@@ -40,8 +40,8 @@ namespace SonicTheHedgehog.Modules.Survivors
         public const string SONIC_THE_HEDGEHOG_PREFIX =
             SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_";
 
-        public static Color sonicColor = new Color(0.29f, 0.34f, 1f);
-        public static Color sonicColor2 = new Color(0, 0.7f, 1);
+        public static Color sonicColor = new Color(0.95f, 0.12f, 0.08f);   // Shadow red (name, homing reticle)
+        public static Color sonicColor2 = new Color(0.973f, 0.635f, 0.173f); // Shadow orange-yellow (boost gauge, boost flash)
         public static Color superSonicColor = new Color(1f, 0.9f, 0);
         public static Color superSonicColor2 = new Color(1f, 0.6f, 0.4f);
 

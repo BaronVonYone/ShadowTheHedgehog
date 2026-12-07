@@ -22,7 +22,7 @@ namespace SonicTheHedgehog.SkillStates
 
         public static float chaosModeDuration = 10f;
 
-        public static float chaosControlDuration = 7f;
+        public static float chaosControlDuration = 8f;
         public static float chaosControlRange = 100f;
         public static float projectileSlowMultiplier = 0.2f;   // projectiles already in the air fly at 20% speed
 

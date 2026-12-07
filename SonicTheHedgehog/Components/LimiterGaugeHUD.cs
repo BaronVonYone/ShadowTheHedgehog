@@ -30,7 +30,9 @@ namespace SonicTheHedgehog.Components
         private HGTextMeshProUGUI label;
 
         // Chaos Power status: what releasing M3 gives right now, and how long Chaos Mode / the time slow have left
-        public static Color timeSlowTint = new Color(0.25f, 0.45f, 1f, 0.13f);
+        public static Color timeSlowTint = new Color(0.25f, 0.45f, 1f, 0.13f);   // Chaos Control: light blue screen
+        public static Color chaosBlastTint = new Color(1f, 0.1f, 0.05f, 0.15f);  // Chaos Blast: light red screen
+        private Color tintColor = new Color(0.25f, 0.45f, 1f, 0f);
         private HGTextMeshProUGUI statusLabel;
         private Image timeSlowOverlay;
         private CharacterBody trackedBody;
@@ -170,20 +172,30 @@ namespace SonicTheHedgehog.Components
             this.hadChaosMode = chaosMode;
             this.hadChaosControl = chaosControl;
 
-            // Screen tint while time is slowed, pulsing a little and fading out in the last second
+            // Screen tint: light blue while time is stopped (Chaos Control), light red during Chaos Blast.
+            // Fades in and out smoothly.
+            bool blasting = state is ChaosBlastDetonate;
+            Color target = blasting ? chaosBlastTint : (chaosControl ? timeSlowTint : new Color(timeSlowTint.r, timeSlowTint.g, timeSlowTint.b, 0f));
+            if (chaosControl && !blasting)
+            {
+                float left = Mathf.Clamp01(this.chaosControlEnd - now);
+                target.a *= Mathf.Max(left, 0.3f); // fade out in the last second
+            }
+            float pulse = 0.85f + 0.15f * Mathf.Sin(Time.unscaledTime * 3f);
+            this.tintColor.r = Mathf.MoveTowards(this.tintColor.r, target.r, Time.unscaledDeltaTime * 4f);
+            this.tintColor.g = Mathf.MoveTowards(this.tintColor.g, target.g, Time.unscaledDeltaTime * 4f);
+            this.tintColor.b = Mathf.MoveTowards(this.tintColor.b, target.b, Time.unscaledDeltaTime * 4f);
+            this.tintColor.a = Mathf.MoveTowards(this.tintColor.a, target.a, Time.unscaledDeltaTime * 0.5f);
             if (this.timeSlowOverlay)
             {
-                if (chaosControl != this.timeSlowOverlay.gameObject.activeSelf) this.timeSlowOverlay.gameObject.SetActive(chaosControl);
-                if (chaosControl)
-                {
-                    float left = Mathf.Clamp01(this.chaosControlEnd - now);
-                    float pulse = 0.85f + 0.15f * Mathf.Sin(Time.unscaledTime * 3f);
-                    Color c = timeSlowTint;
-                    c.a *= pulse * Mathf.Max(left, 0.3f);
-                    this.timeSlowOverlay.color = c;
-                }
+                bool show = this.tintColor.a > 0.002f;
+                if (show != this.timeSlowOverlay.gameObject.activeSelf) this.timeSlowOverlay.gameObject.SetActive(show);
+                Color shown = this.tintColor;
+                shown.a *= pulse;
+                this.timeSlowOverlay.color = shown;
             }
 
+            // Only the hint while holding M3 (what you get if you let go now); active powers show as screen tints
             string text = "";
             if (state is ChaosPower charging)
             {
@@ -195,15 +207,6 @@ namespace SonicTheHedgehog.Components
                 else
                 {
                     text = $"<color=#5AA8FF>RELEASE: CHAOS CONTROL</color>  <size=14><color=#FF5A3A>Chaos Blast in {charging.BlastHoldTime - t:0.0}s</color></size>";
-                }
-            }
-            else
-            {
-                if (chaosControl) text += $"<color=#5AA8FF>TIME SLOWED {Mathf.Max(0f, this.chaosControlEnd - now):0.0}s</color>";
-                if (chaosMode)
-                {
-                    if (text.Length > 0) text += "    ";
-                    text += $"<color=#FFD84A>CHAOS MODE {Mathf.Max(0f, this.chaosModeEnd - now):0.0}s</color>";
                 }
             }
             this.statusLabel.text = text;

@@ -24,12 +24,47 @@ namespace SonicTheHedgehog.Modules
 
         public static GameObject areaIndicator;
         public static GameObject burstEffect;
+        public static GameObject chaosBlinkEffect;     // red flash for Chaos Snap / Chaos Control
+        public static Material chaosModeOverlay;       // red glow on Shadow's body in Chaos Mode
+        public static Color chaosModeGlowColor = new Color(1f, 0.15f, 0.08f, 1f);
 
         private static Texture2D ramp;
 
         public static void Create()
         {
             ramp = MakeRamp();
+
+            // Red Chaos Snap / Chaos Control flash (the Huntress blink, recolored)
+            GameObject blink = Load("RoR2/Base/Huntress/HuntressBlinkEffect.prefab");
+            if (blink)
+            {
+                chaosBlinkEffect = PrefabAPI.InstantiateClone(blink, "ShadowChaosBlinkEffect", false);
+                Recolor(chaosBlinkEffect);
+                EffectComponent blinkComponent = chaosBlinkEffect.GetComponent<EffectComponent>();
+                if (blinkComponent)
+                {
+                    blinkComponent.soundName = "";
+                    Modules.Content.AddEffectDef(new EffectDef
+                    {
+                        prefab = chaosBlinkEffect,
+                        prefabEffectComponent = blinkComponent,
+                        prefabName = chaosBlinkEffect.name,
+                        prefabVfxAttributes = chaosBlinkEffect.GetComponent<VFXAttributes>(),
+                        spawnSoundEventName = ""
+                    });
+                }
+            }
+
+            // Red body glow for Chaos Mode (the game's energized glow, recolored)
+            Material energized = LegacyResourcesAPI.Load<Material>("Materials/matMercEnergized");
+            if (energized)
+            {
+                chaosModeOverlay = new Material(energized);
+                chaosModeOverlay.name = "matShadowChaosMode";
+                if (chaosModeOverlay.HasProperty("_TintColor")) chaosModeOverlay.SetColor("_TintColor", chaosModeGlowColor);
+                if (chaosModeOverlay.HasProperty("_Color")) chaosModeOverlay.SetColor("_Color", chaosModeGlowColor);
+                if (chaosModeOverlay.HasProperty("_RemapTex")) chaosModeOverlay.SetTexture("_RemapTex", ramp);
+            }
 
             GameObject sphere = Load("RoR2/Base/Vagrant/VagrantNovaAreaIndicator.prefab");
             if (sphere)
