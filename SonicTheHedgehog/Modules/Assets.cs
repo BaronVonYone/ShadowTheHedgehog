@@ -54,6 +54,7 @@ namespace SonicTheHedgehog.Modules
         public static GameObject scepterSuperBoostFlashEffect;
 
         public static GameObject powerBoostAuraEffect;
+        public static GameObject limiterAuraEffect;
         public static GameObject superBoostAuraEffect;
         public static GameObject scepterPowerBoostAuraEffect;
         public static GameObject scepterSuperBoostAuraEffect;
@@ -207,6 +208,8 @@ namespace SonicTheHedgehog.Modules
             scepterElectricMat.SetColor("_TintColor", new Color(3.5f, 1f, 4f));
             mainAssetBundle.LoadAsset<GameObject>("ScepterBoostElectricEffect").GetComponent<ParticleSystemRenderer>().trailMaterial = scepterElectricMat;
             powerBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("SonicPowerBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefSecondaryFlameVFX1_png).WaitForCompletion(), SonicTheHedgehogCharacter.sonicColor2);
+            // Limiter Release glow: flame aura in gold/red. Change the Color to recolor it.
+            limiterAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowLimiterAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefSecondaryFlameVFX1_png).WaitForCompletion(), new Color(1f, 0.75f, 0.1f));
             powerBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("SonicPowerBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefSecondaryFlameVFX1_png).WaitForCompletion(), SonicTheHedgehogCharacter.sonicColor2);
 
             scepterPowerBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("SonicScepterPowerBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampNullifier_png).WaitForCompletion(), new Color(0.15f, 0.15f, 1f));

@@ -1,4 +1,4 @@
-using EntityStates;
+﻿using EntityStates;
 using RoR2;
 using SonicTheHedgehog.Modules;
 using SonicTheHedgehog.SkillStates;
@@ -25,6 +25,12 @@ namespace SonicTheHedgehog.Components
         private EntityStateMachine bodyStateMachine;
         private float gaugeRemainder; // fractions of a gauge point, server only
 
+        // Visuals while limiters are off (runs for every player, so everyone sees it)
+        private bool visualsOn;
+        private EffectManagerHelper auraHelper;
+        private GameObject aura;
+        private TemporaryOverlayInstance overlay;
+
         public int Gauge => this.body ? this.body.GetBuffCount(Buffs.limiterGaugeBuff) : 0;
         public bool LimitersOff => this.body && this.body.HasBuff(Buffs.limiterBuff);
 
@@ -41,6 +47,7 @@ namespace SonicTheHedgehog.Components
 
         private void Update()
         {
+            UpdateVisuals();
             if (!this.body || !this.body.hasEffectiveAuthority || !this.bodyStateMachine) return;
             if (!Config.LimiterReleaseKey().Value.IsDown()) return;
 
@@ -84,6 +91,65 @@ namespace SonicTheHedgehog.Components
                     }
                 }
             }
+        }
+
+        private void UpdateVisuals()
+        {
+            bool shouldShow = LimitersOff;
+            if (shouldShow == this.visualsOn) return;
+            this.visualsOn = shouldShow;
+            if (shouldShow) ShowGlow(); else HideGlow();
+        }
+
+        private void ShowGlow()
+        {
+            // Flame aura around the body
+            if (Modules.Assets.limiterAuraEffect && this.body.coreTransform)
+            {
+                this.auraHelper = EffectManager.GetAndActivatePooledEffect(Modules.Assets.limiterAuraEffect, this.body.coreTransform, true);
+                if (this.auraHelper) this.aura = this.auraHelper.gameObject;
+            }
+
+            // Burning glow on the model itself
+            Material glow = LegacyResourcesAPI.Load<Material>("Materials/matOnHelfire");
+            CharacterModel model = this.body.modelLocator && this.body.modelLocator.modelTransform
+                ? this.body.modelLocator.modelTransform.GetComponent<CharacterModel>() : null;
+            if (glow && model)
+            {
+                this.overlay = TemporaryOverlayManager.AddOverlay(model.gameObject);
+                this.overlay.originalMaterial = glow;
+                this.overlay.animateShaderAlpha = false; // stays until we remove it
+                this.overlay.destroyComponentOnEnd = false;
+                this.overlay.destroyObjectOnEnd = false;
+                this.overlay.inspectorCharacterModel = model;
+                this.overlay.Start();
+            }
+        }
+
+        private void HideGlow()
+        {
+            if (this.auraHelper)
+            {
+                EffectManager.ReturnToPoolOrDestroyInstance(this.auraHelper, ref this.aura);
+            }
+            else if (this.aura)
+            {
+                Destroy(this.aura);
+            }
+            this.auraHelper = null;
+            this.aura = null;
+
+            if (this.overlay != null)
+            {
+                this.overlay.animateShaderAlpha = false;
+                this.overlay.Destroy();
+                this.overlay = null;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            HideGlow();
         }
 
         // Server: called from the damage hook
