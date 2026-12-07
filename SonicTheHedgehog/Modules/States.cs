@@ -23,6 +23,7 @@ namespace SonicTheHedgehog.Modules
             Modules.Content.AddEntityState(typeof(SonicMelee));
             Modules.Content.AddEntityState(typeof(HomingAttack));
             Modules.Content.AddEntityState(typeof(ChaosBlink));
+            Modules.Content.AddEntityState(typeof(ChaosSnapAttack));
 
             Modules.Content.AddEntityState(typeof(SuperSonicMelee));
             Modules.Content.AddEntityState(typeof(SuperHomingAttack));

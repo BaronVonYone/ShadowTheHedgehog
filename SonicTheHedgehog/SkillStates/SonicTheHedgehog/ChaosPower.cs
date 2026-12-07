@@ -35,6 +35,11 @@ namespace SonicTheHedgehog.SkillStates
         public static float limiterControlHoldTime = 1.25f;
         public static float limiterBlastHoldTime = 2.5f;
 
+        // Read by the HUD to show which power you'd get if you let go now
+        public float HoldTime => base.fixedAge;
+        public float ControlHoldTime => this.controlHoldTime;
+        public float BlastHoldTime => this.blastHoldTime;
+
         private bool reachedControl;
         private float controlHoldTime;
         private float blastHoldTime;

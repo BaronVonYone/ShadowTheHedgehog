@@ -1,4 +1,7 @@
+using EntityStates;
 using RoR2;
+using SonicTheHedgehog.Modules;
+using SonicTheHedgehog.SkillStates;
 using RoR2.UI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,6 +27,18 @@ namespace SonicTheHedgehog.Components
         private Image fillImage;
         private RectTransform thresholdMark;
         private HGTextMeshProUGUI label;
+
+        // Chaos Power status: what releasing M3 gives right now, and how long Chaos Mode / the time slow have left
+        public static Color timeSlowTint = new Color(0.25f, 0.45f, 1f, 0.13f);
+        private HGTextMeshProUGUI statusLabel;
+        private Image timeSlowOverlay;
+        private CharacterBody trackedBody;
+        private EntityStateMachine bodyMachine;
+        private float chaosModeEnd = -1f;
+        private float chaosControlEnd = -1f;
+        private bool hadChaosMode;
+        private bool hadChaosControl;
+        private EntityState lastReleaseState;
 
         public static void Hook()
         {
@@ -86,7 +101,101 @@ namespace SonicTheHedgehog.Components
             this.label.alignment = TMPro.TextAlignmentOptions.Center;
             this.label.raycastTarget = false;
 
+            // Status text above the limiter label
+            GameObject status = new GameObject("ChaosStatus", typeof(RectTransform));
+            RectTransform statusRect = (RectTransform)status.transform;
+            statusRect.SetParent(rootRect, false);
+            statusRect.anchorMin = new Vector2(0f, 1f);
+            statusRect.anchorMax = new Vector2(1f, 1f);
+            statusRect.pivot = new Vector2(0.5f, 0f);
+            statusRect.sizeDelta = new Vector2(200f, 28f);
+            statusRect.anchoredPosition = new Vector2(0f, 26f);
+            this.statusLabel = status.AddComponent<HGTextMeshProUGUI>();
+            this.statusLabel.fontSize = 20f;
+            this.statusLabel.alignment = TMPro.TextAlignmentOptions.Center;
+            this.statusLabel.raycastTarget = false;
+
+            // Blue screen tint while time is slowed
+            GameObject tint = new GameObject("ChaosControlTint", typeof(RectTransform));
+            RectTransform tintRect = (RectTransform)tint.transform;
+            tintRect.SetParent(this.hud.mainContainer.transform, false);
+            tintRect.SetAsFirstSibling(); // behind the rest of the HUD
+            tintRect.anchorMin = Vector2.zero;
+            tintRect.anchorMax = Vector2.one;
+            tintRect.offsetMin = tintRect.offsetMax = Vector2.zero;
+            this.timeSlowOverlay = tint.AddComponent<Image>();
+            this.timeSlowOverlay.color = timeSlowTint;
+            this.timeSlowOverlay.raycastTarget = false;
+            tint.SetActive(false);
+
             this.root.SetActive(false);
+        }
+
+        private void UpdateChaosStatus(CharacterBody body)
+        {
+            if (body != this.trackedBody)
+            {
+                this.trackedBody = body;
+                this.bodyMachine = body ? EntityStateMachine.FindByCustomName(body.gameObject, "Body") : null;
+                this.hadChaosMode = this.hadChaosControl = false;
+                this.lastReleaseState = null;
+            }
+
+            float now = Time.time;
+            EntityState state = this.bodyMachine ? this.bodyMachine.state : null;
+
+            // A fresh activation restarts the countdown (also when it refreshes an active one)
+            if (state is ChaosPowerRelease release && state != this.lastReleaseState)
+            {
+                this.lastReleaseState = state;
+                if (release.power == 0) this.chaosModeEnd = now + ChaosPower.chaosModeDuration;
+                if (release.power == 1) this.chaosControlEnd = now + ChaosPower.chaosControlDuration;
+            }
+
+            bool chaosMode = body.HasBuff(Buffs.chaosModeBuff);
+            bool chaosControl = body.HasBuff(Buffs.chaosControlBuff);
+            if (chaosMode && !this.hadChaosMode && this.chaosModeEnd < now) this.chaosModeEnd = now + ChaosPower.chaosModeDuration;
+            if (chaosControl && !this.hadChaosControl && this.chaosControlEnd < now) this.chaosControlEnd = now + ChaosPower.chaosControlDuration;
+            this.hadChaosMode = chaosMode;
+            this.hadChaosControl = chaosControl;
+
+            // Screen tint while time is slowed, pulsing a little and fading out in the last second
+            if (this.timeSlowOverlay)
+            {
+                if (chaosControl != this.timeSlowOverlay.gameObject.activeSelf) this.timeSlowOverlay.gameObject.SetActive(chaosControl);
+                if (chaosControl)
+                {
+                    float left = Mathf.Clamp01(this.chaosControlEnd - now);
+                    float pulse = 0.85f + 0.15f * Mathf.Sin(Time.unscaledTime * 3f);
+                    Color c = timeSlowTint;
+                    c.a *= pulse * Mathf.Max(left, 0.3f);
+                    this.timeSlowOverlay.color = c;
+                }
+            }
+
+            string text = "";
+            if (state is ChaosPower charging)
+            {
+                float t = charging.HoldTime;
+                if (t < charging.ControlHoldTime)
+                {
+                    text = $"<color=#FFD84A>RELEASE: CHAOS MODE</color>  <size=14>Chaos Control in {charging.ControlHoldTime - t:0.0}s</size>";
+                }
+                else
+                {
+                    text = $"<color=#5AA8FF>RELEASE: CHAOS CONTROL</color>  <size=14><color=#FF5A3A>Chaos Blast in {charging.BlastHoldTime - t:0.0}s</color></size>";
+                }
+            }
+            else
+            {
+                if (chaosControl) text += $"<color=#5AA8FF>TIME SLOWED {Mathf.Max(0f, this.chaosControlEnd - now):0.0}s</color>";
+                if (chaosMode)
+                {
+                    if (text.Length > 0) text += "    ";
+                    text += $"<color=#FFD84A>CHAOS MODE {Mathf.Max(0f, this.chaosModeEnd - now):0.0}s</color>";
+                }
+            }
+            this.statusLabel.text = text;
         }
 
         private void Update()
@@ -97,9 +206,11 @@ namespace SonicTheHedgehog.Components
             if (!shadow)
             {
                 if (this.root.activeSelf) this.root.SetActive(false);
+                if (this.timeSlowOverlay && this.timeSlowOverlay.gameObject.activeSelf) this.timeSlowOverlay.gameObject.SetActive(false);
                 return;
             }
             if (!this.root.activeSelf) this.root.SetActive(true);
+            UpdateChaosStatus(shadow.GetComponent<CharacterBody>());
 
             int gauge = shadow.Gauge;
             float fraction = gauge / (float)ShadowPowerController.maxGauge;
@@ -127,6 +238,7 @@ namespace SonicTheHedgehog.Components
         private void OnDestroy()
         {
             if (this.root) Destroy(this.root);
+            if (this.timeSlowOverlay) Destroy(this.timeSlowOverlay.gameObject);
         }
     }
 }

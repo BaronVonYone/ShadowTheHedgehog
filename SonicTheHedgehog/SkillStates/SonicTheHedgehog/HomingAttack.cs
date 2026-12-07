@@ -44,6 +44,7 @@ namespace SonicTheHedgehog.SkillStates
         public HurtBox target;
         private Vector3 targetDirection;
         protected bool homingAttackHit;
+        protected bool HasFired => this.hasFired; // lets subclasses (Shadow's ChaosSnapAttack) know the hit already happened
 
         protected string swingSoundString = "";
         protected string hitSoundString = "";

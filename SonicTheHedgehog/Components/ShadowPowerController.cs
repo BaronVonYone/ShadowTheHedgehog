@@ -26,7 +26,6 @@ namespace SonicTheHedgehog.Components
         private float gaugeRemainder; // fractions of a gauge point, server only
 
         // Visuals while limiters are off (runs for every player, so everyone sees it)
-        private bool visualsOn;
         private EffectManagerHelper auraHelper;
         private GameObject aura;
         private TemporaryOverlayInstance overlay;
@@ -96,12 +95,20 @@ namespace SonicTheHedgehog.Components
             }
         }
 
+        // 0 = nothing, 1 = Chaos Mode, 2 = limiters off (limiters off wins if both are active)
+        private int visualMode;
+        public static string chaosModeOverlayMaterial = "Materials/matMercEnergized"; // electric glow while Chaos Mode is on
+
+        public bool ChaosModeOn => this.body && this.body.HasBuff(Buffs.chaosModeBuff);
+
         private void UpdateVisuals()
         {
-            bool shouldShow = LimitersOff;
-            if (shouldShow == this.visualsOn) return;
-            this.visualsOn = shouldShow;
-            if (shouldShow) ShowGlow(); else HideGlow();
+            int wanted = LimitersOff ? 2 : (ChaosModeOn ? 1 : 0);
+            if (wanted == this.visualMode) return;
+            HideGlow();
+            this.visualMode = wanted;
+            if (wanted == 2) ShowGlow();
+            else if (wanted == 1) AddOverlay(chaosModeOverlayMaterial);
         }
 
         private void ShowGlow()
@@ -114,7 +121,12 @@ namespace SonicTheHedgehog.Components
             }
 
             // Burning glow on the model itself
-            Material glow = LegacyResourcesAPI.Load<Material>("Materials/matOnHelfire");
+            AddOverlay("Materials/matOnHelfire");
+        }
+
+        private void AddOverlay(string materialPath)
+        {
+            Material glow = LegacyResourcesAPI.Load<Material>(materialPath);
             CharacterModel model = this.body.modelLocator && this.body.modelLocator.modelTransform
                 ? this.body.modelLocator.modelTransform.GetComponent<CharacterModel>() : null;
             if (glow && model)

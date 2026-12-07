@@ -17,7 +17,7 @@ namespace SonicTheHedgehog.SkillStates
     {
         // ---- Values you can tune ----
         public static bool onlyWhenLimitersOff = false;  // false: always snap. true: normal dash, snap only in Chaos Mode / limiters off
-        public static float normalSnapDelay = 0.18f;     // time spent vanished before reappearing (normal mode)
+        public static float normalSnapDelay = 0.12f;     // time spent vanished before reappearing (normal mode)
         public static float fastSnapDelay = 0f;          // same, in Chaos Mode / limiters off (0 = instant)
         public static float distanceBehindTarget = 1.5f; // gap between you and the enemy's back (added to its size)
         public static float heightAboveTarget = 0.5f;    // appear slightly above the enemy's back
@@ -114,7 +114,7 @@ namespace SonicTheHedgehog.SkillStates
             if (this.target)
             {
                 // Straight into the normal homing attack from right behind the enemy
-                this.outer.SetNextState(new HomingAttack
+                this.outer.SetNextState(new ChaosSnapAttack
                 {
                     target = this.target,
                     activatorSkillSlot = this.activatorSkillSlot
@@ -196,6 +196,30 @@ namespace SonicTheHedgehog.SkillStates
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
+            return InterruptPriority.PrioritySkill;
+        }
+    }
+
+    // The homing attack that follows a Chaos Snap. Same hit and launch as the normal one, but snappier:
+    // shorter freeze, shorter backflip, and once the hit has landed you can cancel it right away
+    // into another homing attack, Chaos Control (air boost) or any other skill.
+    public class ChaosSnapAttack : HomingAttack
+    {
+        public static float snapHitStop = 0.05f;
+        public static float snapEndLag = 0.15f;
+
+        protected override float baseHomingAttackEndLag => snapEndLag;
+
+        public override void OnEnter()
+        {
+            base.OnEnter();
+            this.hitStopDuration = snapHitStop;
+        }
+
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            // After the hit (and its short freeze): anything can cancel it
+            if (this.HasFired && !this.inHitPause) return InterruptPriority.Any;
             return InterruptPriority.PrioritySkill;
         }
     }
