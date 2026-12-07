@@ -11,6 +11,8 @@ namespace SonicTheHedgehog.Modules
         // armor buff gained during roll
         internal static BuffDef boostBuff;
         internal static BuffDef chaosModeBuff;
+        internal static BuffDef limiterBuff;
+        internal static BuffDef limiterCooldownDebuff;
         internal static BuffDef chaosChargeBuff;
         internal static BuffDef chaosControlBuff;
         internal static BuffDef chaosControlSlowDebuff;
@@ -26,6 +28,13 @@ namespace SonicTheHedgehog.Modules
 
         internal static void RegisterBuffs()
         {
+            limiterBuff = AddNewBuff("bdShadowLimiterRelease",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/FullCrit").iconSprite,
+                new Color(1f, 0.85f, 0.1f), false, false);
+            limiterCooldownDebuff = AddNewBuff("bdShadowLimiterCooldown",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/FullCrit").iconSprite,
+                new Color(0.4f, 0.4f, 0.4f), false, true);
+            limiterCooldownDebuff.isCooldown = true;
             chaosModeBuff = AddNewBuff("bdShadowChaosMode",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/WarCryBuff").iconSprite,
                 new Color(1f, 0.15f, 0.15f), false, false);

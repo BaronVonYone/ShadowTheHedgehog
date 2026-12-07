@@ -157,6 +157,8 @@ namespace SonicTheHedgehog
             On.RoR2.CharacterMotor.ModifyGravity += GrandSlamJuggleAndCyloopFloat;
 
             RecalculateStatsAPI.GetStatCoefficients += SonicRecalculateStats;
+            GlobalEventManager.onServerDamageDealt += ChaosEnergyOnHit;
+            GlobalEventManager.onCharacterDeathGlobal += ChaosEnergyOnKill;
 
             On.RoR2.UserProfile.OnLogin += ConfigUnlocks;
 
@@ -203,6 +205,7 @@ namespace SonicTheHedgehog
             Sprite icon = (Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texSonicIcon"));
             ModSettingsManager.SetModIcon(icon);
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.KeyPressHomingAttack()));
+            ModSettingsManager.AddOption(new KeyBindOption(Modules.Config.LimiterReleaseKey()));
             
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockParry()));
             Modules.Config.ForceUnlockParry().SettingChanged += SonicTheHedgehogCharacter.UnlockParryConfig;
@@ -255,6 +258,13 @@ namespace SonicTheHedgehog
                     stats.damageMultAdd += 0.5f;
                     stats.armorAdd += 17.65f;  // about 15% less damage taken
                 }
+                if (self.HasBuff(Buffs.limiterBuff))
+                {
+                    stats.damageMultAdd += 0.5f;      // +50% damage
+                    stats.attackSpeedMultAdd += 0.4f; // +40% attack speed
+                    stats.moveSpeedMultAdd += 0.3f;   // +30% move speed
+                    stats.cooldownMultAdd -= 0.3f;    // skills recharge 30% faster
+                }
                 if (self.HasBuff(Buffs.chaosChargeBuff))
                 {
                     stats.armorAdd += 100f;    // 50% less damage taken while holding the special
@@ -305,6 +315,32 @@ namespace SonicTheHedgehog
                 {
                     stats.moveSpeedRootCount += 1;
                 }
+            }
+        }
+
+        // Passive: Chaos Energy. Hitting enemies refills the boost meter, kills refill more.
+        public static float chaosEnergyPerHit = 1f;   // scaled by the hit's proc coefficient
+        public static float chaosEnergyPerKill = 5f;
+
+        private void ChaosEnergyOnHit(DamageReport report)
+        {
+            if (report == null || !report.attackerBody || report.damageInfo == null) return;
+            if (report.victimBody && report.victimBody.teamComponent && report.attackerBody.teamComponent
+                && report.victimBody.teamComponent.teamIndex == report.attackerBody.teamComponent.teamIndex) return;
+            PowerBoostLogic boostLogic = report.attackerBody.GetComponent<PowerBoostLogic>();
+            if (boostLogic && report.attackerBody.GetComponent<ShadowPowerController>())
+            {
+                boostLogic.AddBoost(chaosEnergyPerHit * Mathf.Max(0f, report.damageInfo.procCoefficient));
+            }
+        }
+
+        private void ChaosEnergyOnKill(DamageReport report)
+        {
+            if (report == null || !report.attackerBody) return;
+            PowerBoostLogic boostLogic = report.attackerBody.GetComponent<PowerBoostLogic>();
+            if (boostLogic && report.attackerBody.GetComponent<ShadowPowerController>())
+            {
+                boostLogic.AddBoost(chaosEnergyPerKill);
             }
         }
 

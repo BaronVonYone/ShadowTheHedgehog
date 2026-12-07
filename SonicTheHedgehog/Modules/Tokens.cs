@@ -181,6 +181,11 @@ namespace SonicTheHedgehog.Modules
 
             #region Special
 
+            LanguageAPI.Add(prefix + "PASSIVE_NAME", "Momentum & Chaos Energy");
+            LanguageAPI.Add(prefix + "PASSIVE_DESCRIPTION",
+                "<style=cIsUtility>Momentum</style>: build up speed running downhill, lose speed running uphill. " +
+                $"\n<style=cIsUtility>Chaos Energy</style>: hitting enemies restores <style=cIsUtility>{SonicTheHedgehogPlugin.chaosEnergyPerHit}</style> boost meter, kills restore <style=cIsUtility>{SonicTheHedgehogPlugin.chaosEnergyPerKill}</style>. " +
+                $"\n<style=cIsDamage>Limiter Release</style> <style=cStack>(X key)</style>: release a <style=cIsDamage>{SkillStates.LimiterRelease.shockwaveDamage * 100f}% damage</style> shockwave, then for {SkillStates.LimiterRelease.buffDuration}s gain <style=cIsDamage>+50% damage</style>, <style=cIsDamage>+40% attack speed</style>, <style=cIsUtility>+30% movement speed</style>, <style=cIsUtility>30% faster cooldowns</style> and an <style=cIsUtility>infinite boost meter</style>. Recharges in {SkillStates.LimiterRelease.cooldown}s.");
             LanguageAPI.Add(prefix + "SPECIAL_CHAOS_POWER_NAME", "Chaos Power");
             LanguageAPI.Add(prefix + "SPECIAL_CHAOS_POWER_DESCRIPTION",
                 $"Take <style=cIsUtility>50% less damage</style> while holding. " +

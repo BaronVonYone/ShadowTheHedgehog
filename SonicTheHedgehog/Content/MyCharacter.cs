@@ -580,6 +580,7 @@ namespace SonicTheHedgehog.Modules.Survivors
             bodyPrefab.AddComponent<SuperSkillReplacer>();
             bodyPrefab.AddComponent<HedgehogUtils.Miscellaneous.MomentumPassive>();
             bodyPrefab.AddComponent<UniqueSkinEffect>();
+            bodyPrefab.AddComponent<ShadowPowerController>();
             var sfxComponent = bodyPrefab.GetComponent<SfxLocator>();
             sfxComponent.deathSound = "Play_hedgehogutils_death";
             sfxComponent.jumpSound = "Play_hedgehogutils_jump_ball";
@@ -886,8 +887,8 @@ namespace SonicTheHedgehog.Modules.Survivors
             bodyPrefab.GetComponent<SkillLocator>().passiveSkill = new SkillLocator.PassiveSkill
             {
                 enabled = true,
-                skillNameToken = HedgehogUtils.Language.momentumPassiveNameToken,
-                skillDescriptionToken = HedgehogUtils.Language.momentumPassiveDescriptionToken,
+                skillNameToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_PASSIVE_NAME",
+                skillDescriptionToken = SonicTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_PASSIVE_DESCRIPTION",
                 icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texMomentumIcon"),
             };
             #endregion

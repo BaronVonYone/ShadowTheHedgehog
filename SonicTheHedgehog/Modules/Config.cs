@@ -21,6 +21,16 @@ namespace SonicTheHedgehog.Modules
                                                           description);
         }
 
+        private static ConfigEntry<KeyboardShortcut> limiterReleaseKey;
+        public static ConfigEntry<KeyboardShortcut> LimiterReleaseKey()
+        {
+            if (limiterReleaseKey == null)
+            {
+                limiterReleaseKey = SonicTheHedgehogPlugin.instance.Config.Bind<KeyboardShortcut>("Controls", "Limiter Release Key", new KeyboardShortcut(KeyCode.X), "Key for Shadow's extra ability, Limiter Release.");
+            }
+            return limiterReleaseKey;
+        }
+
         public static ConfigEntry<bool> KeyPressHomingAttack()
         {
             return SonicTheHedgehogPlugin.instance.Config.Bind<bool>("Controls", "Key-press Homing Attack", false, "Determines whether you need to press the primary skill key to use the homing attack. If false, you will also be able to activate a homing attack by pressing or holding the primary skill key. Default is false.");
