@@ -72,6 +72,9 @@ namespace SonicTheHedgehog.Modules
 
         internal const float boostListedSpeedCoefficient = 0.70f;
 
+        // Every +10% move speed from items adds +2% to Boost (0.2). Set to 0.1f for +1% per 10%.
+        internal const float boostItemSpeedScaling = 0.2f;
+
         internal const float powerBoostListedSpeedCoefficient = 0.65f;
 
         internal const float boostSpeedFlatCoefficient = 8.5f * 0.175f;

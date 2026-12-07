@@ -15,6 +15,10 @@ namespace SonicTheHedgehog.Components
     public class PowerBoostLogic : HedgehogUtils.Boost.BoostLogic
     {  
         public bool powerBoosting = false;
+
+        // Extra move speed you have from items/buffs (0.5 = +50%), measured while NOT boosting.
+        // Boost gets faster with it: see StaticValues.boostItemSpeedScaling.
+        public float itemSpeedBonus = 0f;
         private OverlayController powerBoostOverlayController;
 
         private GameObject boostHUD;
