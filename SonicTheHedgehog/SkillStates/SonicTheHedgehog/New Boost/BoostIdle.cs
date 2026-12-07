@@ -22,6 +22,17 @@ namespace SonicTheHedgehog.SkillStates
             }
         }
 
+        public override void EnterBoost()
+        {
+            // In the air with enough meter: Chaos Control instead of the normal air dash
+            if (base.isAuthority && ChaosControl.CanUse(base.GetComponent<PowerBoostLogic>(), base.characterMotor))
+            {
+                this.outer.SetNextState(new ChaosControl());
+                return;
+            }
+            base.EnterBoost();
+        }
+
         public override void OnExit()
         {
             if (base.modelLocator)

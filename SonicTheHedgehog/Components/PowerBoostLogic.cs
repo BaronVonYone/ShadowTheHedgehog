@@ -52,7 +52,8 @@ namespace SonicTheHedgehog.Components
 
         public static bool ShouldPowerBoost(HealthComponent health)
         {
-            return health.health / health.fullHealth >= 0.9f;
+            // Health-based "power boost" removed: boost is always the same speed now
+            return false;
         }
 
         public void UpdatePowerBoosting()

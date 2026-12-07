@@ -148,7 +148,7 @@ namespace SonicTheHedgehog.Modules
 
             LanguageAPI.Add(prefix + "UTILITY_BOOST_NAME", "Boost");
             string boostDescription =
-                $"Spend boost meter to <style=cIsUtility>move {100f * StaticValues.boostListedSpeedCoefficient}% faster</style> than normal. If <style=cIsDamage>health</style> is <style=cIsDamage>near full</style>, <style=cIsUtility>move {100f * StaticValues.powerBoostListedSpeedCoefficient}% faster</style> instead. If airborne, do a short <style=cIsUtility>mid-air dash</style>.";
+                $"Spend boost meter to <style=cIsUtility>move {100f * StaticValues.boostListedSpeedCoefficient}% faster</style> than normal. In the air, perform <style=cIsUtility>Chaos Control</style>: spend <style=cIsUtility>{100f * SkillStates.ChaosControl.meterCostFraction}%</style> of the boost meter to <style=cIsUtility>teleport</style> and become <style=cIsUtility>invincible</style>. Can be <style=cIsUtility>chained</style> while you have meter. Nearby enemies are <style=cIsDamage>frozen in time</style>.";
             LanguageAPI.Add(prefix + "UTILITY_BOOST_DESCRIPTION", boostDescription);
 
             #endregion

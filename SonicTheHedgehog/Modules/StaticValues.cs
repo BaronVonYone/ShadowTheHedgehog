@@ -70,7 +70,7 @@ namespace SonicTheHedgehog.Modules
 
         // Boost
 
-        internal const float boostListedSpeedCoefficient = 0.35f;
+        internal const float boostListedSpeedCoefficient = 0.70f;
 
         internal const float powerBoostListedSpeedCoefficient = 0.65f;
 
