@@ -50,7 +50,13 @@ namespace SonicTheHedgehog.SkillStates
                 this.invisible = true;
             }
 
-            this.direction = base.GetAimRay().direction;
+            // Direction comes from the movement keys, not the camera: W forward, S back, A left, D right.
+            // No key held: the way Shadow is facing. Always level (no up/down).
+            Vector3 move = base.inputBank ? base.inputBank.moveVector : Vector3.zero;
+            move.y = 0f;
+            if (move.sqrMagnitude < 0.01f) move = base.characterDirection ? base.characterDirection.forward : base.transform.forward;
+            move.y = 0f;
+            this.direction = move.sqrMagnitude > 0.0001f ? move.normalized : Vector3.forward;
             Util.PlaySound("Play_huntress_shift_mini_blink", base.gameObject);
             PlayEffect();
 

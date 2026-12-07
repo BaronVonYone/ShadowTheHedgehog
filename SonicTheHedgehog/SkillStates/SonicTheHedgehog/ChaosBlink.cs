@@ -20,7 +20,11 @@ namespace SonicTheHedgehog.SkillStates
         public static float baseEndLag = 0.1f;        // short pause after reappearing before you can attack
         public static float noTargetBlinkDistance = 12f;
         public static float distanceBehindTarget = 1.5f; // gap between you and the enemy's back (added to its size)
-        public static float heightAboveTarget = 2f;      // appear this high above the enemy, so you can chain in the air
+        public static float heightAboveTarget = 0.5f;    // appear slightly above the enemy's back
+        public static float kickDelay = 0.08f;           // time between appearing and the kick landing
+        public static float hitStopDuration = 0.1f;      // short freeze on hit, like the homing attack
+        public static float hitHopVelocity = 12f;        // launch up after the kick, so you can chain in the air
+        public static float afterKickLag = 0.3f;         // recovery after the hop (shorter with attack speed)
         public static float damageCoefficient = StaticValues.homingAttackDamageCoefficient; // 600% damage, same as Sonic's homing attack
         public static float strikeRadius = 4f;         // enemies this close to the target are hit too
         public static float strikeForce = 300f;        // knockback, pushes the enemy away from you
@@ -35,6 +39,9 @@ namespace SonicTheHedgehog.SkillStates
         private Vector3 blinkDirection;
         private bool invisible;
         private bool hasBlinked;
+        private bool hasKicked;
+        private bool hasHopped;
+        private float kickTime;
         private float endLag;
 
         public override void OnEnter()
@@ -100,7 +107,41 @@ namespace SonicTheHedgehog.SkillStates
                 return;
             }
 
-            if (base.isAuthority && base.fixedAge >= vanishDuration + this.endLag)
+            if (!this.target)
+            {
+                // No target: just a short blink forward
+                if (base.isAuthority && base.fixedAge >= vanishDuration + this.endLag) this.outer.SetNextStateToMain();
+                return;
+            }
+
+            // Kick lands shortly after appearing
+            if (!this.hasKicked)
+            {
+                if (base.isAuthority) base.characterMotor.velocity = Vector3.zero;
+                if (base.fixedAge >= vanishDuration + kickDelay)
+                {
+                    this.hasKicked = true;
+                    this.kickTime = base.fixedAge;
+                    if (base.isAuthority && this.target) Strike(base.characterMotor.transform.position);
+                }
+                return;
+            }
+
+            // Hit stop, then launch slightly up with a backflip (like the homing attack)
+            if (!this.hasHopped)
+            {
+                if (base.isAuthority) base.characterMotor.velocity = Vector3.zero;
+                if (base.fixedAge >= this.kickTime + hitStopDuration)
+                {
+                    this.hasHopped = true;
+                    if (base.isAuthority) base.SmallHop(base.characterMotor, hitHopVelocity);
+                    base.PlayAnimation("FullBody, Override", "BufferEmpty");
+                    base.PlayAnimation("Body", "Backflip", "Slash.playbackRate", afterKickLag * 2f / this.attackSpeedStat);
+                }
+                return;
+            }
+
+            if (base.isAuthority && base.fixedAge >= this.kickTime + hitStopDuration + afterKickLag / this.attackSpeedStat)
             {
                 this.outer.SetNextStateToMain();
             }
@@ -117,11 +158,13 @@ namespace SonicTheHedgehog.SkillStates
                 facing.y = 0f;
                 if (facing.sqrMagnitude > 0.01f) base.characterDirection.forward = facing.normalized;
                 base.characterMotor.velocity = Vector3.zero;
-
-                if (this.target) Strike(destination);
             }
 
             EndInvisibility();
+            if (this.target)
+            {
+                base.PlayAnimation("FullBody, Override", "Kick", "Slash.playbackRate", kickDelay + hitStopDuration);
+            }
             PlayBlinkEffect(base.characterBody.corePosition);
         }
 
