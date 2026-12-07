@@ -183,6 +183,7 @@ namespace SonicTheHedgehog.Modules
 
             sonicMesh = Assets.mainAssetBundle.LoadAsset<GameObject>("SonicMesh").GetComponent<SkinnedMeshRenderer>().sharedMesh;
             superSonicMesh = Assets.mainAssetBundle.LoadAsset<GameObject>("SuperSonicMesh").GetComponent<SkinnedMeshRenderer>().sharedMesh;
+            TestModel.Apply(Assets.mainAssetBundle.LoadAsset<GameObject>("SonicMesh")); // TEST ONLY, see Modules/TestModel.cs
             metalSonicMesh = Assets.mainAssetBundle.LoadAsset<GameObject>("MetalSonicMesh").GetComponent<SkinnedMeshRenderer>().sharedMesh;
 
             sonicBoomKickEffect = Assets.LoadEffect("SonicSonicBoomKick", "", true, 1f);

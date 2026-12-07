@@ -31,6 +31,17 @@ namespace SonicTheHedgehog.Modules
             return limiterReleaseKey;
         }
 
+        // TEST ONLY: borrow the Shadow model from ShadowTheHedgehog.dll (see Modules/TestModel.cs). Turn off before sharing the mod.
+        public static ConfigEntry<bool> UseTestModel()
+        {
+            return SonicTheHedgehogPlugin.instance.Config.Bind<bool>("Testing", "Borrow test Shadow model", true, "TEST ONLY. Uses the Shadow model inside ShadowTheHedgehog.dll (found in BepInEx/plugins, can be disabled) until the real model is imported. Restart the game after changing.");
+        }
+
+        public static ConfigEntry<string> TestModelDllPath()
+        {
+            return SonicTheHedgehogPlugin.instance.Config.Bind<string>("Testing", "Test model DLL path", "", "Optional full path to ShadowTheHedgehog.dll if it isn't in BepInEx/plugins.");
+        }
+
         public static ConfigEntry<bool> KeyPressHomingAttack()
         {
             return SonicTheHedgehogPlugin.instance.Config.Bind<bool>("Controls", "Key-press Homing Attack", false, "Determines whether you need to press the primary skill key to use the homing attack. If false, you will also be able to activate a homing attack by pressing or holding the primary skill key. Default is false.");
