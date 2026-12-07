@@ -19,6 +19,7 @@ namespace SonicTheHedgehog.Components
         public static Color notReadyColor = new Color(0.55f, 0.55f, 0.55f, 1f);
         public static Color readyColor = new Color(1f, 0.8f, 0.15f, 1f);
         public static Color activeColor = new Color(1f, 0.35f, 0.1f, 1f);
+        public static bool showGaugeBar = false; // the X skill icon (LimiterSkillIcon) shows the gauge now; true = also show this bar
 
         public HUD hud;
 
@@ -48,6 +49,7 @@ namespace SonicTheHedgehog.Components
                 if (self.mainContainer && !self.GetComponent<LimiterGaugeHUD>())
                 {
                     self.gameObject.AddComponent<LimiterGaugeHUD>().hud = self;
+                    self.gameObject.AddComponent<LimiterSkillIcon>().hud = self;
                 }
             };
         }
@@ -127,6 +129,15 @@ namespace SonicTheHedgehog.Components
             this.timeSlowOverlay.color = timeSlowTint;
             this.timeSlowOverlay.raycastTarget = false;
             tint.SetActive(false);
+
+            if (!showGaugeBar)
+            {
+                // Keep only the Chaos Power status text
+                background.enabled = false;
+                fill.SetActive(false);
+                mark.SetActive(false);
+                text.SetActive(false);
+            }
 
             this.root.SetActive(false);
         }
