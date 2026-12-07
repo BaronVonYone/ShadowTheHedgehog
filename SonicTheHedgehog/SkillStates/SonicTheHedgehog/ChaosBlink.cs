@@ -9,8 +9,8 @@ using UnityEngine.AddressableAssets;
 namespace SonicTheHedgehog.SkillStates
 {
     // Replaces the Homing Attack: the character vanishes and reappears BEHIND the
-    // locked-on enemy, facing it. It does no damage itself; because the enemy is
-    // now close, the next primary press does the normal melee combo.
+    // locked-on enemy, facing it, and hits it (and anything right next to it).
+    // Because the enemy is now close, the next primary press does the normal melee combo.
     // With no target, it blinks a short distance in the aim direction.
     public class ChaosBlink : BaseSkillState
     {
@@ -19,6 +19,9 @@ namespace SonicTheHedgehog.SkillStates
         public static float baseEndLag = 0.1f;        // short pause after reappearing before you can attack
         public static float noTargetBlinkDistance = 12f;
         public static float distanceBehindTarget = 1.5f; // gap between you and the enemy's back (added to its size)
+        public static float damageCoefficient = StaticValues.homingAttackDamageCoefficient; // 600% damage, same as Sonic's homing attack
+        public static float strikeRadius = 4f;         // enemies this close to the target are hit too
+        public static float strikeForce = 300f;        // knockback, pushes the enemy away from you
 
         private static GameObject blinkEffect;
 
@@ -112,6 +115,8 @@ namespace SonicTheHedgehog.SkillStates
                 facing.y = 0f;
                 if (facing.sqrMagnitude > 0.01f) base.characterDirection.forward = facing.normalized;
                 base.characterMotor.velocity = Vector3.zero;
+
+                if (this.target) Strike(destination);
             }
 
             EndInvisibility();
@@ -151,6 +156,37 @@ namespace SonicTheHedgehog.SkillStates
                 return start + toWanted.normalized * Mathf.Max(0f, hit.distance - 0.5f);
             }
             return start + toWanted;
+        }
+
+        private void Strike(Vector3 from)
+        {
+            Vector3 targetPos = this.target.transform.position;
+            Vector3 pushDir = targetPos - from;
+            pushDir.y = 0f;
+
+            BlastAttack blast = new BlastAttack
+            {
+                attacker = base.gameObject,
+                inflictor = base.gameObject,
+                teamIndex = base.GetTeam(),
+                position = targetPos,
+                radius = strikeRadius,
+                falloffModel = BlastAttack.FalloffModel.None,
+                baseDamage = damageCoefficient * this.damageStat,
+                procCoefficient = StaticValues.homingAttackProcCoefficient,
+                crit = base.RollCrit(),
+                damageType = DamageType.Generic,
+                baseForce = 0f,
+                bonusForce = pushDir.normalized * strikeForce,
+                attackerFiltering = AttackerFiltering.NeverHitSelf,
+                impactEffect = EffectCatalog.FindEffectIndexFromPrefab(Modules.Assets.meleeImpactEffect),
+            };
+            blast.damageType.damageSource = DamageSource.Primary;
+            blast.Fire();
+
+            EffectManager.SimpleEffect(Modules.Assets.homingAttackHitEffect, targetPos, Util.QuaternionSafeLookRotation(pushDir), true);
+            Util.PlaySound("Play_sonicthehedgehog_homing_impact", base.gameObject);
+            base.AddRecoil(-3f, -6f, -1.5f, 1.5f);
         }
 
         private void PlayBlinkEffect(Vector3 position)
