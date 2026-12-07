@@ -31,6 +31,7 @@ namespace SonicTheHedgehog.Modules
             CreateProjectileMaterial();
             
             CreateSonicBoom();
+            ChaosSpearGhost.Create();
             CreateChaosSpear();
             CreateChaosSpearPierce();
             CreateSuperSonicBoom();
@@ -136,10 +137,11 @@ namespace SonicTheHedgehog.Modules
             ProjectileSteerTowardTarget steer = chaosSpearPrefab.AddComponent<ProjectileSteerTowardTarget>();
             steer.rotationSpeed = 600f; // degrees per second: higher = tighter turns
 
-            // Placeholder look: reuses the Sonic Boom visual. Swap "SonicBoomGhost" for your own spear ghost from the asset bundle.
+            // Yellow Chaos Spear look, built in code (Modules/ChaosSpearGhost.cs)
             ProjectileController controller = chaosSpearPrefab.GetComponent<ProjectileController>();
             controller.ghostPrefabAddress = null;
-            if (Modules.Assets.mainAssetBundle.LoadAsset<GameObject>("SonicBoomGhost") != null) controller.ghostPrefab = CreateGhostPrefab("SonicBoomGhost");
+            if (ChaosSpearGhost.yellowGhost) controller.ghostPrefab = ChaosSpearGhost.yellowGhost;
+            else if (Modules.Assets.mainAssetBundle.LoadAsset<GameObject>("SonicBoomGhost") != null) controller.ghostPrefab = CreateGhostPrefab("SonicBoomGhost");
             controller.startSound = "";
             controller.allowPrediction = true;
         }
@@ -170,9 +172,11 @@ namespace SonicTheHedgehog.Modules
             ProjectileSteerTowardTarget steer = chaosSpearPiercePrefab.AddComponent<ProjectileSteerTowardTarget>();
             steer.rotationSpeed = 600f;
 
+            // Red Chaos Spear look while limiters are off
             ProjectileController controller = chaosSpearPiercePrefab.GetComponent<ProjectileController>();
             controller.ghostPrefabAddress = null;
-            if (Modules.Assets.mainAssetBundle.LoadAsset<GameObject>("SonicBoomGhost") != null) controller.ghostPrefab = CreateGhostPrefab("SonicBoomGhost");
+            if (ChaosSpearGhost.redGhost) controller.ghostPrefab = ChaosSpearGhost.redGhost;
+            else if (Modules.Assets.mainAssetBundle.LoadAsset<GameObject>("SonicBoomGhost") != null) controller.ghostPrefab = CreateGhostPrefab("SonicBoomGhost");
             controller.allowPrediction = true;
         }
 
