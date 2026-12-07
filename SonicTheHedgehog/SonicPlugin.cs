@@ -159,6 +159,7 @@ namespace SonicTheHedgehog
             RecalculateStatsAPI.GetStatCoefficients += SonicRecalculateStats;
             GlobalEventManager.onServerDamageDealt += ChaosEnergyOnHit;
             LimiterGaugeHUD.Hook();
+            SkillStates.ChaosSpear.armorShredDamageType = DamageAPI.ReserveDamageType();
             GlobalEventManager.onCharacterDeathGlobal += ChaosEnergyOnKill;
 
             On.RoR2.UserProfile.OnLogin += ConfigUnlocks;
@@ -259,6 +260,9 @@ namespace SonicTheHedgehog
                     stats.damageMultAdd += 0.5f;
                     stats.armorAdd += 17.65f;  // about 15% less damage taken
                 }
+                int shred = self.GetBuffCount(Buffs.chaosSpearArmorShred);
+                if (shred > 0) stats.armorAdd -= SkillStates.ChaosSpear.armorShredPerHit * shred;
+
                 if (self.HasBuff(Buffs.limiterExhaustedDebuff))
                 {
                     stats.moveSpeedReductionMultAdd += 0.43f; // about 30% slower
@@ -330,6 +334,12 @@ namespace SonicTheHedgehog
             if (boostLogic && shadow)
             {
                 boostLogic.AddChaosEnergy(chaosEnergyPerHit * Mathf.Max(0f, report.damageInfo.procCoefficient));
+            }
+            // Lv3 Chaos Spear: each hit removes armor (stacking)
+            if (report.victimBody && DamageAPI.HasModdedDamageType(report.damageInfo, SkillStates.ChaosSpear.armorShredDamageType)
+                && report.victimBody.GetBuffCount(Buffs.chaosSpearArmorShred) < SkillStates.ChaosSpear.armorShredMaxStacks)
+            {
+                report.victimBody.AddTimedBuff(Buffs.chaosSpearArmorShred, SkillStates.ChaosSpear.armorShredDuration);
             }
             // Limiter gauge fills from damage dealt
             if (shadow && report.attackerBody.damage > 0f)

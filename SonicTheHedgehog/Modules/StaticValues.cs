@@ -76,6 +76,9 @@ namespace SonicTheHedgehog.Modules
         // every +10% move speed adds +5 meter (0.5). The normal meter is 100.
         internal const float boostMeterPerItemSpeed = 0.5f;
 
+        // Boost meter refill speed multiplier (0.5 = half as fast as Sonic)
+        internal const float boostRegenMultiplier = 0.5f;
+
         // The normal (base) boost meter size, used for Chaos Control's cost
         internal const float baseBoostMeter = 100f;
 

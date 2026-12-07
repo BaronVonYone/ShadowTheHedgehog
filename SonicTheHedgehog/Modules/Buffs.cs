@@ -11,6 +11,7 @@ namespace SonicTheHedgehog.Modules
         // armor buff gained during roll
         internal static BuffDef boostBuff;
         internal static BuffDef chaosModeBuff;
+        internal static BuffDef chaosSpearArmorShred;
         internal static BuffDef limiterBuff;
         internal static BuffDef limiterGaugeBuff;
         internal static BuffDef limiterExhaustedDebuff;
@@ -39,6 +40,9 @@ namespace SonicTheHedgehog.Modules
             limiterExhaustedDebuff = AddNewBuff("bdShadowLimiterExhausted",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Slow50").iconSprite,
                 new Color(0.4f, 0.4f, 0.4f), false, true);
+            chaosSpearArmorShred = AddNewBuff("bdShadowChaosSpearShred",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Pulverized").iconSprite,
+                new Color(1f, 0.85f, 0.2f), true, true);
             chaosModeBuff = AddNewBuff("bdShadowChaosMode",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/WarCryBuff").iconSprite,
                 new Color(1f, 0.15f, 0.15f), false, false);

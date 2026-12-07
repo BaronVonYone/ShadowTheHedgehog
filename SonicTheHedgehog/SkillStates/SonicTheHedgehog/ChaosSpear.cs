@@ -14,15 +14,18 @@ namespace SonicTheHedgehog.SkillStates
     public class ChaosSpear : BaseSkillState
     {
         // ---- Values you can tune ----
-        public static int[] spearsPerLevel = { 3, 9, 15 };
-        public static float[] damagePerSpear = { 1.0f, 0.8f, 0.7f }; // 100% / 80% / 70% damage each
+        public static int[] spearsPerLevel = { 5, 9, 15 };
+        public static float[] damagePerSpear = { 2.0f, 1.5f, 1.25f }; // 200% / 150% / 125% damage each
+        public static float armorShredPerHit = 3f;           // Lv3: each spear hit removes 3 armor (stacks)
+        public static float armorShredDuration = 8f;
+        public static int armorShredMaxStacks = 30;
         public static float baseChargeTimePerLevel = 0.6f;  // time to reach the next level (faster with attack speed)
         public static float autoFireDelayAtMax = 0.6f;      // fires by itself this long after reaching level 3
         public static float timeBetweenSpears = 0.07f;      // 15 spears take about 1s, 3 spears about 0.2s (faster with attack speed)
         public static float spawnRadius = 1.4f;             // spears appear around Shadow in a ring this wide
         public static float baseEndLag = 0.2f;
-        public static float targetRange = 60f;
-        public static float targetConeAngle = 45f;          // enemies within this angle of your aim can be picked
+        public static float targetRange = 70f;
+        public static float targetConeAngle = 75f;          // enemies within this angle of your aim are all targeted, spears are shared between them
         public static float spreadWithoutTarget = 4f;       // random spread (degrees) when there's nothing to aim at
         public static float launchSpread = 40f;             // spears leave in a fan this wide, then curve onto their target
         public static float projectileSpeed = 110f;
@@ -168,10 +171,20 @@ namespace SonicTheHedgehog.SkillStates
                 owner = base.gameObject,
                 target = targetObject, // locks the spear onto this enemy
                 damage = damagePerSpear[this.level - 1] * this.damageStat,
+                damageTypeOverride = SpearDamageType(this.level == spearsPerLevel.Length),
                 force = force,
                 crit = base.RollCrit(),
                 speedOverride = projectileSpeed,
             });
+        }
+
+        public static R2API.DamageAPI.ModdedDamageType armorShredDamageType;
+
+        private static DamageTypeCombo SpearDamageType(bool shred)
+        {
+            DamageTypeCombo combo = new DamageTypeCombo(DamageType.Stun1s, DamageTypeExtended.Generic, DamageSource.Secondary);
+            if (shred) R2API.DamageAPI.AddModdedDamageType(ref combo, armorShredDamageType);
+            return combo;
         }
 
         // In the air: stop falling while charging and throwing (you can still drift sideways)

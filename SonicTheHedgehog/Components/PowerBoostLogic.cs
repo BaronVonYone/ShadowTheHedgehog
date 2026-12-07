@@ -32,6 +32,9 @@ namespace SonicTheHedgehog.Components
             base.CalculateBoostVariables(body);
             if (!body) return;
 
+            // Boost meter refills at half the normal speed (items that speed up refill still help)
+            boostRegen *= StaticValues.boostRegenMultiplier;
+
             // Measure speed bonus (stats are final at this point). Skip while boosting so Boost doesn't count itself.
             if (!body.HasBuff(Buffs.boostBuff) && !body.HasBuff(Buffs.superBoostBuff))
             {

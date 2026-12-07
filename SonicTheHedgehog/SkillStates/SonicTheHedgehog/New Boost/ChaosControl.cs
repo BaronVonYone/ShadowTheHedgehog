@@ -17,8 +17,9 @@ namespace SonicTheHedgehog.SkillStates
     public class ChaosControl : BaseState
     {
         // ---- Values you can tune ----
-        public static float meterCostFraction = 0.334f;      // 1/3 of the NORMAL boost meter: 3 teleports from full
-        public static float chaosModeCostMultiplier = 0.5f;  // Chaos Mode: half cost, so 6 teleports from full
+        public static float meterCostFraction = 0.3f;        // 30% of the NORMAL boost meter: 3 teleports from full
+        public static float chaosModeCostMultiplier = 0.55f; // Chaos Mode: 16.5%, so 6 teleports from full
+        public static float lastTeleportMinFraction = 0.5f;  // a last teleport needs at least half a cost left; it empties the meter
         public static float distance = 25f;                  // grows with your move speed (speed items)
         public static float duration = 0.2f;                 // time spent zipping (invincible the whole time)
         public static float freezeRadius = 10f;
@@ -46,7 +47,7 @@ namespace SonicTheHedgehog.SkillStates
             CharacterBody body = motor.body;
             if (body && body.HasBuff(Buffs.limiterBuff)) return true;
             // Any meter left is enough; the last teleport takes the rest and locks the meter (red) at 0
-            return boostLogic.boostAvailable && boostLogic.boostMeter > 0f;
+            return boostLogic.boostAvailable && boostLogic.boostMeter >= Cost(body) * lastTeleportMinFraction;
         }
 
         public override void OnEnter()

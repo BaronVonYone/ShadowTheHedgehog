@@ -662,7 +662,7 @@ namespace SonicTheHedgehog.Modules.Survivors
                 skillIcon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texSonicBoomIcon"), // placeholder icon
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.ChaosSpear)),
                 activationStateMachineName = "Body",
-                baseMaxStock = 1,
+                baseMaxStock = 3, // 3 charges
                 baseRechargeInterval = 5f,
                 beginSkillCooldownOnSkillEnd = true,
                 canceledFromSprinting = false,
