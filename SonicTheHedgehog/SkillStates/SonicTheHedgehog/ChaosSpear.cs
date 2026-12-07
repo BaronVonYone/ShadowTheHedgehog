@@ -30,6 +30,8 @@ namespace SonicTheHedgehog.SkillStates
         public static float launchSpread = 40f;             // spears leave in a fan this wide, then curve onto their target
         public static float projectileSpeed = 110f;
         public static float force = 100f;
+        public static float chargeAnimDuration = 0.3f;  // how fast the parry pose plays when you start charging
+        public static float releaseAnimDuration = 0.35f; // parry release pose when the spears fly
         public static int lv3ExtraStockCost = 2;            // Lv3 eats this many extra charges (so all 3 in total)
         public static float movementWhileCharging = 0.5f;   // move speed multiplier while charging
 
@@ -54,6 +56,7 @@ namespace SonicTheHedgehog.SkillStates
             base.characterBody.SetAimTimer(2f);
             base.characterMotor.disableAirControlUntilCollision = false;
             Util.PlaySound("Play_mage_m2_charge", base.gameObject);
+            base.PlayAnimation("FullBody, Override", "ParryEnter", "Slash.playbackRate", chargeAnimDuration); // Sonic's parry pose as the charge-up
         }
 
         public override void FixedUpdate()
@@ -107,9 +110,16 @@ namespace SonicTheHedgehog.SkillStates
             return spearsPerLevel.Length;
         }
 
+        public override void OnExit()
+        {
+            base.PlayAnimation("FullBody, Override", "BufferEmpty");
+            base.OnExit();
+        }
+
         private void StartFiring()
         {
             this.firing = true;
+            base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", releaseAnimDuration);
             if (this.level == spearsPerLevel.Length && !this.limitersOff && this.activatorSkillSlot)
             {
                 this.activatorSkillSlot.DeductStock(lv3ExtraStockCost);

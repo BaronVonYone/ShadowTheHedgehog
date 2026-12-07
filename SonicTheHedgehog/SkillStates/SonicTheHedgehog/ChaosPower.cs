@@ -53,6 +53,7 @@ namespace SonicTheHedgehog.SkillStates
             this.controlHoldTime = limitersOff ? limiterControlHoldTime : chaosControlHoldTime;
             this.blastHoldTime = limitersOff ? limiterBlastHoldTime : chaosBlastHoldTime;
             Util.PlaySound("Play_mage_m2_charge", base.gameObject);
+            base.PlayAnimation("FullBody, Override", "ParryEnter", "Slash.playbackRate", 0.3f); // charge-up pose (stand-in until Shadow has his own)
         }
 
         public override void FixedUpdate()
@@ -95,6 +96,7 @@ namespace SonicTheHedgehog.SkillStates
             {
                 base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
             }
+            if (!this.finished) base.PlayAnimation("FullBody, Override", "BufferEmpty"); // interrupted: drop the pose
             base.OnExit();
         }
 
@@ -112,6 +114,7 @@ namespace SonicTheHedgehog.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
+            base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", duration);
             if (NetworkServer.active)
             {
                 switch (this.power)
@@ -164,6 +167,12 @@ namespace SonicTheHedgehog.SkillStates
             base.FixedUpdate();
             ChaosSpear.Hover(base.characterMotor);
             if (base.isAuthority && base.fixedAge >= duration) this.outer.SetNextStateToMain();
+        }
+
+        public override void OnExit()
+        {
+            base.PlayAnimation("FullBody, Override", "BufferEmpty");
+            base.OnExit();
         }
 
         public override void OnSerialize(NetworkWriter writer)
@@ -242,6 +251,7 @@ namespace SonicTheHedgehog.SkillStates
                 this.indicator.transform.localScale = Vector3.one * startRadius;
             }
             Util.PlaySound("Play_vagrant_R_charge", base.gameObject);
+            base.PlayAnimation("FullBody, Override", "ParryEnter", "Slash.playbackRate", 0.3f); // hold the charge pose
         }
 
         public override void FixedUpdate()
@@ -345,6 +355,7 @@ namespace SonicTheHedgehog.SkillStates
         {
             this.finished = true;
             if (this.indicator) Destroy(this.indicator);
+            base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", endDelay);
             SpawnBursts(ChaosPower.blastRadius * 0.6f, 8, 14f, 22f);
             Util.PlaySound("Play_item_use_BFG_explode", base.gameObject);
             Util.PlaySound("Play_vagrant_R_explode", base.gameObject);
@@ -377,6 +388,7 @@ namespace SonicTheHedgehog.SkillStates
         public override void OnExit()
         {
             if (this.indicator) Destroy(this.indicator);
+            base.PlayAnimation("FullBody, Override", "BufferEmpty");
             if (base.cameraTargetParams) base.cameraTargetParams.RemoveParamsOverride(this.cameraHandle, 0.8f);
             if (NetworkServer.active && base.characterBody.HasBuff(Buffs.chaosChargeBuff)) base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
             base.OnExit();
