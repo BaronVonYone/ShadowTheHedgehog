@@ -127,13 +127,13 @@ namespace SonicTheHedgehog.SkillStates
 
         private void ChaosMode()
         {
-            Util.PlaySound("Play_item_proc_crit_cooldown", base.gameObject);
+            Util.PlaySound("Play_shadow_chaosmode_start", base.gameObject);
             base.characterBody.AddTimedBuff(Buffs.chaosModeBuff, ChaosPower.chaosModeDuration);
         }
 
         private void ChaosControlTime()
         {
-            Util.PlaySound("Play_huntress_shift_mini_blink", base.gameObject);
+            Util.PlaySound("Play_shadow_chaossnap", base.gameObject);
             base.characterBody.AddTimedBuff(Buffs.chaosControlBuff, ChaosPower.chaosControlDuration);
 
             Vector3 center = base.characterBody.corePosition;
@@ -250,7 +250,7 @@ namespace SonicTheHedgehog.SkillStates
                 this.indicator = Object.Instantiate(ChaosBlastEffects.areaIndicator, this.origin, Quaternion.identity);
                 this.indicator.transform.localScale = Vector3.one * startRadius;
             }
-            Util.PlaySound("Play_vagrant_R_charge", base.gameObject);
+            Util.PlaySound("Play_shadow_chaosblast_chargeup", base.gameObject);
             base.PlayAnimation("FullBody, Override", "ParryEnter", "Slash.playbackRate", 0.3f); // hold the charge pose
         }
 
@@ -333,7 +333,7 @@ namespace SonicTheHedgehog.SkillStates
             this.detonated = true;
             this.detonateTime = base.fixedAge;
             this.burstTimer = 0f;
-            Util.PlaySound("Play_vagrant_R_explode", base.gameObject);
+            Util.PlaySound("Play_shadow_chaosblast_explosion", base.gameObject);
             if (base.isAuthority) base.AddRecoil(-1f, 1f, -0.5f, 0.5f);
 
             if (!NetworkServer.active) return;
@@ -357,8 +357,8 @@ namespace SonicTheHedgehog.SkillStates
             if (this.indicator) Destroy(this.indicator);
             base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", endDelay);
             SpawnBursts(ChaosPower.blastRadius * 0.6f, 8, 14f, 22f);
+            Util.PlaySound("Play_shadow_chaosblast_explosion", base.gameObject);
             Util.PlaySound("Play_item_use_BFG_explode", base.gameObject);
-            Util.PlaySound("Play_vagrant_R_explode", base.gameObject);
             if (base.isAuthority) base.AddRecoil(-3f, 3f, -1.5f, 1.5f);
 
             if (!NetworkServer.active) return;

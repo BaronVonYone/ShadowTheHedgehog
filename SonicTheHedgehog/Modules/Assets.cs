@@ -158,6 +158,9 @@ namespace SonicTheHedgehog.Modules
 
         internal static void LoadSoundbank()
         {
+            byte[] shadowBank = ShadowModel.ReadBytes("ShadowBank.bnk"); // Shadow's voice + Chaos sounds
+            if (shadowBank != null) SoundAPI.SoundBanks.Add(shadowBank);
+
             using (Stream manifestResourceStream2 = Assembly.GetExecutingAssembly().GetManifestResourceStream($"{csProjName}.SonicBank.bnk"))
             {
                 byte[] array = new byte[manifestResourceStream2.Length];
@@ -183,7 +186,7 @@ namespace SonicTheHedgehog.Modules
 
             sonicMesh = Assets.mainAssetBundle.LoadAsset<GameObject>("SonicMesh").GetComponent<SkinnedMeshRenderer>().sharedMesh;
             superSonicMesh = Assets.mainAssetBundle.LoadAsset<GameObject>("SuperSonicMesh").GetComponent<SkinnedMeshRenderer>().sharedMesh;
-            TestModel.Apply(Assets.mainAssetBundle.LoadAsset<GameObject>("SonicMesh")); // TEST ONLY, see Modules/TestModel.cs
+            ShadowModel.Apply(Assets.mainAssetBundle.LoadAsset<GameObject>("SonicMesh")); // Shadow's body on Sonic's skeleton, see Modules/ShadowModel.cs
             metalSonicMesh = Assets.mainAssetBundle.LoadAsset<GameObject>("MetalSonicMesh").GetComponent<SkinnedMeshRenderer>().sharedMesh;
 
             sonicBoomKickEffect = Assets.LoadEffect("SonicSonicBoomKick", "", true, 1f);

@@ -50,7 +50,7 @@ namespace SonicTheHedgehog.SkillStates
                 ? (this.target.transform.position - base.transform.position).normalized
                 : base.GetAimRay().direction;
 
-            Util.PlaySound("Play_huntress_shift_mini_blink", base.gameObject);
+            Util.PlaySound("Play_shadow_chaossnap", base.gameObject);
             PlayBlinkEffect(base.characterBody.corePosition);
 
             if (this.snapDelay > 0f)

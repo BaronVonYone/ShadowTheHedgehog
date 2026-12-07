@@ -47,7 +47,7 @@ namespace SonicTheHedgehog.Components
         private void Update()
         {
             UpdateVisuals();
-            if (Modules.TestModel.testMesh && this.body && this.body.modelLocator) Modules.TestModel.Enforce(this.body.modelLocator.modelTransform); // TEST ONLY
+            if (Modules.ShadowModel.mesh && this.body && this.body.modelLocator) Modules.ShadowModel.Enforce(this.body.modelLocator.modelTransform); // keep Shadow's mesh if anything puts Sonic's back
             if (!this.body || !this.body.hasEffectiveAuthority || !this.bodyStateMachine) return;
             if (!Config.LimiterReleaseKey().Value.IsDown()) return;
 

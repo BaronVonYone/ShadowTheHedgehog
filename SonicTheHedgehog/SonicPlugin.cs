@@ -204,7 +204,7 @@ namespace SonicTheHedgehog
 
         private static void RiskOfOptionsSetup()
         {
-            Sprite icon = (Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texSonicIcon"));
+            Sprite icon = Modules.ShadowModel.IconOr("ModIcon", "texSonicIcon");
             ModSettingsManager.SetModIcon(icon);
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.KeyPressHomingAttack()));
             ModSettingsManager.AddOption(new KeyBindOption(Modules.Config.LimiterReleaseKey()));

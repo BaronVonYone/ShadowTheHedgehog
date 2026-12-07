@@ -83,7 +83,7 @@ namespace SonicTheHedgehog.SkillStates
                 this.invisible = true;
             }
 
-            Util.PlaySound("Play_huntress_shift_mini_blink", base.gameObject);
+            Util.PlaySound("Play_shadow_chaossnap", base.gameObject);
             PlayEffect();
 
             if (NetworkServer.active)

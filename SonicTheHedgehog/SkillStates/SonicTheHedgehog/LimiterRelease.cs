@@ -16,7 +16,7 @@ namespace SonicTheHedgehog.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
-            Util.PlaySound("Play_item_proc_crit_cooldown", base.gameObject);
+            Util.PlaySound("Play_shadow_ring_release", base.gameObject);
             if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
 
             if (NetworkServer.active && !base.characterBody.HasBuff(Buffs.limiterBuff))

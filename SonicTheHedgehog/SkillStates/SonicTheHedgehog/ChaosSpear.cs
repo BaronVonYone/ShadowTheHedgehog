@@ -55,7 +55,7 @@ namespace SonicTheHedgehog.SkillStates
             if (this.limitersOff) this.chargeTimePerLevel *= 0.5f; // Limiters off: charges twice as fast
             base.characterBody.SetAimTimer(2f);
             base.characterMotor.disableAirControlUntilCollision = false;
-            Util.PlaySound("Play_mage_m2_charge", base.gameObject);
+            Util.PlaySound("Play_shadow_spear_chargeup", base.gameObject);
             base.PlayAnimation("FullBody, Override", "ParryEnter", "Slash.playbackRate", chargeAnimDuration); // Sonic's parry pose as the charge-up
         }
 
@@ -159,7 +159,7 @@ namespace SonicTheHedgehog.SkillStates
         {
             int index = this.spearsFired;
             this.spearsFired++;
-            Util.PlaySound("Play_sonicthehedgehog_sonic_boom_fire", base.gameObject);
+            Util.PlaySound("Play_shadow_spear_shoot", base.gameObject);
             if (!base.isAuthority) return;
 
             Ray aimRay = base.GetAimRay();

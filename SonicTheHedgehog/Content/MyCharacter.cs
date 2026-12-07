@@ -54,7 +54,7 @@ namespace SonicTheHedgehog.Modules.Survivors
             bodyNameToken = SONIC_THE_HEDGEHOG_PREFIX + "NAME",
             subtitleNameToken = SONIC_THE_HEDGEHOG_PREFIX + "SUBTITLE",
 
-            characterPortrait = Assets.mainAssetBundle.LoadAsset<Texture>("texSonicIcon"),
+            characterPortrait = (Texture)ShadowModel.Icon("texShadowPortrait")?.texture ?? Assets.mainAssetBundle.LoadAsset<Texture>("texSonicIcon"),
             bodyColor = sonicColor,
 
             crosshair = Modules.Assets.LoadCrosshair("Standard"),
@@ -599,7 +599,7 @@ namespace SonicTheHedgehog.Modules.Survivors
                 skillNameToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_PRIMARY_MELEE_NAME",
                 skillDescriptionToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_PRIMARY_MELEE_DESCRIPTION",
                 keywordTokens = new string[] { HedgehogUtilsPlugin.Prefix+"LAUNCH_KEYWORD", prefix + "_SONIC_THE_HEDGEHOG_BODY_HOMING_KEYWORD" },
-                skillIcon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texMeleeIcon"),
+                skillIcon = ShadowModel.IconOr("texMeleeIcon", "texMeleeIcon"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.SonicMelee)),
                 activationStateMachineName = "Body",
                 baseMaxStock = 1,
@@ -659,7 +659,7 @@ namespace SonicTheHedgehog.Modules.Survivors
                 skillNameToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SECONDARY_CHAOS_SPEAR_NAME",
                 skillDescriptionToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SECONDARY_CHAOS_SPEAR_DESCRIPTION",
                 keywordTokens = new string[] { "KEYWORD_STUNNING" },
-                skillIcon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texSonicBoomIcon"), // placeholder icon
+                skillIcon = ShadowModel.IconOr("texSonicBoomIcon", "texSonicBoomIcon"), // Shadow's red spears icon
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.ChaosSpear)),
                 activationStateMachineName = "Body",
                 baseMaxStock = 3, // 3 charges
@@ -756,7 +756,7 @@ namespace SonicTheHedgehog.Modules.Survivors
             boostSkillDef = HedgehogUtils.Boost.SkillDefs.CreateBoostSkillDef<SkillDefs.ShadowBoostSkillDef>(
                 prefix + "_SONIC_THE_HEDGEHOG_BODY_UTILITY_BOOST_NAME",
                 prefix + "_SONIC_THE_HEDGEHOG_BODY_UTILITY_BOOST_DESCRIPTION",
-                Assets.mainAssetBundle.LoadAsset<Sprite>("texBoostIcon"),
+                ShadowModel.IconOr("texBoostIcon", "texBoostIcon"),
                 new EntityStates.SerializableEntityStateType(typeof(SkillStates.NewBoost)),
                 new EntityStates.SerializableEntityStateType(typeof(SkillStates.BoostIdle)),
                 new EntityStates.SerializableEntityStateType(typeof(SkillStates.SonicBrake)),
@@ -856,7 +856,7 @@ namespace SonicTheHedgehog.Modules.Survivors
                 skillName = prefix + "_SONIC_THE_HEDGEHOG_BODY_SPECIAL_CHAOS_POWER_NAME",
                 skillNameToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SPECIAL_CHAOS_POWER_NAME",
                 skillDescriptionToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SPECIAL_CHAOS_POWER_DESCRIPTION",
-                skillIcon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texGrandSlamIcon"), // placeholder icon
+                skillIcon = ShadowModel.IconOr("texGrandSlamIcon", "texGrandSlamIcon"), // red chaos burst
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.ChaosPower)),
                 activationStateMachineName = "Body",
                 baseMaxStock = 1,
@@ -897,7 +897,7 @@ namespace SonicTheHedgehog.Modules.Survivors
                 skillName = HedgehogUtils.Language.momentumPassiveNameToken,
                 skillNameToken = HedgehogUtils.Language.momentumPassiveNameToken,
                 skillDescriptionToken = HedgehogUtils.Language.momentumPassiveDescriptionToken,
-                skillIcon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texMomentumIcon"),
+                skillIcon = ShadowModel.IconOr("texMomentumIcon", "texMomentumIcon"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.SonicEntityState)),
                 activationStateMachineName = "Body",
                 baseMaxStock = 1,
@@ -1121,7 +1121,7 @@ namespace SonicTheHedgehog.Modules.Survivors
 
             //this creates a SkinDef with all default fields
             SkinDef defaultSkin = Modules.Skins.CreateSkinDef("DEFAULT_SKIN",
-                Assets.mainAssetBundle.LoadAsset<Sprite>("texDefaultSkinIcon"),
+                ShadowModel.IconOr("texMainSkin", "texDefaultSkinIcon"),
                 defaultRendererinfos,
                 prefabCharacterModel.gameObject);
 
