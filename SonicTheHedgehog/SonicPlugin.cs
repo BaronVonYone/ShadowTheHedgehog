@@ -246,6 +246,25 @@ namespace SonicTheHedgehog
                     stats.armorAdd += StaticValues.boostArmor;
                 }
 
+                if (self.HasBuff(Buffs.chaosModeBuff))
+                {
+                    stats.baseRegenAdd += 2f;
+                    stats.levelRegenAdd += 0.4f;
+                    stats.moveSpeedMultAdd += 0.3f;
+                    stats.attackSpeedMultAdd += 0.6f;
+                    stats.damageMultAdd += 0.5f;
+                    stats.armorAdd += 17.65f;  // about 15% less damage taken
+                }
+                if (self.HasBuff(Buffs.chaosChargeBuff))
+                {
+                    stats.armorAdd += 100f;    // 50% less damage taken while holding the special
+                }
+                if (self.HasBuff(Buffs.chaosControlSlowDebuff))
+                {
+                    stats.moveSpeedReductionMultAdd += 4f;   // 1/(1+4) = 20% speed, i.e. 80% slower
+                    stats.attackSpeedReductionMultAdd += 4f;
+                }
+
                 if (self.HasBuff(Buffs.superBoostBuff))
                 {
                     HedgehogUtils.Boost.BoostLogic.BoostStats(self, stats, StaticValues.superBoostListedSpeedCoefficient);
@@ -293,6 +312,11 @@ namespace SonicTheHedgehog
         {
             if (self && NetworkServer.active) // Move parrying to an IOnIncomingDamageServerReceiver?
             {
+                // Chaos Control: enemy projectiles can't hurt you
+                if (self.body && self.body.HasBuff(Buffs.chaosControlBuff) && damage.inflictor && damage.inflictor.GetComponent<RoR2.Projectile.ProjectileController>())
+                {
+                    return;
+                }
                 if (Buffs.HasCyloopDebuff(self.body))
                 {
                     damage.damage *= (1 + StaticValues.cyloopConstrictSkillDamageMultiplier);

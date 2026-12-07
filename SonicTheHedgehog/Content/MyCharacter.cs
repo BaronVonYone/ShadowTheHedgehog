@@ -850,7 +850,33 @@ namespace SonicTheHedgehog.Modules.Survivors
             };
             quickCyloopSkillDef = Modules.Skills.CreateSkillDef<SkillDefs.RequiresTargetSkillDef>(quickCyloop);
             cyloopSkillDef.quickCyloopSkillDef = quickCyloopSkillDef;
-            Modules.Skills.AddSpecialSkills(bodyPrefab, grandSlamSkillDef, cyloopSkillDef);
+            SkillDefInfo chaosPower = new SkillDefInfo
+            {
+                skillName = prefix + "_SONIC_THE_HEDGEHOG_BODY_SPECIAL_CHAOS_POWER_NAME",
+                skillNameToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SPECIAL_CHAOS_POWER_NAME",
+                skillDescriptionToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SPECIAL_CHAOS_POWER_DESCRIPTION",
+                skillIcon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texGrandSlamIcon"), // placeholder icon
+                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.ChaosPower)),
+                activationStateMachineName = "Body",
+                baseMaxStock = 1,
+                baseRechargeInterval = 15f,
+                beginSkillCooldownOnSkillEnd = true,
+                canceledFromSprinting = false,
+                forceSprintDuringState = false,
+                fullRestockOnAssign = true,
+                interruptPriority = EntityStates.InterruptPriority.Skill,
+                resetCooldownTimerOnUse = false,
+                isCombatSkill = true,
+                mustKeyPress = true,
+                cancelSprintingOnActivation = true,
+                rechargeStock = 1,
+                requiredStock = 1,
+                stockToConsume = 1,
+            };
+            SkillDef chaosPowerSkillDef = Modules.Skills.CreateSkillDef(chaosPower);
+
+            // Chaos Power is the default special; Grand Slam and Cyloop stay as alternatives
+            Modules.Skills.AddSpecialSkills(bodyPrefab, chaosPowerSkillDef, grandSlamSkillDef, cyloopSkillDef);
             Skills.AddUnlockablesToFamily(bodyPrefab.GetComponent<SkillLocator>().special.skillFamily, null, cyloopUnlockableDef);
             #endregion
 

@@ -10,6 +10,10 @@ namespace SonicTheHedgehog.Modules
     {
         // armor buff gained during roll
         internal static BuffDef boostBuff;
+        internal static BuffDef chaosModeBuff;
+        internal static BuffDef chaosChargeBuff;
+        internal static BuffDef chaosControlBuff;
+        internal static BuffDef chaosControlSlowDebuff;
         internal static BuffDef superBoostBuff;
         internal static BuffDef ballBuff;
         internal static BuffDef parryBuff;
@@ -22,6 +26,18 @@ namespace SonicTheHedgehog.Modules
 
         internal static void RegisterBuffs()
         {
+            chaosModeBuff = AddNewBuff("bdShadowChaosMode",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/WarCryBuff").iconSprite,
+                new Color(1f, 0.15f, 0.15f), false, false);
+            chaosChargeBuff = AddNewBuff("bdShadowChaosCharge",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/ArmorBoost").iconSprite,
+                new Color(1f, 0.15f, 0.15f), false, false);
+            chaosControlBuff = AddNewBuff("bdShadowChaosControl",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/HiddenInvincibility").iconSprite,
+                new Color(0.6f, 0.9f, 1f), false, false);
+            chaosControlSlowDebuff = AddNewBuff("bdShadowChaosControlSlow",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Slow80").iconSprite,
+                new Color(0.6f, 0.9f, 1f), false, true);
             boostBuff = AddNewBuff("bdSonicBoost",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/CloakSpeed").iconSprite,
                 SonicTheHedgehogCharacter.sonicColor2, 
