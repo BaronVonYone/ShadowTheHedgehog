@@ -1,3 +1,6 @@
+## 1.4.10
+- Chaos Spear and homing attack / Chaos Snap lines now stack on top of each other (spam them for a Shadow choir). Other lines still cut each other off.
+
 ## 1.4.9
 - Skill voice lines now play every time: Chaos Spear, homing attack / Chaos Snap, Chaos Control, Chaos Blast, Doom Mode, Ultimate Life Form. A new line cuts off the one he is still saying, so they never overlap.
 

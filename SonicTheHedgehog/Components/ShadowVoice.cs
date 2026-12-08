@@ -21,16 +21,17 @@ namespace ShadowTheHedgehog.Components
             public float chance;     // % chance to speak when it happens
             public float cooldown;   // seconds before this line can play again
             public bool important;   // interrupts the "already talking" check
+            public bool overlap;     // plays on top of whatever he is saying instead of cutting it off
             public int last = -1;
-            public Line(string name, int clips, float chance = 100f, float cooldown = 0f, bool important = false)
-            { this.name = name; this.clips = clips; this.chance = chance; this.cooldown = cooldown; this.important = important; }
+            public Line(string name, int clips, float chance = 100f, float cooldown = 0f, bool important = false, bool overlap = false)
+            { this.name = name; this.clips = clips; this.chance = chance; this.cooldown = cooldown; this.important = important; this.overlap = overlap; }
         }
 
         // ---- Values you can tune ----
         public static readonly Line select = new Line("select", 1);
         public static readonly Line spawn = new Line("spawn", 2);
-        public static readonly Line attack = new Line("attack", 4, cooldown: 0.8f, important: true); // homing attack / Chaos Snap
-        public static readonly Line spear = new Line("spear", 3, important: true);                    // Chaos Spear
+        public static readonly Line attack = new Line("attack", 4, important: true, overlap: true); // homing attack / Chaos Snap
+        public static readonly Line spear = new Line("spear", 3, important: true, overlap: true);                 // Chaos Spear
         public static readonly Line control = new Line("control", 2, important: true);                // Chaos Control
         public static readonly Line blast = new Line("blast", 2, important: true);                    // Chaos Blast
         public static readonly Line doom = new Line("doom", 3, important: true);                     // Doom Mode
@@ -153,8 +154,15 @@ namespace ShadowTheHedgehog.Components
             if (this.readyAt.TryGetValue(line, out float t) && now < t) return false;
             if (!line.important && now < this.quietUntil) return false;
             if (!Util.CheckRoll(line.chance)) return false;
-            if (this.playingId != 0) AkSoundEngine.StopPlayingID(this.playingId);
-            this.playingId = Util.PlaySound(EventName(line, Pick(line)), base.gameObject);
+            if (line.overlap)
+            {
+                Util.PlaySound(EventName(line, Pick(line)), base.gameObject);
+            }
+            else
+            {
+                if (this.playingId != 0) AkSoundEngine.StopPlayingID(this.playingId);
+                this.playingId = Util.PlaySound(EventName(line, Pick(line)), base.gameObject);
+            }
             this.readyAt[line] = now + line.cooldown;
             this.quietUntil = now + talkTime;
             return true;
