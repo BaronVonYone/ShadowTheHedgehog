@@ -1,3 +1,6 @@
+## 1.2.1
+- Limiter Release no longer locks you in place: the limiters come off right away and the ring animation plays only while you stand still (move, jump or attack to cancel it), like Chaos Mode.
+
 ## 1.2.0
 - Doom Powers while limiters are off:
   - Doom Spear: near-black spears with a crimson core. Each hit adds a Doom mark and heals you a little. 10 marks burst for 20% max health (6% on bosses). Marks spread when a marked enemy dies.

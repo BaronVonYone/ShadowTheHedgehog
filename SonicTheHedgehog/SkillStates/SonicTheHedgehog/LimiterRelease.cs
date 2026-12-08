@@ -8,80 +8,80 @@ using UnityEngine.Networking;
 namespace ShadowTheHedgehog.SkillStates
 {
     // X with at least 25% gauge: take the limiters off.
-    // Shadow plays his inhibitor-ring removal (invincible while it plays), then the limiters are off:
-    // Chaos Mode stats, infinite boost meter and upgraded skills while the gauge drains.
+    // The limiters come off right away. Shadow plays his inhibitor-ring removal if you stand still
+    // (like Chaos Mode): move, jump or attack to cancel the animation and get straight into the fight.
     public class LimiterRelease : BaseState
     {
         // ---- Values you can tune ----
-        public static float animSpeed = 1.5f;       // 1 = his full 3.7s animation, higher = quicker
-        public static float ringOneTime = 1.157f;   // moments in the animation where a ring comes off (at speed 1)
+        public static float animSpeed = 1.5f;        // 1 = his full 3.7s animation, higher = quicker
+        public static float ringOneTime = 1.157f;    // moments in the animation where a ring comes off (at speed 1)
         public static float ringTwoTime = 2.5f;
         public const float animLength = 3.67f;
-
-        private float duration;
-        private bool ringOne;
-        private bool ringTwo;
-        private bool released;
+        public static float invincibleTime = 0.6f;   // short invincibility when the rings come off
+        private const float duration = 0.15f;        // how long you're held before you can move/attack
 
         public override void OnEnter()
         {
             base.OnEnter();
-            this.duration = animLength / Mathf.Max(0.1f, animSpeed);
             Util.PlaySound("Play_shadow_chaosmode_start", base.gameObject);
-            if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
-            ShadowAnimator.Play(base.GetModelTransform(), base.isGrounded ? "Shadow_Uninhibit" : "Shadow_UninhibitAir",
-                loop: false, stopOnMove: false, holdAtEnd: true, speed: animSpeed, restart: true);
-            if (NetworkServer.active) base.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
+            string clip = base.isGrounded ? "Shadow_Uninhibit" : "Shadow_UninhibitAir";
+            ShadowAnimator.Play(base.GetModelTransform(), clip, loop: false, stopOnMove: true, holdAtEnd: false, speed: animSpeed, restart: true);
+            LimiterRingSounds.Begin(base.gameObject, base.GetModelTransform(), clip, ringOneTime / animSpeed, ringTwoTime / animSpeed);
+
+            if (NetworkServer.active)
+            {
+                if (!base.characterBody.HasBuff(Buffs.limiterBuff) && base.healthComponent && base.healthComponent.alive)
+                {
+                    base.characterBody.AddBuff(Buffs.limiterBuff);
+                }
+                base.characterBody.AddTimedBuff(RoR2Content.Buffs.HiddenInvincibility, invincibleTime);
+            }
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if (base.characterMotor) base.characterMotor.velocity = Vector3.zero; // hang in place while the rings come off
-
-            if (!this.ringOne && base.fixedAge >= ringOneTime / animSpeed)
-            {
-                this.ringOne = true;
-                Util.PlaySound("Play_shadow_ring_release", base.gameObject);
-            }
-            if (!this.ringTwo && base.fixedAge >= ringTwoTime / animSpeed)
-            {
-                this.ringTwo = true;
-                Util.PlaySound("Play_shadow_ring_release", base.gameObject);
-            }
-
-            if (base.fixedAge >= this.duration)
-            {
-                Release();
-                if (base.isAuthority) this.outer.SetNextStateToMain();
-            }
-        }
-
-        // Limiters come off at the end of the animation (so the gauge doesn't drain while it plays)
-        private void Release()
-        {
-            if (this.released) return;
-            this.released = true;
-            if (NetworkServer.active && !base.characterBody.HasBuff(Buffs.limiterBuff) && base.healthComponent && base.healthComponent.alive)
-            {
-                base.characterBody.AddBuff(Buffs.limiterBuff);
-            }
-        }
-
-        public override void OnExit()
-        {
-            Release(); // also if something interrupted it
-            if (NetworkServer.active && base.characterBody.HasBuff(RoR2Content.Buffs.HiddenInvincibility))
-            {
-                base.characterBody.RemoveBuff(RoR2Content.Buffs.HiddenInvincibility);
-            }
-            ShadowAnimator.Stop(base.GetModelTransform());
-            base.OnExit();
+            if (base.isAuthority && base.fixedAge >= duration) this.outer.SetNextStateToMain();
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return InterruptPriority.Frozen;
+            return InterruptPriority.Skill;
+        }
+    }
+
+    // Plays the "ring comes off" sounds in time with the animation, but only while it's still playing
+    public class LimiterRingSounds : MonoBehaviour
+    {
+        private Transform model;
+        private string clip;
+        private float[] times;
+        private int next;
+        private float age;
+
+        public static void Begin(GameObject owner, Transform model, string clip, params float[] times)
+        {
+            LimiterRingSounds old = owner.GetComponent<LimiterRingSounds>();
+            if (old) Destroy(old);
+            LimiterRingSounds sounds = owner.AddComponent<LimiterRingSounds>();
+            sounds.model = model;
+            sounds.clip = clip;
+            sounds.times = times;
+        }
+
+        private void Update()
+        {
+            this.age += Time.deltaTime;
+            if (!ShadowAnimator.IsPlaying(this.model, this.clip) || this.next >= this.times.Length)
+            {
+                if (this.age > 0.1f) Destroy(this);
+                return;
+            }
+            if (this.age >= this.times[this.next])
+            {
+                this.next++;
+                Util.PlaySound("Play_shadow_ring_release", gameObject);
+            }
         }
     }
 

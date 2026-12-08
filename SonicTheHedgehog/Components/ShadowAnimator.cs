@@ -626,6 +626,13 @@ namespace ShadowTheHedgehog.Components
             }
         }
 
+        // True while this forced clip is still playing (not cancelled by moving)
+        public static bool IsPlaying(Transform modelTransform, string clipName)
+        {
+            ShadowAnimator shadowAnimator = Find(modelTransform);
+            return (bool)(shadowAnimator) && shadowAnimator.forced != null && !shadowAnimator.forcedStopping && shadowAnimator.forced.name == clipName;
+        }
+
         public static void Stop(Transform modelTransform)
         {
             ShadowAnimator shadowAnimator = Find(modelTransform);
