@@ -1,3 +1,6 @@
+## 1.4.9
+- Skill voice lines now play every time: Chaos Spear, homing attack / Chaos Snap, Chaos Control, Chaos Blast, Doom Mode, Ultimate Life Form. A new line cuts off the one he is still saying, so they never overlap.
+
 ## 1.4.8
 - More voice lines (33 clips): Chaos Blast, item pickups (always for red / yellow / lunar / void items, sometimes for white / green), teleporter start and finish, and victory.
 - More variety for Doom Mode, Ultimate Life Form, boss kills and low health.

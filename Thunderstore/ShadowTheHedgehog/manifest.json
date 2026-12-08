@@ -1,6 +1,6 @@
 {
     "name": "ShadowTheHedgehog",
-    "version_number": "1.4.8",
+    "version_number": "1.4.9",
     "website_url": "https://github.com/BaronVonYone/ShadowTheHedgehog",
     "description": "Adds Shadow the Hedgehog as a playable survivor: Chaos Spear, Chaos Control, Chaos Blast and Limiter Release.",
     "dependencies": [

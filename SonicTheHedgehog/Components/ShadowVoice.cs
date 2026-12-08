@@ -29,11 +29,11 @@ namespace ShadowTheHedgehog.Components
         // ---- Values you can tune ----
         public static readonly Line select = new Line("select", 1);
         public static readonly Line spawn = new Line("spawn", 2);
-        public static readonly Line attack = new Line("attack", 4, chance: 25f, cooldown: 4f);       // homing attack / Chaos Snap
-        public static readonly Line spear = new Line("spear", 3, chance: 50f, cooldown: 6f);          // Chaos Spear
+        public static readonly Line attack = new Line("attack", 4, cooldown: 0.8f, important: true); // homing attack / Chaos Snap
+        public static readonly Line spear = new Line("spear", 3, important: true);                    // Chaos Spear
         public static readonly Line control = new Line("control", 2, important: true);                // Chaos Control
         public static readonly Line blast = new Line("blast", 2, important: true);                    // Chaos Blast
-        public static readonly Line doom = new Line("doom", 3, cooldown: 10f, important: true);       // Doom Mode
+        public static readonly Line doom = new Line("doom", 3, important: true);                     // Doom Mode
         public static readonly Line ultimate = new Line("ultimate", 2, important: true);              // Ultimate Life Form (Limiter Release)
         public static readonly Line hurt = new Line("hurt", 1, cooldown: 2.5f);
         public static readonly Line lowHealth = new Line("lowhealth", 2, cooldown: 45f, important: true);
@@ -52,6 +52,7 @@ namespace ShadowTheHedgehog.Components
         private CharacterBody body;
         private readonly Dictionary<Line, float> readyAt = new Dictionary<Line, float>();
         private float quietUntil;
+        private uint playingId;   // the line he is saying right now; a new important line cuts it off
         private float lastHealth = -1f;
         private bool wasLow;
         private bool wasAlive = true;
@@ -152,7 +153,8 @@ namespace ShadowTheHedgehog.Components
             if (this.readyAt.TryGetValue(line, out float t) && now < t) return false;
             if (!line.important && now < this.quietUntil) return false;
             if (!Util.CheckRoll(line.chance)) return false;
-            Util.PlaySound(EventName(line, Pick(line)), base.gameObject);
+            if (this.playingId != 0) AkSoundEngine.StopPlayingID(this.playingId);
+            this.playingId = Util.PlaySound(EventName(line, Pick(line)), base.gameObject);
             this.readyAt[line] = now + line.cooldown;
             this.quietUntil = now + talkTime;
             return true;
