@@ -1,3 +1,8 @@
+## 1.4.7
+- Shadow now has his own voice lines from Sonic X Shadow Generations, built into the mod (no extra download).
+- 23 clips: character select, stage start, homing attack / Chaos Snap, Chaos Spear, Chaos Control, Doom Mode, Ultimate Life Form, getting hurt, low health, boss kills, level up and death. Lines with several clips pick one at random.
+- He won't talk over himself, and attack lines have a chance + cooldown so he isn't chatty. "Voice Lines" option turns them off.
+
 ## 1.4.6
 - Voice lines: if ShadowSoundbank.sound (from ShadowVoiceMod by Dannyduartemgs) is anywhere in the plugins folder, Shadow speaks: character select, spawn, Chaos Spear, Chaos Power, getting hurt, low health, level up, teleporter, victory, death. Can be turned off in the options ("Voice Lines").
 

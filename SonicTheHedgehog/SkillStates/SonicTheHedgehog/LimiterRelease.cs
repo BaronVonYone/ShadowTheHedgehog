@@ -24,6 +24,7 @@ namespace ShadowTheHedgehog.SkillStates
         {
             base.OnEnter();
             Util.PlaySound("Play_shadow_chaosmode_start", base.gameObject);
+            Components.ShadowVoice.Say(base.characterBody, Components.ShadowVoice.ultimate);
             string clip = base.isGrounded ? "Shadow_Uninhibit" : "Shadow_UninhibitAir";
             ShadowAnimator.Play(base.GetModelTransform(), clip, loop: false, stopOnMove: true, holdAtEnd: false, speed: animSpeed, restart: true);
             LimiterRingSounds.Begin(base.gameObject, base.GetModelTransform(), clip, ringOneTime / animSpeed, ringTwoTime / animSpeed);

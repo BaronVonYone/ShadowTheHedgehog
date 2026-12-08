@@ -36,7 +36,7 @@ namespace ShadowTheHedgehog.Modules
         {
             if (voiceLines == null)
             {
-                voiceLines = ShadowTheHedgehogPlugin.instance.Config.Bind<bool>("General", "Voice Lines", true, "Shadow speaks (needs ShadowSoundbank.sound from ShadowVoiceMod somewhere in the plugins folder).");
+                voiceLines = ShadowTheHedgehogPlugin.instance.Config.Bind<bool>("General", "Voice Lines", true, "Shadow speaks (voice clips from Sonic X Shadow Generations).");
             }
             return voiceLines;
         }

@@ -22,6 +22,7 @@ Requires HedgehogUtils and R2API (see dependencies).
 - Code base: the Sonic the Hedgehog mod by **DS-GAMING-SE (ds_gaming)**, Apache 2.0.
 - **HedgehogUtils** by ds_gaming.
 - Shadow model, textures, animations, sounds and icons: the ShadowTheHedgehog mod by **CAG774**, Apache 2.0.
+- Shadow voice lines: *Sonic X Shadow Generations* (Sonic Team / SEGA).
 - Mod by **BaronVonYone**. Full credits and list of changes in `CREDITS.md`.
 
 Shadow the Hedgehog is © SEGA. This is a free, non-commercial fan mod, not affiliated with SEGA, Hopoo Games or Gearbox.

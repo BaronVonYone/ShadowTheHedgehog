@@ -75,6 +75,7 @@ namespace ShadowTheHedgehog.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
+            Components.ShadowVoice.Say(base.characterBody, Components.ShadowVoice.attack);
             this.flight = base.characterBody.GetComponent<ICharacterFlightParameterProvider>();
             this.homingTracker = base.characterBody.GetComponent<HomingTracker>();
             //this.homingAttackEffect = UnityEngine.GameObject.Instantiate<GameObject>(Assets.homingAttackTrailEffect, base.FindModelChild("MainHurtbox"));

@@ -60,7 +60,7 @@ namespace ShadowTheHedgehog.SkillStates
             base.characterBody.SetAimTimer(2f);
             base.characterMotor.disableAirControlUntilCollision = false;
             Util.PlaySound("Play_shadow_spear_chargeup", base.gameObject);
-            Components.ShadowVoice.Secondary(base.characterBody);
+            Components.ShadowVoice.Say(base.characterBody, Components.ShadowVoice.spear);
             base.PlayAnimation("FullBody, Override", "ParryEnter", "Slash.playbackRate", chargeAnimDuration); // Sonic's parry pose as the charge-up
         }
 

@@ -51,4 +51,4 @@ Modified or added by BaronVonYone:
   Shadow Generations (`Modules/DoomPowers.cs`).
 
 ## Voice lines
-- Shadow's voice lines come from **ShadowVoiceMod** by **Dannyduartemgs** (ShadowSoundbank.sound). The file is not included in this mod; Shadow uses it if you have it installed.
+- Shadow's voice lines: *Sonic X Shadow Generations* (Sonic Team / SEGA), English voice of Shadow. Packed into ShadowGensVoice.bnk for this mod.
