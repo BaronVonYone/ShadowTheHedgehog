@@ -1,28 +1,37 @@
 # Shadow the Hedgehog
 
-Adds **Shadow the Hedgehog** as a playable survivor in Risk of Rain 2.
+Adds **Shadow the Hedgehog**, the Ultimate Life Form, as a playable survivor in Risk of Rain 2.
+Strong early, and built to scale into a late-game hyperscaler with levels, items and attack speed.
 
 Works on its own, or side by side with the original **Sonic the Hedgehog** mod: both show up as separate survivors.
 
 ## Skills
 
-- **Primary - Melee / Chaos Snap:** combo melee. Targeting a distant enemy teleports you behind it for a Homing Attack.
-- **Secondary - Chaos Spear:** charge up to 3 levels of spears.
-- **Utility - Boost / Chaos Control:** fast boost; in the air, Chaos Control zips you forward and keeps your momentum.
-- **Special - Chaos Power:** hold to pick Chaos Mode, Chaos Control (stop time) or Chaos Blast.
-- **Limiter Release (X by default):** take off your inhibitor rings once the gauge is charged.
+- **Chaos Energy (passive):** build Chaos Energy by fighting; kills refill it.
+- **Primary – Chaos Snap:** melee combo; targeting a distant enemy teleports you behind it for a homing strike.
+  Attack speed adds extra slashes.
+- **Secondary – Chaos Spear:** charge up to 3 levels of spears; attack speed fires more of them.
+- **Utility – Chaos Boost / Chaos Control:** fast boost; in the air, Chaos Control zips you forward and keeps your momentum.
+- **Special – Chaos Power:**
+  - **Tap – Doom Mode:** buffs that grow with your level and items, lifesteal, Doom Spears that mark, burst and heal.
+  - **Hold – Chaos Control:** time slows down around you, turning the world green.
+  - **Hold longer – Chaos Blast:** a huge blast that grows with your level; in Doom Mode it becomes a Doom Blast that pulls enemies in.
+- **Ultimate Life Form (X by default):** take off your inhibitor rings once the gauge is full for an even stronger form.
+
+Shadow also has voice lines from *Sonic X Shadow Generations* (can be turned off in the options).
 
 ## Installing
 
 Use r2modman / Thunderstore Mod Manager, or copy this folder into `BepInEx/plugins/`.
-Requires HedgehogUtils and R2API (see dependencies).
+Requires HedgehogUtils and R2API (see dependencies). RiskOfOptions is optional, for the in-game settings.
 
 ## Credits
 
-- Code base: the Sonic the Hedgehog mod by **DS-GAMING-SE (ds_gaming)**, Apache 2.0.
-- **HedgehogUtils** by ds_gaming.
-- Shadow model, textures, animations, sounds and icons: the ShadowTheHedgehog mod by **CAG774**, Apache 2.0.
-- Shadow voice lines: *Sonic X Shadow Generations* (Sonic Team / SEGA).
+- Code base: the Sonic the Hedgehog mod by **DS-GAMING-SE (ds_gaming)**, Apache 2.0. **HedgehogUtils** by ds_gaming.
+- Shadow model, animations, icons and sound effects: the ShadowTheHedgehog mod by **CAG774**, Apache 2.0
+  (model by Apoc Hedgie / Random Talking Bush via The Models Resource; animations imported with AdelQ's tools).
+- Voice lines: *Sonic X Shadow Generations* (Sonic Team / SEGA), plus a few from **ShadowVoiceMod** by **Dannyduartemgs**.
 - Mod by **BaronVonYone**. Full credits and list of changes in `CREDITS.md`.
 
-Shadow the Hedgehog is © SEGA. This is a free, non-commercial fan mod, not affiliated with SEGA, Hopoo Games or Gearbox.
+Shadow the Hedgehog is © SEGA. Risk of Rain 2 is © Hopoo Games / Gearbox. This is a free, non-commercial fan mod,
+not affiliated with or endorsed by SEGA, Hopoo Games or Gearbox. All game assets belong to their owners.

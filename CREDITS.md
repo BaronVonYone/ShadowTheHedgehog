@@ -2,50 +2,70 @@
 
 Made by **BaronVonYone**.
 
-## Credits
+Shadow the Hedgehog and related characters, names, voices and sounds are © **SEGA**.
+Risk of Rain 2 is © **Hopoo Games / Gearbox Publishing**.
+This is a free, non-commercial fan mod. It is not affiliated with or endorsed by SEGA, Hopoo Games or Gearbox,
+and none of the game assets below are ours: all credit goes to their owners.
 
-- **Code base:** [Sonic the Hedgehog mod](https://github.com/DS-GAMING-SE/Sonic) by **DS-GAMING-SE (ds_gaming)**,
-  licensed under the Apache License 2.0 (see `LICENSE`). This mod is a modified version of it; see "Changes" below.
-- **HedgehogUtils** by **ds_gaming** (dependency: boost, momentum, launch and form systems).
-- **Shadow model, textures, animations, sounds and icons:** from the **ShadowTheHedgehog** mod by **CAG774**,
-  licensed under the Apache License 2.0. Packed in `SonicTheHedgehog/ShadowAssets/` and used by
-  `Modules/ShadowModel.cs` (model, textures, icons, sound bank). His animation player is adapted in
-  `Components/ShadowAnimator.cs`, and his glowing jet-shoe trails in `Components/ShadowJetTrails.cs`.
-  The red Chaos Mode flames follow his approach too. Huge thanks for the work on these.
-- **Planned model (not used yet):** "Shadow The Hedgehog" by **HiddenMatrixYT** on Sketchfab,
-  licensed under CC Attribution (CC BY 4.0):
-  https://sketchfab.com/3d-models/shadow-the-hedgehog-14bd84573d5a437e89dbcd752d5993c1
-- **Inspiration:**
-  - **ShadowTheHedgehog** mod by **CAG774** – the Shadow survivor itself, Chaos Snap homing, Chaos Control
-    momentum and the multi-hit Chaos Blast.
-  - The **Sasuke** survivor mod – the gauge on its own key shown as an extra skill icon.
-  - The skill code in this mod (Chaos Spear, Chaos Snap, Chaos Control, Chaos Power, Limiter Release) is our own.
+## Code
 
-Shadow the Hedgehog and related characters are © SEGA. This is a free, non-commercial fan mod
-and is not affiliated with or endorsed by SEGA, Hopoo Games or Gearbox.
+- **Sonic the Hedgehog mod** by **DS-GAMING-SE (ds_gaming)**: https://github.com/DS-GAMING-SE/Sonic
+  Licensed under the Apache License 2.0 (see `LICENSE`). This mod is a modified version of it (see "Changes" below).
+  Original Sonic mod credits: Presti, FORCED_REASSEMBLY, Shader Forge, Sandwich.
+- **HedgehogUtils** by **ds_gaming**: boost, momentum, launch and form systems (dependency).
+- **ShadowTheHedgehog** mod by **CAG774** (Apache License 2.0): Shadow's animation player
+  (`Components/ShadowAnimator.cs`) and jet-shoe trails (`Components/ShadowJetTrails.cs`) are adapted from it.
+- Built on **BepInEx**, **R2API** (Risk of Thunder), **HookGenPatcher** and, optionally, **RiskOfOptions** (Rune580).
+
+## Shadow's model, animations, icons and sound effects
+
+From the **ShadowTheHedgehog** mod by **CAG774** (Apache License 2.0), who credits:
+
+- **Model:** Sonic Generations, submitted to The Models Resource by **Apoc Hedgie**
+  (export script / mouth fixes by **Random Talking Bush**).
+- **Animations:** *Sonic X Shadow Generations*, imported with the Hedgehog Engine PXD Animation Tools by **AdelQ** and contributors.
+- **Sound effects:** *Shadow the Hedgehog* (2005), *Sonic X Shadow Generations* and *Sonic the Hedgehog* (2006).
+
+All of these © SEGA / Sonic Team.
+
+## Voice lines
+
+- *Sonic X Shadow Generations* (Sonic Team / SEGA): Shadow's English voice clips, packed into `ShadowGensVoice.bnk`.
+- A few extra Shadow lines (character select, teleporter, victory, Ultimate Life Form, Doom Mode / Chaos Blast)
+  taken from the sound bank of **ShadowVoiceMod** by **Dannyduartemgs**. Voice © SEGA.
+
+## Effects
+
+- Skill effects (Chaos Blast, Doom Blast, Chaos Spear, flames, overlays, tentacles) are recolored or built from
+  Risk of Rain 2's own effects and materials © Hopoo Games / Gearbox.
+
+## Inspiration
+
+- **ShadowTheHedgehog** by **CAG774**: the Shadow survivor itself, Chaos Snap homing, Chaos Control momentum
+  and the multi-hit Chaos Blast.
+- The **Sasuke** survivor mod: the gauge on its own key shown as an extra skill icon, and the skill text style.
+- *Sonic X Shadow Generations*: Doom Powers (Doom Spears, Doom Blast tentacles) and the green Chaos Control time stop.
 
 ## Changes from the original Sonic mod (Apache 2.0, section 4b)
 
 Modified or added by BaronVonYone:
 
-- Primary: homing attack replaced by **Chaos Blink** (`SkillStates/SonicTheHedgehog/ChaosBlink.cs`, `Modules/SkillDefs.cs`).
-- Secondary: new **Chaos Spear** (`ChaosSpear.cs`, `Modules/Projectiles.cs`).
-- Utility: Boost changed to a flat speed bonus, meter scales with movement speed, new **Chaos Control** teleport
+- **Primary – Chaos Snap:** teleport-homing attack with an attack-speed flurry and short invincibility
+  (`SkillStates/SonicTheHedgehog/ChaosBlink.cs`, `Modules/SkillDefs.cs`).
+- **Secondary – Chaos Spear / Doom Spear:** chargeable spears, more with attack speed; Doom Spears mark, burst and heal
+  (`ChaosSpear.cs`, `Modules/Projectiles.cs`, `Modules/ChaosSpearGhost.cs`, `Modules/DoomPowers.cs`).
+- **Utility – Chaos Boost / Chaos Control:** flat-speed boost and an air teleport that keeps momentum
   (`New Boost/ChaosControl.cs`, `Components/PowerBoostLogic.cs`).
-- Special: new **Chaos Power** – Chaos Mode / Chaos Control / Chaos Blast (`ChaosPower.cs`).
-- Passive: **Chaos Energy** and **Limiter Release** with its gauge and HUD
-  (`Components/ShadowPowerController.cs`, `Components/LimiterGaugeHUD.cs`, `LimiterRelease.cs`).
-- Buffs, stats, text and registration updated in `Modules/Buffs.cs`, `Modules/States.cs`, `Modules/Tokens.cs`,
-  `Modules/Config.cs`, `Modules/StaticValues.cs`, `Modules/Assets.cs`, `Content/MyCharacter.cs` and `SonicPlugin.cs`.
-- Shadow's model, textures, icons and sounds from CAG774's mod added in `SonicTheHedgehog/ShadowAssets/` and
-  `Modules/ShadowModel.cs`; skill icons, portrait and sounds switched over in the skill files and `Content/MyCharacter.cs`.
-- Shadow's animations: `Components/ShadowAnimator.cs` (adapted from CAG774's mod), hooked into Chaos Power,
-  Chaos Blast, Chaos Mode and Limiter Release / End; Limiter Release now plays the ring-removal animation.
-- Effects recolored for Shadow: red homing attack, orange Chaos Control flash, dark red flames in Chaos Mode,
-  yellow body glow with limiters off
-  (`Modules/ChaosBlastEffects.cs`); jet-shoe trails while sprinting (`Components/ShadowJetTrails.cs`).
-- Standalone mod: own plugin ID (`com.BaronVonYone.ShadowTheHedgehog`), DLL (`ShadowTheHedgehog.dll`), namespace,
-  body name, text and unlock IDs, and its own copy of the asset bundle (`shadowthehedgehogassetbundle`), so it can be
-  installed next to the original Sonic mod. Package in `Thunderstore/ShadowTheHedgehog/`.
-- Doom Powers while limiters are off (Doom Spear marks/bursts/healing, Doom Blast tentacles), inspired by
-  Shadow Generations (`Modules/DoomPowers.cs`).
+- **Special – Chaos Power:** tap for **Doom Mode** (level- and item-scaling buffs, lifesteal), hold for
+  **Chaos Control** (gradual green time slow) or **Chaos Blast / Doom Blast** (level-scaling area, tentacles pull enemies in)
+  (`ChaosPower.cs`, `Modules/ChaosBlastEffects.cs`, `Modules/DoomPowers.cs`).
+- **Passive – Chaos Energy** and **Limiter Release → Ultimate Life Form** with its gauge, HUD and skill icon
+  (`Components/ShadowPowerController.cs`, `Components/LimiterGaugeHUD.cs`, `Components/LimiterSkillIcon.cs`, `LimiterRelease.cs`).
+- **Voice lines** with random picks per moment (`Components/ShadowVoice.cs`).
+- Shadow's model, textures, icons, animations and sounds from CAG774's mod (`SonicTheHedgehog/ShadowAssets/`,
+  `Modules/ShadowModel.cs`, `Components/ShadowAnimator.cs`); recolored effects (red homing, orange Chaos Control flash,
+  dark red Doom Mode flames, golden Ultimate Life Form glow) and jet-shoe trails (`Components/ShadowJetTrails.cs`).
+- Buffs, stats, text and registration in `Modules/Buffs.cs`, `Modules/States.cs`, `Modules/Tokens.cs`, `Modules/Config.cs`,
+  `Modules/StaticValues.cs`, `Modules/Assets.cs`, `Content/MyCharacter.cs` and `SonicPlugin.cs`.
+- Standalone: own plugin ID (`com.BaronVonYone.ShadowTheHedgehog`), DLL, namespace, body name, text, unlock IDs and asset
+  bundle copy, so it installs next to the original Sonic mod.

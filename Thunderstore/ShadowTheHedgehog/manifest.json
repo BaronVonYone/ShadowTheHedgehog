@@ -2,7 +2,7 @@
     "name": "ShadowTheHedgehog",
     "version_number": "1.4.11",
     "website_url": "https://github.com/BaronVonYone/ShadowTheHedgehog",
-    "description": "Adds Shadow the Hedgehog as a playable survivor: Chaos Spear, Chaos Control, Chaos Blast and Limiter Release.",
+    "description": "Shadow the Hedgehog as a scaling survivor: Chaos Snap, Chaos Spear, Doom Mode, Chaos Control, Chaos Blast and the Ultimate Life Form. Voiced.",
     "dependencies": [
         "bbepis-BepInExPack-5.4.1905",
         "RiskofThunder-HookGenPatcher-1.2.4",
