@@ -12,6 +12,12 @@ namespace ShadowTheHedgehog.Modules
 {
     internal static class Tokens
     {
+        // Skill names: purple. Doom Mode / Ultimate Life Form parts: red (like the Sasuke mod)
+        public const string purple = "#9D6BFF";
+        public const string red = "#E8323C";
+        public static string Purple(string text) => $"<color={purple}>{text}</color>";
+        public static string Red(string text) => $"<color={red}>{text}</color>";
+
         internal static void AddTokens()
         {
             #region ShadowTheHedgehog
@@ -67,9 +73,10 @@ namespace ShadowTheHedgehog.Modules
 
             #region Primary
 
-            LanguageAPI.Add(prefix + "PRIMARY_MELEE_NAME", "Melee");
+            LanguageAPI.Add(prefix + "PRIMARY_MELEE_NAME", Purple("Chaos Snap"));
             string meleeDescription =
-                $". Melee nearby enemies dealing <style=cIsDamage>{100f * StaticValues.meleeDamageCoefficient}% damage</style>. Every 5th hit deals <style=cIsDamage>{100f * StaticValues.finalMeleeDamageCoefficient}% damage</style>. Targeting an enemy in the distance makes Shadow <style=cIsUtility>teleport</style> behind it for a <style=cIsUtility>Homing Attack</style>, dealing <style=cIsDamage>{100f * StaticValues.homingAttackDamageCoefficient}% damage</style>. In <style=cIsUtility>Doom Mode</style> or in the Ultimate Life Form, the teleport is <style=cIsUtility>instant</style>. <style=cIsUtility>Invincible</style> during the strike. <style=cIsDamage>Attack speed</style> adds extra slashes for <style=cIsDamage>150% damage</style> each.";
+                $". Fast melee combo. Aim at a distant enemy to <style=cIsUtility>teleport behind it</style> and strike for <style=cIsDamage>{100f * StaticValues.homingAttackDamageCoefficient}%</style>, <style=cIsUtility>invincible</style> during the strike. <style=cIsDamage>Attack speed</style> adds extra slashes." +
+                "\n" + Red("Doom Mode: the teleport is instant.");
             LanguageAPI.Add(prefix + "PRIMARY_MELEE_DESCRIPTION", "<style=cIsUtility>Launching</style>"+meleeDescription);
 
             #endregion
@@ -85,12 +92,10 @@ namespace ShadowTheHedgehog.Modules
 
             #region Sonic Boom
 
-            LanguageAPI.Add(prefix + "SECONDARY_CHAOS_SPEAR_NAME", "Chaos Spear");
+            LanguageAPI.Add(prefix + "SECONDARY_CHAOS_SPEAR_NAME", Purple("Chaos Spear"));
             LanguageAPI.Add(prefix + "SECONDARY_CHAOS_SPEAR_DESCRIPTION",
-                "<style=cIsDamage>Stunning</style>. Hold to charge, then release to throw <style=cIsUtility>homing</style> spears shared between all enemies in front of you. " +
-                "<style=cIsUtility>Lv1</style>: 5 spears for <style=cIsDamage>200% damage</style> each. " +
-                "<style=cIsUtility>Lv2</style>: 9 spears for <style=cIsDamage>150% damage</style> each. " +
-                "<style=cIsUtility>Lv3</style>: 15 spears for <style=cIsDamage>125% damage</style> each, every hit removes <style=cIsDamage>3 armor</style>, uses <style=cIsUtility>all 3 charges</style>. Holds <style=cIsUtility>3 charges</style>.");
+                "<style=cIsDamage>Stunning</style>. Hold to charge up to <style=cIsUtility>3 levels</style>, release to throw <style=cIsUtility>homing</style> spears at every enemy in front of you. Level 3 <style=cIsDamage>shreds armor</style> and uses all 3 charges. <style=cIsDamage>Attack speed</style> adds more spears." +
+                "\n" + Red("Doom Mode: Doom Spears. Hits mark enemies and heal you; 10 marks burst for a chunk of their max health."));
             LanguageAPI.Add(prefix + "SECONDARY_SONIC_BOOM_NAME", "Sonic Boom");
             LanguageAPI.Add(prefix + "SECONDARY_SONIC_BOOM_DESCRIPTION",
                 $"Fire shockwaves dealing <style=cIsDamage>{Modules.StaticValues.sonicBoomCount}x{100f * StaticValues.sonicBoomDamageCoefficient}% damage</style> and reducing <style=cIsDamage>armor</style> by <style=cIsDamage>{Modules.StaticValues.sonicBoomCount}x{StaticValues.sonicBoomDebuffArmorReduction}</style>.");
@@ -146,9 +151,10 @@ namespace ShadowTheHedgehog.Modules
 
             #region Boost
 
-            LanguageAPI.Add(prefix + "UTILITY_BOOST_NAME", "Boost");
+            LanguageAPI.Add(prefix + "UTILITY_BOOST_NAME", Purple("Chaos Boost"));
             string boostDescription =
-                $"Spend boost meter to <style=cIsUtility>move {100f * StaticValues.boostListedSpeedCoefficient}% faster</style> than normal. The boost meter grows by <style=cIsUtility>{100f * StaticValues.boostMeterPerItemSpeed * 0.1f:0.#}%</style> for every <style=cIsUtility>10% movement speed</style> you have. In the air, perform <style=cIsUtility>Chaos Control</style>: spend boost meter to <style=cIsUtility>teleport</style> in your movement direction and become <style=cIsUtility>invincible</style>. Chain up to <style=cIsUtility>3</style> from a full meter, <style=cIsUtility>6</style> in <style=cIsDamage>Doom Mode</style>, unlimited in the Ultimate Life Form. Emptying the meter <style=cIsHealth>locks boost</style> until it refills. Nearby enemies are <style=cIsDamage>frozen in time</style>.";
+                "Spend boost meter to <style=cIsUtility>run faster</style>; more speed means a bigger meter. In the air: <style=cIsUtility>Chaos Control</style>, teleport ahead <style=cIsUtility>invincible</style> and keep your momentum." +
+                "\n" + Red("Doom Mode: twice as many teleports.");
             LanguageAPI.Add(prefix + "UTILITY_BOOST_DESCRIPTION", boostDescription);
 
             #endregion
@@ -181,17 +187,17 @@ namespace ShadowTheHedgehog.Modules
 
             #region Special
 
-            LanguageAPI.Add(prefix + "PASSIVE_NAME", "Momentum & Chaos Energy");
+            LanguageAPI.Add(prefix + "PASSIVE_NAME", Purple("Chaos Energy"));
             LanguageAPI.Add(prefix + "PASSIVE_DESCRIPTION",
-                "<style=cIsUtility>Momentum</style>: build up speed running downhill, lose speed running uphill. " +
-                $"\n<style=cIsUtility>Chaos Energy</style>: hitting enemies restores <style=cIsUtility>{ShadowTheHedgehogPlugin.chaosEnergyPerHit}</style> boost meter, kills restore <style=cIsUtility>{ShadowTheHedgehogPlugin.chaosEnergyPerKill}</style>. " +
-                $"\n<style=cIsDamage>Limiter Gauge</style>: fills as you deal damage. <style=cIsDamage>Limiter Release</style> <style=cStack>(X key, from {Components.ShadowPowerController.minGaugeToActivate}% gauge)</style>: become the <style=cIsDamage>Ultimate Life Form</style>. Gain <style=cIsDamage>1.5x the Doom Mode buffs</style> (growing with level and items) and Doom Powers. Kills <style=cIsUtility>refill the gauge</style> and it drains slower as you level. Also an <style=cIsUtility>infinite boost meter</style> and stronger skills while the gauge drains: longer blink range, faster charging <style=cIsDamage>piercing</style> <style=cIsDamage>Doom Spears</style> that add <style=cIsDamage>Doom</style> marks and <style=cIsHealing>heal</style> you (10 marks: burst for <style=cIsDamage>20% max health</style>, 6% on bosses; marks spread when a marked enemy dies), and a quicker, free, full-power <style=cIsDamage>Doom Blast</style> 50% bigger, whose tentacles drag enemies in. Press X again to turn back and release what's left as a shockwave of up to <style=cIsDamage>{SkillStates.LimiterEnd.maxDamage * 100f}% damage</style>. Burn it out and you are <style=cIsHealth>exhausted</style> for {Components.ShadowPowerController.exhaustedDuration}s.");
-            LanguageAPI.Add(prefix + "SPECIAL_CHAOS_POWER_NAME", "Chaos Power");
+                "Hits and kills <style=cIsUtility>refill your boost meter</style>. Build speed running downhill. " +
+                "Dealing damage fills the <style=cIsDamage>Limiter Gauge</style> for the <style=cIsDamage>Ultimate Life Form</style> [X].");
+            LanguageAPI.Add(prefix + "SPECIAL_CHAOS_POWER_NAME", Purple("Chaos Power"));
             LanguageAPI.Add(prefix + "SPECIAL_CHAOS_POWER_DESCRIPTION",
-                $"Take <style=cIsUtility>50% less damage</style> while holding. " +
-                $"\n<style=cIsUtility>Tap</style>: <style=cIsDamage>Doom Mode</style>. For {SkillStates.ChaosPower.chaosModeDuration}s (+{SkillStates.ChaosPower.chaosModeDurationPerLevel}s per level) gain <style=cIsDamage>damage</style>, <style=cIsDamage>attack speed</style>, <style=cIsUtility>speed</style>, <style=cIsUtility>armor</style>, <style=cIsHealing>regeneration</style> and <style=cIsHealing>lifesteal</style> (1%, +0.1% per level) that start small and <style=cIsDamage>grow with your level and items</style>. Chaos Spears become <style=cIsDamage>Doom Spears</style> (Doom marks, healing, max-health bursts) and Chaos Blast becomes <style=cIsDamage>Doom Blast</style>." +
-                $"\n<style=cIsUtility>Hold {SkillStates.ChaosPower.chaosControlHoldTime}s</style>: <style=cIsDamage>Chaos Control</style>. For {SkillStates.ChaosPower.chaosControlDuration}s enemies are <style=cIsUtility>80% slower</style> and <style=cIsUtility>projectiles can't hurt you</style>." +
-                $"\n<style=cIsUtility>Hold {SkillStates.ChaosPower.chaosBlastHoldTime}s</style>: <style=cIsDamage>Chaos Blast</style>. Spend the whole boost meter on a growing explosion that hits <style=cIsDamage>{SkillStates.ChaosBlastDetonate.tickCount} times for {SkillStates.ChaosBlastDetonate.tickMinDamage * 100f}%-{SkillStates.ChaosBlastDetonate.tickMaxDamage * 100f}% damage</style>, then detonates for <style=cIsDamage>{SkillStates.ChaosPower.blastMinDamage * 100f}%-{SkillStates.ChaosPower.blastMaxDamage * 100f}% damage</style>: the fuller the meter, the stronger. The blast <style=cIsUtility>grows with your level</style>.");
+                "Hold to choose, taking <style=cIsUtility>less damage</style> while you do." +
+                "\n<style=cIsUtility>Tap</style>: " + Red("Doom Mode") + ". Buffs and lifesteal that <style=cIsDamage>grow with your level and items</style>." +
+                $"\n<style=cIsUtility>Hold {SkillStates.ChaosPower.chaosControlHoldTime}s</style>: <style=cIsUtility>Chaos Control</style>. Slow time for {SkillStates.ChaosPower.chaosControlDuration}s." +
+                $"\n<style=cIsUtility>Hold {SkillStates.ChaosPower.chaosBlastHoldTime}s</style>: <style=cIsDamage>Chaos Blast</style>. A huge explosion fed by your boost meter, bigger every level." +
+                "\n" + Red("Doom Mode: Doom Blast. Tentacles drag enemies in."));
             LanguageAPI.Add(prefix + "SPECIAL_GRAND_SLAM_NAME", "Grand Slam");
             string grandSlamDescription =
                 $"<style=cIsUtility>Homing</style>. Dash forward into an enemy to attack with <style=cIsDamage>{100f * StaticValues.grandSlamSpinDamageCoefficient}% damage</style> repeatedly before unleashing a powerful attack from above dealing <style=cIsDamage>{100f * StaticValues.grandSlamFinalDamageCoefficient}% damage</style>";

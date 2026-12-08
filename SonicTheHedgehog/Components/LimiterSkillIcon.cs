@@ -21,11 +21,11 @@ namespace ShadowTheHedgehog.Components
         public static Color glowColor = new Color(1f, 0.25f, 0.1f);    // limiters-off glow
         public static Color fullGlowColor = new Color(1f, 0.8f, 0.15f); // pulsing glow when the gauge is full
         public static float gapAboveBar = 0.75f;                       // space above the skill bar, in icon heights
-        public static string title = "Limiter Release";
+        public static string title = "Ultimate Life Form [X]";
         public static string description =
-            $"Fills as you deal damage. From <style=cIsDamage>{ShadowPowerController.minGaugeToActivate}%</style>: press to remove your limiters and become the <style=cIsDamage>Ultimate Life Form</style>. " +
-            "1.5x the Doom Mode buffs (they <style=cIsDamage>grow with your level and items</style>), an <style=cIsUtility>infinite boost meter</style> and Doom Powers while the gauge drains; kills refill it and it lasts longer as you level. " +
-            "Press again to turn back and release what's left as a shockwave.";
+            $"From <style=cIsDamage>{ShadowPowerController.minGaugeToActivate}%</style> of the gauge: take off your inhibitor rings. " +
+            "<color=#E8323C>Stronger Doom Mode buffs, Doom Powers and an endless boost meter.</color> " +
+            "Kills refill the gauge and it lasts longer as you level. Press X again to turn back and release what's left as a shockwave.";
 
         public HUD hud;
 
@@ -156,7 +156,7 @@ namespace ShadowTheHedgehog.Components
             {
                 this.tooltip.overrideTitleText = title;
                 this.tooltip.overrideBodyText = description;
-                this.tooltip.titleColor = glowColor;
+                this.tooltip.titleColor = new Color(0.91f, 0.2f, 0.235f); // red, like the Doom text
             }
 
             this.sprite = Modules.ShadowModel.IconOr(iconName, "texSuperMeleeIcon");

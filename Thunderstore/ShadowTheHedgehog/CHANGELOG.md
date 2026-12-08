@@ -1,3 +1,6 @@
+## 1.4.4
+- New skill names (purple) and shorter descriptions; Doom Mode parts in red. Chaos Snap, Chaos Spear, Chaos Boost, Chaos Power, Chaos Energy, Ultimate Life Form [X].
+
 ## 1.4.3
 - Doom Mode lifesteal: heal 1% of damage dealt, +0.1% per level (about 3.9% at level 30). Ultimate Life Form: 1.5x.
 
