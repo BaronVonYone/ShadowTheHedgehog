@@ -20,7 +20,8 @@ namespace ShadowTheHedgehog.SkillStates
         public static float chaosBlastHoldTime = 5f;
         public static float holdMoveSpeedMultiplier = 0.5f;
 
-        public static float chaosModeDuration = 10f;
+        public static float chaosModeDuration = 8f;            // Doom Mode length at level 1...
+        public static float chaosModeDurationPerLevel = 0.5f;  // ...+0.5s per level (level 30: 22.5s)
 
         public static float chaosControlDuration = 8f;
         public static float chaosControlRange = 100f;
@@ -28,7 +29,7 @@ namespace ShadowTheHedgehog.SkillStates
 
         public static float blastRadius = 40f;
         public static float blastRadiusPerLevel = 0.025f;  // +2.5% size per level (level 30: about 1.7x)
-        public static float doomRadiusMultiplier = 1.5f; // Doom Mode (limiters off): 50% bigger again
+        public static float doomRadiusMultiplier = 1.5f; // Ultimate Life Form (limiters off): 50% bigger again
         public static float maxBlastRadius = 150f;
 
         public static float BlastRadiusFor(CharacterBody body)
@@ -151,7 +152,8 @@ namespace ShadowTheHedgehog.SkillStates
         private void ChaosMode()
         {
             Util.PlaySound("Play_shadow_chaosmode_start", base.gameObject);
-            base.characterBody.AddTimedBuff(Buffs.chaosModeBuff, ChaosPower.chaosModeDuration);
+            float duration = ChaosPower.chaosModeDuration + ChaosPower.chaosModeDurationPerLevel * Mathf.Max(0f, base.characterBody.level - 1f);
+            base.characterBody.AddTimedBuff(Buffs.chaosModeBuff, duration); // Doom Mode
         }
 
         private void ChaosControlTime()
@@ -246,7 +248,7 @@ namespace ShadowTheHedgehog.SkillStates
         private float spin;
         private GameObject indicator;
         private CameraTargetParams.CameraParamsOverrideHandle cameraHandle;
-        private float maxRadius;  // grows with level, bigger in Doom Mode
+        private float maxRadius;  // grows with level, bigger in Ultimate Life Form
         private bool doom;   // limiters off: Doom Blast (black/crimson, tentacles pull enemies in, adds Doom marks)
         public static int doomTendrilsPerTick = 8;
         private static readonly Vector3 spinAxis = new Vector3(0.25f, 1f, 0.15f).normalized;
@@ -255,7 +257,7 @@ namespace ShadowTheHedgehog.SkillStates
         {
             base.OnEnter();
             this.origin = base.characterBody.corePosition;
-            this.doom = base.characterBody.HasBuff(Buffs.limiterBuff) && DoomPowers.areaIndicator;
+            this.doom = ShadowPowerController.HasDoomPowers(base.characterBody) && DoomPowers.areaIndicator; // Doom Mode or Ultimate Life Form
             this.maxRadius = ChaosPower.BlastRadiusFor(base.characterBody);
             float sizeScale = this.maxRadius / ChaosPower.blastRadius;
             if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;

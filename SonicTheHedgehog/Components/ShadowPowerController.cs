@@ -16,11 +16,13 @@ namespace ShadowTheHedgehog.Components
         // ---- Values you can tune ----
         public static float gaugePerDamageCoefficient = 1f; // +1 gauge per 100% damage dealt
         public static int minGaugeToActivate = 25;
-        public static float gaugeDrainPerSecond = 7f;        // Doom Mode drain at level 1 (about 14s from a full gauge)...
+        public static float gaugeDrainPerSecond = 7f;        // Ultimate Life Form drain at level 1 (about 14s from a full gauge)...
         public static float drainReductionPerLevel = 0.06f;  // ...drains slower every level (level 30: about 2.5/s, ~40s)
         public static float minGaugeDrainPerSecond = 1.5f;
 
-        // ---- Doom Mode stats: weak at the start, grow with level and items ----
+        // ---- Doom Mode stats (tap the special): weak at the start, grow with level and items ----
+        // Ultimate Life Form (limiters off) gets the same, times ultimateMultiplier
+        public static float ultimateMultiplier = 1.5f;
         public static float doomDamage = 0.2f, doomDamagePerLevel = 0.03f;         // +20% damage, +3% per level
         public static float doomAttackSpeed = 0.2f, doomAttackSpeedPerLevel = 0.03f;
         public static float doomMoveSpeed = 0.15f, doomMoveSpeedPerLevel = 0.01f, doomMaxMoveSpeed = 0.5f;
@@ -33,28 +35,31 @@ namespace ShadowTheHedgehog.Components
             return Mathf.Max(minGaugeDrainPerSecond, gaugeDrainPerSecond / (1f + drainReductionPerLevel * level));
         }
 
-        public static void DoomModeStats(CharacterBody self, R2API.RecalculateStatsAPI.StatHookEventArgs stats)
+        public static void DoomModeStats(CharacterBody self, R2API.RecalculateStatsAPI.StatHookEventArgs stats, float multiplier = 1f)
         {
             float level = Mathf.Max(0f, self.level - 1f);
             int items = CountItems(self);
-            stats.damageMultAdd += doomDamage + doomDamagePerLevel * level + bonusPerItem * items;
-            stats.attackSpeedMultAdd += doomAttackSpeed + doomAttackSpeedPerLevel * level + bonusPerItem * items;
-            stats.moveSpeedMultAdd += Mathf.Min(doomMaxMoveSpeed, doomMoveSpeed + doomMoveSpeedPerLevel * level);
-            stats.armorAdd += doomArmor + doomArmorPerLevel * level + armorPerItem * items;
-            stats.baseRegenAdd += doomRegen + doomRegenPerLevel * level;
+            stats.damageMultAdd += (doomDamage + doomDamagePerLevel * level + bonusPerItem * items) * multiplier;
+            stats.attackSpeedMultAdd += (doomAttackSpeed + doomAttackSpeedPerLevel * level + bonusPerItem * items) * multiplier;
+            stats.moveSpeedMultAdd += Mathf.Min(doomMaxMoveSpeed, doomMoveSpeed + doomMoveSpeedPerLevel * level) * multiplier;
+            stats.armorAdd += (doomArmor + doomArmorPerLevel * level + armorPerItem * items) * multiplier;
+            stats.baseRegenAdd += (doomRegen + doomRegenPerLevel * level) * multiplier;
         }
+
+        // Doom Mode or Ultimate Life Form: Doom Spears and Doom Blast
+        public static bool HasDoomPowers(CharacterBody body) => body && (body.HasBuff(Buffs.chaosModeBuff) || body.HasBuff(Buffs.limiterBuff));
         public static float exhaustedDuration = 6f;
         public const int maxGauge = 100;
 
-        // ---- Doom Mode (limiters off) scaling ----
-        public static int gaugePerKill = 1;          // kills refill the gauge while in Doom Mode...
+        // ---- Ultimate Life Form (limiters off) ----
+        public static int gaugePerKill = 1;          // kills refill the gauge while in Ultimate Life Form...
         public static int gaugePerEliteKill = 3;
         public static int gaugePerBossKill = 15;
         public static float bonusPerItem = 0.01f;    // +1% damage and attack speed per item held
         public static float armorPerItem = 0.5f;     // +0.5 armor per item held
         public static int maxItemsCounted = 150;
 
-        // Every item Shadow holds makes Doom Mode stronger
+        // Every item Shadow holds makes Doom Mode / Ultimate Life Form stronger
         public static int CountItems(CharacterBody body)
         {
             Inventory inventory = body ? body.inventory : null;
@@ -68,7 +73,7 @@ namespace ShadowTheHedgehog.Components
             return Mathf.Min(total, maxItemsCounted);
         }
 
-        // Server: a kill while in Doom Mode feeds the gauge, so the mode lasts longer in big fights
+        // Server: a kill while in Ultimate Life Form feeds the gauge, so the mode lasts longer in big fights
         public void AddGaugeFromKill(CharacterBody victim)
         {
             if (!NetworkServer.active || !LimitersOff || !victim) return;
@@ -163,7 +168,7 @@ namespace ShadowTheHedgehog.Components
             }
         }
 
-        // 0 = nothing, 1 = Chaos Mode, 2 = limiters off (limiters off wins if both are active)
+        // 0 = nothing, 1 = Doom Mode, 2 = Ultimate Life Form / limiters off (wins if both are active)
         private int visualMode;
         public static string chaosModeOverlayMaterial = "Materials/matMercEnergized"; // fallback only; Chaos Mode uses the red glow from ChaosBlastEffects.chaosModeOverlay
 
@@ -175,18 +180,23 @@ namespace ShadowTheHedgehog.Components
             if (wanted == this.visualMode) return;
             HideGlow();
             this.visualMode = wanted;
-            if (wanted == 2) ShowDoomLook();
+            if (wanted == 2) ShowUltimateLook();
             else if (wanted == 1)
             {
-                if (Modules.ChaosBlastEffects.chaosModeOverlay) AddOverlay(Modules.ChaosBlastEffects.chaosModeOverlay);
-                else AddOverlay(chaosModeOverlayMaterial);
-                AddChaosFire();
+                ShowDoomLook();
             }
+        }
+
+        private void ShowUltimateLook()
+        {
+            // Ultimate Life Form (limiters off): golden glow
+            if (Modules.ChaosBlastEffects.limiterGlowOverlay) AddOverlay(Modules.ChaosBlastEffects.limiterGlowOverlay);
+            else AddOverlay("Materials/matOnHelfire");
         }
 
         private void ShowDoomLook()
         {
-            // Doom Mode (limiters off): deep crimson glow and dark red flames
+            // Doom Mode: deep crimson glow and dark red flames
             if (Modules.ChaosBlastEffects.doomModeOverlay) AddOverlay(Modules.ChaosBlastEffects.doomModeOverlay);
             else if (Modules.ChaosBlastEffects.chaosModeOverlay) AddOverlay(Modules.ChaosBlastEffects.chaosModeOverlay);
             AddChaosFire();

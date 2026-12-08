@@ -202,7 +202,7 @@ namespace ShadowTheHedgehog.Components
                 float t = charging.HoldTime;
                 if (t < charging.ControlHoldTime)
                 {
-                    text = $"<color=#FFD84A>RELEASE: CHAOS MODE</color>  <size=14>Chaos Control in {charging.ControlHoldTime - t:0.0}s</size>";
+                    text = $"<color=#FFD84A>RELEASE: DOOM MODE</color>  <size=14>Chaos Control in {charging.ControlHoldTime - t:0.0}s</size>";
                 }
                 else
                 {
@@ -235,7 +235,7 @@ namespace ShadowTheHedgehog.Components
                 // Pulse while active
                 float pulse = 0.75f + 0.25f * Mathf.Sin(Time.unscaledTime * 10f);
                 this.fillImage.color = activeColor * pulse + new Color(0f, 0f, 0f, 1f - pulse);
-                this.label.text = $"<color=#B0101A>DOOM MODE</color>  {gauge}%   <size=12>[{Modules.Config.LimiterReleaseKey().Value}] turn back</size>";
+                this.label.text = $"<color=#FFCC26>ULTIMATE LIFE FORM</color>  {gauge}%   <size=12>[{Modules.Config.LimiterReleaseKey().Value}] turn back</size>";
             }
             else if (gauge >= ShadowPowerController.minGaugeToActivate)
             {

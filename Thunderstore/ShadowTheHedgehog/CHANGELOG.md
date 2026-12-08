@@ -1,7 +1,7 @@
-## 1.4.0
-- Limiters off is now Doom Mode: deep crimson glow and dark red flames instead of the yellow glow.
-- Doom Mode starts weaker and grows: +20% damage/attack speed (+3% per level), +15% move speed (+1% per level), +5 armor (+1 per level), regen, plus the per-item bonus.
-- Doom Mode lasts longer as you level (drain 7/s at level 1, about 2.5/s at level 30), and kills still refill it.
+## 1.4.1
+- Chaos Mode (tap the special) is now Doom Mode: deep crimson glow and dark red flames, Doom Spears and Doom Blast.
+- Doom Mode starts weaker and grows: +20% damage/attack speed (+3% per level), +15% move speed (+1% per level), +5 armor (+1 per level), regen, +1% damage/attack speed and +0.5 armor per item. Lasts 8s, +0.5s per level.
+- Limiters off (X) is the Ultimate Life Form: golden glow, 1.5x the Doom Mode buffs, Doom Powers, lasts longer as you level (drain 7/s at level 1, ~2.5/s at level 30), kills refill it.
 
 ## 1.3.0
 - Limiters off is now the Ultimate Life Form:

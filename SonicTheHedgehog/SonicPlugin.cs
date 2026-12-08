@@ -72,7 +72,7 @@ namespace ShadowTheHedgehog
         public const string MODUID = "com.BaronVonYone.ShadowTheHedgehog";
         public const string MODNAME = "ShadowTheHedgehog";
         public const string originalSonicGUID = "com.ds_gaming.SonicTheHedgehog"; // the original Sonic mod, which can be installed alongside
-        public const string MODVERSION = "1.4.0";
+        public const string MODVERSION = "1.4.1";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "BARONVONYONE";
@@ -257,18 +257,12 @@ namespace ShadowTheHedgehog
 
                 if (self.HasBuff(Buffs.limiterBuff))
                 {
-                    ShadowPowerController.DoomModeStats(self, stats); // Doom Mode: starts weaker, grows with level and items
+                    // Ultimate Life Form: Doom Mode's growing stats, 1.5x
+                    ShadowPowerController.DoomModeStats(self, stats, ShadowPowerController.ultimateMultiplier);
                 }
                 else if (self.HasBuff(Buffs.chaosModeBuff))
                 {
-                    stats.baseRegenAdd += 2f;
-                    stats.levelRegenAdd += 0.4f;
-                    stats.moveSpeedMultAdd += 0.3f;
-                    // Grows with level so it stays worth it late: +2% damage and attack speed per level
-                    float levelBonus = Mathf.Max(0f, self.level - 1f) * 0.02f;
-                    stats.attackSpeedMultAdd += 0.6f + levelBonus;
-                    stats.damageMultAdd += 0.5f + levelBonus;
-                    stats.armorAdd += 17.65f;  // about 15% less damage taken
+                    ShadowPowerController.DoomModeStats(self, stats); // Doom Mode: starts weaker, grows with level and items
                 }
                 int shred = self.GetBuffCount(Buffs.chaosSpearArmorShred);
                 if (shred > 0) stats.armorAdd -= SkillStates.ChaosSpear.armorShredPerHit * shred;
@@ -367,7 +361,7 @@ namespace ShadowTheHedgehog
             {
                 boostLogic.AddChaosEnergy(chaosEnergyPerKill);
             }
-            if (shadow) shadow.AddGaugeFromKill(report.victimBody); // Doom Mode: kills refill the gauge
+            if (shadow) shadow.AddGaugeFromKill(report.victimBody); // Ultimate Life Form: kills refill the gauge
         }
 
         private void TakeDamage(On.RoR2.HealthComponent.orig_TakeDamageProcess orig, HealthComponent self, DamageInfo damage)

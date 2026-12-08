@@ -48,11 +48,13 @@ namespace ShadowTheHedgehog.SkillStates
         private float endTime;
         private List<HurtBox> targets;
         private bool limitersOff;
+        private bool doom;  // Doom Mode or Ultimate Life Form: Doom Spears
 
         public override void OnEnter()
         {
             base.OnEnter();
             this.limitersOff = base.characterBody.HasBuff(Buffs.limiterBuff);
+            this.doom = ShadowPowerController.HasDoomPowers(base.characterBody);
             this.chargeTimePerLevel = baseChargeTimePerLevel / this.attackSpeedStat;
             if (this.limitersOff) this.chargeTimePerLevel *= 0.5f; // Limiters off: charges twice as fast
             base.characterBody.SetAimTimer(2f);
@@ -194,13 +196,13 @@ namespace ShadowTheHedgehog.SkillStates
             base.characterBody.AddSpreadBloom(0.3f);
             ProjectileManager.instance.FireProjectile(new FireProjectileInfo
             {
-                projectilePrefab = this.limitersOff ? Projectiles.chaosSpearPiercePrefab : Projectiles.chaosSpearPrefab,
+                projectilePrefab = this.limitersOff ? Projectiles.chaosSpearPiercePrefab : this.doom ? Projectiles.doomSpearPrefab : Projectiles.chaosSpearPrefab,
                 position = origin,
                 rotation = Util.QuaternionSafeLookRotation(direction),
                 owner = base.gameObject,
                 target = targetObject, // locks the spear onto this enemy
                 damage = damagePerSpear[this.level - 1] * this.damageStat,
-                damageTypeOverride = SpearDamageType(this.level == spearsPerLevel.Length, this.limitersOff),
+                damageTypeOverride = SpearDamageType(this.level == spearsPerLevel.Length, this.doom),
                 force = force,
                 crit = base.RollCrit(),
                 speedOverride = projectileSpeed,
