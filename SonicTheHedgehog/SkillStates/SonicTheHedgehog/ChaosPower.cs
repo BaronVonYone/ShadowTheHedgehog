@@ -20,8 +20,8 @@ namespace ShadowTheHedgehog.SkillStates
         public static float chaosBlastHoldTime = 5f;
         public static float holdMoveSpeedMultiplier = 0.5f;
 
-        public static float chaosModeDuration = 8f;            // Doom Mode length at level 1...
-        public static float chaosModeDurationPerLevel = 0.5f;  // ...+0.5s per level (level 30: 22.5s)
+        public static float chaosModeDuration = 10f;           // Doom Mode length at level 1...
+        public static float chaosModeDurationPerLevel = 0.7f;  // ...+0.7s per level (level 15: ~20s, level 30: ~30s)
 
         public static float chaosControlDuration = 8f;
         public static float chaosControlRange = 100f;

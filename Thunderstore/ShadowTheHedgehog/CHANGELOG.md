@@ -1,3 +1,6 @@
+## 1.4.2
+- Doom Mode lasts 10s at level 1, +0.7s per level (about 30s at level 30).
+
 ## 1.4.1
 - Chaos Mode (tap the special) is now Doom Mode: deep crimson glow and dark red flames, Doom Spears and Doom Blast.
 - Doom Mode starts weaker and grows: +20% damage/attack speed (+3% per level), +15% move speed (+1% per level), +5 armor (+1 per level), regen, +1% damage/attack speed and +0.5 armor per item. Lasts 8s, +0.5s per level.
