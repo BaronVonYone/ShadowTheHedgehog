@@ -32,6 +32,8 @@ namespace ShadowTheHedgehog.SkillStates
         public static float force = 100f;
         public static float chargeAnimDuration = 0.3f;  // how fast the parry pose plays when you start charging
         public static float releaseAnimDuration = 0.35f; // parry release pose when the spears fly
+        public static float extraSpearsPerAttackSpeed = 0.5f;
+        public static float maxSpearMultiplier = 2f;
         public static int lv3ExtraStockCost = 2;            // Lv3 eats this many extra charges (so all 3 in total)
         public static float movementWhileCharging = 0.5f;   // move speed multiplier while charging
 
@@ -126,6 +128,8 @@ namespace ShadowTheHedgehog.SkillStates
             }
             this.fireStartTime = base.fixedAge;
             this.spearsToFire = spearsPerLevel[this.level - 1];
+            // Attack speed adds spears: +50% of the base count per +100% attack speed, up to double
+            this.spearsToFire = Mathf.RoundToInt(this.spearsToFire * Mathf.Clamp(1f + (this.attackSpeedStat - 1f) * extraSpearsPerAttackSpeed, 1f, maxSpearMultiplier));
             float fireDuration = timeBetweenSpears * this.spearsToFire / this.attackSpeedStat;
             this.fireInterval = fireDuration / this.spearsToFire;
             this.endTime = this.fireStartTime + fireDuration + baseEndLag / this.attackSpeedStat;

@@ -72,7 +72,7 @@ namespace ShadowTheHedgehog
         public const string MODUID = "com.BaronVonYone.ShadowTheHedgehog";
         public const string MODNAME = "ShadowTheHedgehog";
         public const string originalSonicGUID = "com.ds_gaming.SonicTheHedgehog"; // the original Sonic mod, which can be installed alongside
-        public const string MODVERSION = "1.0.0";
+        public const string MODVERSION = "1.1.0";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "BARONVONYONE";
@@ -259,8 +259,10 @@ namespace ShadowTheHedgehog
                     stats.baseRegenAdd += 2f;
                     stats.levelRegenAdd += 0.4f;
                     stats.moveSpeedMultAdd += 0.3f;
-                    stats.attackSpeedMultAdd += 0.6f;
-                    stats.damageMultAdd += 0.5f;
+                    // Grows with level so it stays worth it late: +2% damage and attack speed per level
+                    float levelBonus = Mathf.Max(0f, self.level - 1f) * 0.02f;
+                    stats.attackSpeedMultAdd += 0.6f + levelBonus;
+                    stats.damageMultAdd += 0.5f + levelBonus;
                     stats.armorAdd += 17.65f;  // about 15% less damage taken
                 }
                 int shred = self.GetBuffCount(Buffs.chaosSpearArmorShred);

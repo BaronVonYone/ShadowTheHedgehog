@@ -69,7 +69,7 @@ namespace ShadowTheHedgehog.Modules
 
             LanguageAPI.Add(prefix + "PRIMARY_MELEE_NAME", "Melee");
             string meleeDescription =
-                $". Melee nearby enemies dealing <style=cIsDamage>{100f * StaticValues.meleeDamageCoefficient}% damage</style>. Every 5th hit deals <style=cIsDamage>{100f * StaticValues.finalMeleeDamageCoefficient}% damage</style>. Targeting an enemy in the distance makes Shadow <style=cIsUtility>teleport</style> behind it for a <style=cIsUtility>Homing Attack</style>, dealing <style=cIsDamage>{100f * StaticValues.homingAttackDamageCoefficient}% damage</style>. In <style=cIsUtility>Chaos Mode</style> or with limiters off, the teleport is <style=cIsUtility>instant</style>.";
+                $". Melee nearby enemies dealing <style=cIsDamage>{100f * StaticValues.meleeDamageCoefficient}% damage</style>. Every 5th hit deals <style=cIsDamage>{100f * StaticValues.finalMeleeDamageCoefficient}% damage</style>. Targeting an enemy in the distance makes Shadow <style=cIsUtility>teleport</style> behind it for a <style=cIsUtility>Homing Attack</style>, dealing <style=cIsDamage>{100f * StaticValues.homingAttackDamageCoefficient}% damage</style>. In <style=cIsUtility>Chaos Mode</style> or with limiters off, the teleport is <style=cIsUtility>instant</style>. <style=cIsUtility>Invincible</style> during the strike. <style=cIsDamage>Attack speed</style> adds extra slashes for <style=cIsDamage>150% damage</style> each.";
             LanguageAPI.Add(prefix + "PRIMARY_MELEE_DESCRIPTION", "<style=cIsUtility>Launching</style>"+meleeDescription);
 
             #endregion

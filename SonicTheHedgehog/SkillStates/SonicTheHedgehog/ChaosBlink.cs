@@ -44,7 +44,7 @@ namespace ShadowTheHedgehog.SkillStates
             }
 
             bool fast = base.characterBody.HasBuff(Buffs.chaosModeBuff) || base.characterBody.HasBuff(Buffs.limiterBuff);
-            this.snapDelay = fast ? fastSnapDelay : normalSnapDelay;
+            this.snapDelay = (fast ? fastSnapDelay : normalSnapDelay) / this.attackSpeedStat; // attack speed = quicker snap
 
             this.blinkDirection = this.target
                 ? (this.target.transform.position - base.transform.position).normalized
@@ -208,12 +208,74 @@ namespace ShadowTheHedgehog.SkillStates
         public static float snapHitStop = 0.05f;
         public static float snapEndLag = 0.15f;
 
+        // ---- Late-game scaling ----
+        public static bool invincibleDuringStrike = true;   // like Mercenary: can't be hit from vanish until the strike ends
+        public static float attackSpeedPerExtraHit = 0.3f;  // every +30% attack speed adds one extra Chaos slash
+        public static int maxExtraHits = 10;
+        public static float extraHitDamage = 1.5f;          // 150% damage each
+        public static float extraHitProcCoefficient = 1f;   // each slash can trigger items
+        public static float extraHitRadius = 6f;            // slashes also hit enemies right next to the target
+
+        private bool invincible;
+
         protected override float baseHomingAttackEndLag => snapEndLag;
 
         public override void OnEnter()
         {
             base.OnEnter();
             this.hitStopDuration = snapHitStop;
+            if (invincibleDuringStrike && NetworkServer.active)
+            {
+                base.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
+                this.invincible = true;
+            }
+        }
+
+        public override void OnExit()
+        {
+            if (this.invincible && NetworkServer.active && base.characterBody.HasBuff(RoR2Content.Buffs.HiddenInvincibility))
+            {
+                base.characterBody.RemoveBuff(RoR2Content.Buffs.HiddenInvincibility);
+            }
+            this.invincible = false;
+            base.OnExit();
+        }
+
+        protected override void OnHitEnemyAuthority()
+        {
+            base.OnHitEnemyAuthority();
+            FireExtraHits();
+        }
+
+        // Attack speed turns one Chaos Snap hit into a flurry: each extra slash hits the target
+        // (and anything right next to it) and can trigger on-hit items.
+        private void FireExtraHits()
+        {
+            int extra = Mathf.Min(maxExtraHits, Mathf.FloorToInt((this.attackSpeedStat - 1f) / attackSpeedPerExtraHit + 0.001f));
+            if (extra <= 0) return;
+            Vector3 center = this.target ? this.target.transform.position : base.transform.position;
+            for (int i = 0; i < extra; i++)
+            {
+                new BlastAttack
+                {
+                    attacker = base.gameObject,
+                    inflictor = base.gameObject,
+                    teamIndex = base.teamComponent.teamIndex,
+                    position = center,
+                    radius = extraHitRadius,
+                    baseDamage = extraHitDamage * this.damageStat,
+                    procCoefficient = extraHitProcCoefficient,
+                    crit = base.RollCrit(),
+                    damageType = DamageType.Generic,
+                    falloffModel = BlastAttack.FalloffModel.None,
+                    baseForce = 0f,
+                    attackerFiltering = AttackerFiltering.NeverHitSelf
+                }.Fire();
+                if (i < 3 && Modules.Assets.homingAttackHitEffect)
+                {
+                    EffectManager.SimpleEffect(Modules.Assets.homingAttackHitEffect, center + Random.insideUnitSphere * 1.5f, Random.rotation, true);
+                }
+            }
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()
