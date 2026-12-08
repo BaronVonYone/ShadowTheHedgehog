@@ -49,3 +49,6 @@ Modified or added by BaronVonYone:
   installed next to the original Sonic mod. Package in `Thunderstore/ShadowTheHedgehog/`.
 - Doom Powers while limiters are off (Doom Spear marks/bursts/healing, Doom Blast tentacles), inspired by
   Shadow Generations (`Modules/DoomPowers.cs`).
+
+## Voice lines
+- Shadow's voice lines come from **ShadowVoiceMod** by **Dannyduartemgs** (ShadowSoundbank.sound). The file is not included in this mod; Shadow uses it if you have it installed.

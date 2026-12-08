@@ -134,6 +134,7 @@ namespace ShadowTheHedgehog.SkillStates
         {
             base.OnEnter();
             base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", duration);
+            Components.ShadowVoice.Special(base.characterBody);
             if (this.power == 0)
             {
                 // Chaos Mode: Shadow's activation pose; moving cancels it
@@ -260,6 +261,7 @@ namespace ShadowTheHedgehog.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
+            Components.ShadowVoice.Special(base.characterBody);
             this.origin = base.characterBody.corePosition;
             this.doom = ShadowPowerController.HasDoomPowers(base.characterBody) && DoomPowers.areaIndicator; // Doom Mode or Ultimate Life Form
             this.maxRadius = ChaosPower.BlastRadiusFor(base.characterBody);

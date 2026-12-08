@@ -72,7 +72,7 @@ namespace ShadowTheHedgehog
         public const string MODUID = "com.BaronVonYone.ShadowTheHedgehog";
         public const string MODNAME = "ShadowTheHedgehog";
         public const string originalSonicGUID = "com.ds_gaming.SonicTheHedgehog"; // the original Sonic mod, which can be installed alongside
-        public const string MODVERSION = "1.4.5";
+        public const string MODVERSION = "1.4.6";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "BARONVONYONE";
@@ -164,6 +164,7 @@ namespace ShadowTheHedgehog
             LimiterGaugeHUD.Hook();
             SkillStates.ChaosSpear.armorShredDamageType = DamageAPI.ReserveDamageType();
             Modules.DoomPowers.Init(); // Doom Spear marks / bursts / healing
+            Components.ShadowVoice.Init(); // voice lines (ShadowSoundbank.sound, if installed)
             GlobalEventManager.onCharacterDeathGlobal += ChaosEnergyOnKill;
 
             On.RoR2.UserProfile.OnLogin += ConfigUnlocks;
@@ -212,6 +213,7 @@ namespace ShadowTheHedgehog
             ModSettingsManager.SetModIcon(icon);
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.KeyPressHomingAttack()));
             ModSettingsManager.AddOption(new KeyBindOption(Modules.Config.LimiterReleaseKey()));
+            ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.VoiceLines()));
             
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockParry()));
             Modules.Config.ForceUnlockParry().SettingChanged += ShadowTheHedgehogCharacter.UnlockParryConfig;

@@ -582,6 +582,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
             bodyPrefab.AddComponent<HedgehogUtils.Miscellaneous.MomentumPassive>();
             bodyPrefab.AddComponent<UniqueSkinEffect>();
             bodyPrefab.AddComponent<ShadowPowerController>();
+            bodyPrefab.AddComponent<ShadowVoice>();
             var sfxComponent = bodyPrefab.GetComponent<SfxLocator>();
             sfxComponent.deathSound = "Play_hedgehogutils_death";
             sfxComponent.jumpSound = "Play_hedgehogutils_jump_ball";

@@ -1,3 +1,6 @@
+## 1.4.6
+- Voice lines: if ShadowSoundbank.sound (from ShadowVoiceMod by Dannyduartemgs) is anywhere in the plugins folder, Shadow speaks: character select, spawn, Chaos Spear, Chaos Power, getting hurt, low health, level up, teleporter, victory, death. Can be turned off in the options ("Voice Lines").
+
 ## 1.4.5
 - Chaos Control: time now slows gradually over 2 seconds (10% -> 30% -> 60% -> 80%) with a green screen tint that fades in alongside it. Lasts 11 seconds (was 8).
 - Removed the countdown timers from the hold hint.
