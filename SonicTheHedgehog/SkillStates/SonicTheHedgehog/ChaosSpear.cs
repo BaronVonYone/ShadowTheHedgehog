@@ -54,7 +54,7 @@ namespace ShadowTheHedgehog.SkillStates
         {
             base.OnEnter();
             this.limitersOff = base.characterBody.HasBuff(Buffs.limiterBuff);
-            this.doom = ShadowPowerController.HasDoomPowers(base.characterBody);
+            this.doom = Components.ShadowPowerController.HasDoomPowers(base.characterBody);
             this.chargeTimePerLevel = baseChargeTimePerLevel / this.attackSpeedStat;
             if (this.limitersOff) this.chargeTimePerLevel *= 0.5f; // Limiters off: charges twice as fast
             base.characterBody.SetAimTimer(2f);
