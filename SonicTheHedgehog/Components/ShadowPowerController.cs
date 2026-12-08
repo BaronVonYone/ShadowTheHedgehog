@@ -20,6 +20,36 @@ namespace ShadowTheHedgehog.Components
         public static float exhaustedDuration = 6f;
         public const int maxGauge = 100;
 
+        // ---- Ultimate Life Form (limiters off) scaling ----
+        public static int gaugePerKill = 1;          // kills refill the gauge while in Ultimate Life Form...
+        public static int gaugePerEliteKill = 3;
+        public static int gaugePerBossKill = 15;
+        public static float bonusPerItem = 0.01f;    // +1% damage and attack speed per item held
+        public static float armorPerItem = 0.5f;     // +0.5 armor per item held
+        public static int maxItemsCounted = 150;
+
+        // Every item Shadow holds makes Ultimate Life Form stronger (the ultimate life form absorbs power)
+        public static int CountItems(CharacterBody body)
+        {
+            Inventory inventory = body ? body.inventory : null;
+            if (!inventory) return 0;
+            int total = 0;
+            foreach (ItemTier tier in new[] { ItemTier.Tier1, ItemTier.Tier2, ItemTier.Tier3, ItemTier.Boss, ItemTier.Lunar,
+                ItemTier.VoidTier1, ItemTier.VoidTier2, ItemTier.VoidTier3, ItemTier.VoidBoss })
+            {
+                total += inventory.GetTotalItemCountOfTier(tier);
+            }
+            return Mathf.Min(total, maxItemsCounted);
+        }
+
+        // Server: a kill while in Ultimate Life Form feeds the gauge, so the mode lasts longer in big fights
+        public void AddGaugeFromKill(CharacterBody victim)
+        {
+            if (!NetworkServer.active || !LimitersOff || !victim) return;
+            int amount = victim.isChampion || victim.isBoss ? gaugePerBossKill : victim.isElite ? gaugePerEliteKill : gaugePerKill;
+            SetGauge(Mathf.Min(maxGauge, Gauge + amount));
+        }
+
         private CharacterBody body;
         private PowerBoostLogic boostLogic;
         private EntityStateMachine bodyStateMachine;

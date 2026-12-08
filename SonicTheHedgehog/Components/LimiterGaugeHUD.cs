@@ -235,7 +235,7 @@ namespace ShadowTheHedgehog.Components
                 // Pulse while active
                 float pulse = 0.75f + 0.25f * Mathf.Sin(Time.unscaledTime * 10f);
                 this.fillImage.color = activeColor * pulse + new Color(0f, 0f, 0f, 1f - pulse);
-                this.label.text = $"<color=#FF6A1A>LIMITERS OFF</color>  {gauge}%   <size=12>[{Modules.Config.LimiterReleaseKey().Value}] turn back</size>";
+                this.label.text = $"<color=#FF6A1A>ULTIMATE LIFE FORM</color>  {gauge}%   <size=12>[{Modules.Config.LimiterReleaseKey().Value}] turn back</size>";
             }
             else if (gauge >= ShadowPowerController.minGaugeToActivate)
             {

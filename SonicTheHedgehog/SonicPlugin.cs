@@ -72,7 +72,7 @@ namespace ShadowTheHedgehog
         public const string MODUID = "com.BaronVonYone.ShadowTheHedgehog";
         public const string MODNAME = "ShadowTheHedgehog";
         public const string originalSonicGUID = "com.ds_gaming.SonicTheHedgehog"; // the original Sonic mod, which can be installed alongside
-        public const string MODVERSION = "1.2.1";
+        public const string MODVERSION = "1.3.0";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "BARONVONYONE";
@@ -266,6 +266,14 @@ namespace ShadowTheHedgehog
                     stats.damageMultAdd += 0.5f + levelBonus;
                     stats.armorAdd += 17.65f;  // about 15% less damage taken
                 }
+                if (self.HasBuff(Buffs.limiterBuff))
+                {
+                    // Ultimate Life Form: also grows with every item you hold
+                    int items = ShadowPowerController.CountItems(self);
+                    stats.damageMultAdd += items * ShadowPowerController.bonusPerItem;
+                    stats.attackSpeedMultAdd += items * ShadowPowerController.bonusPerItem;
+                    stats.armorAdd += items * ShadowPowerController.armorPerItem;
+                }
                 int shred = self.GetBuffCount(Buffs.chaosSpearArmorShred);
                 if (shred > 0) stats.armorAdd -= SkillStates.ChaosSpear.armorShredPerHit * shred;
 
@@ -358,10 +366,12 @@ namespace ShadowTheHedgehog
         {
             if (report == null || !report.attackerBody) return;
             PowerBoostLogic boostLogic = report.attackerBody.GetComponent<PowerBoostLogic>();
-            if (boostLogic && report.attackerBody.GetComponent<ShadowPowerController>())
+            ShadowPowerController shadow = report.attackerBody.GetComponent<ShadowPowerController>();
+            if (boostLogic && shadow)
             {
                 boostLogic.AddChaosEnergy(chaosEnergyPerKill);
             }
+            if (shadow) shadow.AddGaugeFromKill(report.victimBody); // Ultimate Life Form: kills refill the gauge
         }
 
         private void TakeDamage(On.RoR2.HealthComponent.orig_TakeDamageProcess orig, HealthComponent self, DamageInfo damage)

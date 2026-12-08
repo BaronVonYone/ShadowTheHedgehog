@@ -1,3 +1,9 @@
+## 1.3.0
+- Limiters off is now the Ultimate Life Form:
+  - +1% damage and attack speed and +0.5 armor for every item you hold (up to 150 items).
+  - Kills refill the gauge (1, elites 3, bosses 15), so it lasts longer in big fights.
+- Chaos Blast grows +2.5% per level, and 50% bigger in Ultimate Life Form (up to 150m).
+
 ## 1.2.1
 - Limiter Release no longer locks you in place: the limiters come off right away and the ring animation plays only while you stand still (move, jump or attack to cancel it), like Chaos Mode.
 

@@ -27,6 +27,17 @@ namespace ShadowTheHedgehog.SkillStates
         public static float projectileSlowMultiplier = 0.2f;   // projectiles already in the air fly at 20% speed
 
         public static float blastRadius = 40f;
+        public static float blastRadiusPerLevel = 0.025f;  // +2.5% size per level (level 30: about 1.7x)
+        public static float ultimateRadiusMultiplier = 1.5f; // Ultimate Life Form (limiters off): 50% bigger again
+        public static float maxBlastRadius = 150f;
+
+        public static float BlastRadiusFor(CharacterBody body)
+        {
+            if (!body) return blastRadius;
+            float radius = blastRadius * (1f + blastRadiusPerLevel * Mathf.Max(0f, body.level - 1f));
+            if (body.HasBuff(Buffs.limiterBuff)) radius *= ultimateRadiusMultiplier;
+            return Mathf.Min(radius, maxBlastRadius);
+        }
         public static float blastMinDamage = 5f;   // 500% damage with an empty boost meter
         public static float blastMaxDamage = 30f;  // 3000% damage with a full boost meter
         public static float blastForce = 3000f;
@@ -235,6 +246,7 @@ namespace ShadowTheHedgehog.SkillStates
         private float spin;
         private GameObject indicator;
         private CameraTargetParams.CameraParamsOverrideHandle cameraHandle;
+        private float maxRadius;  // grows with level, bigger in Ultimate Life Form
         private bool doom;   // limiters off: Doom Blast (black/crimson, tentacles pull enemies in, adds Doom marks)
         public static int doomTendrilsPerTick = 8;
         private static readonly Vector3 spinAxis = new Vector3(0.25f, 1f, 0.15f).normalized;
@@ -244,6 +256,8 @@ namespace ShadowTheHedgehog.SkillStates
             base.OnEnter();
             this.origin = base.characterBody.corePosition;
             this.doom = base.characterBody.HasBuff(Buffs.limiterBuff) && DoomPowers.areaIndicator;
+            this.maxRadius = ChaosPower.BlastRadiusFor(base.characterBody);
+            float sizeScale = this.maxRadius / ChaosPower.blastRadius;
             if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
             if (NetworkServer.active) base.characterBody.AddBuff(Buffs.chaosChargeBuff); // keeps the +armor until the finale
 
@@ -253,7 +267,7 @@ namespace ShadowTheHedgehog.SkillStates
                 {
                     cameraParamsData = new CharacterCameraParamsData
                     {
-                        idealLocalCameraPos = new Vector3(0f, 2f, -cameraDistance),
+                        idealLocalCameraPos = new Vector3(0f, 2f, -Mathf.Min(cameraDistance * Mathf.Sqrt(sizeScale), 60f)), // pull back further for a bigger blast
                         pivotVerticalOffset = 1.1f
                     },
                     priority = 2f
@@ -287,7 +301,7 @@ namespace ShadowTheHedgehog.SkillStates
             }
 
             float since = base.fixedAge - this.detonateTime;
-            float radius = Mathf.Lerp(startRadius, ChaosPower.blastRadius, Mathf.Clamp01(since / expandTime));
+            float radius = Mathf.Lerp(startRadius, this.maxRadius, Mathf.Clamp01(since / expandTime));
 
             if (!this.finished)
             {
@@ -297,7 +311,8 @@ namespace ShadowTheHedgehog.SkillStates
                 if (this.burstTimer <= 0f)
                 {
                     this.burstTimer += burstInterval;
-                    SpawnBursts(radius, burstsPerTick, 6f, 12f);
+                    float s = this.maxRadius / ChaosPower.blastRadius;
+                    SpawnBursts(radius, Mathf.Min(6, Mathf.RoundToInt(burstsPerTick * Mathf.Max(1f, s))), 6f * s, 12f * s); // capped so huge blasts stay smooth
                 }
 
                 // Smaller hits spread over the tick phase
@@ -376,13 +391,14 @@ namespace ShadowTheHedgehog.SkillStates
             this.finished = true;
             if (this.indicator) Destroy(this.indicator);
             base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", endDelay);
-            SpawnBursts(ChaosPower.blastRadius * 0.6f, 8, 14f, 22f);
+            float scale = this.maxRadius / ChaosPower.blastRadius;
+            SpawnBursts(this.maxRadius * 0.6f, Mathf.Min(16, Mathf.RoundToInt(8 * Mathf.Max(1f, scale))), 14f * scale, 22f * scale);
             Util.PlaySound("Play_shadow_chaosblast_explosion", base.gameObject);
             Util.PlaySound("Play_item_use_BFG_explode", base.gameObject);
             if (base.isAuthority) base.AddRecoil(-3f, 3f, -1.5f, 1.5f);
 
             if (!NetworkServer.active) return;
-            Fire(ChaosPower.blastRadius, Mathf.Lerp(ChaosPower.blastMinDamage, ChaosPower.blastMaxDamage, this.meterFraction), 1f, ChaosPower.blastForce);
+            Fire(this.maxRadius, Mathf.Lerp(ChaosPower.blastMinDamage, ChaosPower.blastMaxDamage, this.meterFraction), 1f, ChaosPower.blastForce);
             if (base.characterBody.HasBuff(Buffs.chaosChargeBuff)) base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
         }
 

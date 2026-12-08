@@ -23,8 +23,8 @@ namespace ShadowTheHedgehog.Components
         public static float gapAboveBar = 0.75f;                       // space above the skill bar, in icon heights
         public static string title = "Limiter Release";
         public static string description =
-            $"Fills as you deal damage. From <style=cIsDamage>{ShadowPowerController.minGaugeToActivate}%</style>: press to remove your limiters. " +
-            "Gain the <style=cIsDamage>Chaos Mode</style> buffs, an <style=cIsUtility>infinite boost meter</style> and stronger skills while the gauge drains. " +
+            $"Fills as you deal damage. From <style=cIsDamage>{ShadowPowerController.minGaugeToActivate}%</style>: press to remove your limiters and become the <style=cIsDamage>Ultimate Life Form</style>. " +
+            "Gain the <style=cIsDamage>Chaos Mode</style> buffs, <style=cIsDamage>more power for every item you hold</style>, an <style=cIsUtility>infinite boost meter</style> and Doom Powers while the gauge drains; kills refill it. " +
             "Press again to turn back and release what's left as a shockwave.";
 
         public HUD hud;
