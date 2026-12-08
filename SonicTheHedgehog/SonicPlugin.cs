@@ -72,7 +72,7 @@ namespace ShadowTheHedgehog
         public const string MODUID = "com.BaronVonYone.ShadowTheHedgehog";
         public const string MODNAME = "ShadowTheHedgehog";
         public const string originalSonicGUID = "com.ds_gaming.SonicTheHedgehog"; // the original Sonic mod, which can be installed alongside
-        public const string MODVERSION = "1.4.2";
+        public const string MODVERSION = "1.4.3";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "BARONVONYONE";
@@ -344,6 +344,12 @@ namespace ShadowTheHedgehog
                 && report.victimBody.GetBuffCount(Buffs.chaosSpearArmorShred) < SkillStates.ChaosSpear.armorShredMaxStacks)
             {
                 report.victimBody.AddTimedBuff(Buffs.chaosSpearArmorShred, SkillStates.ChaosSpear.armorShredDuration);
+            }
+            // Doom Mode / Ultimate Life Form lifesteal (small, grows with level)
+            if (shadow && report.attackerBody.healthComponent && report.damageDealt > 0f)
+            {
+                float lifesteal = ShadowPowerController.LifestealFraction(report.attackerBody);
+                if (lifesteal > 0f) report.attackerBody.healthComponent.Heal(report.damageDealt * lifesteal, default(ProcChainMask), true);
             }
             // Limiter gauge fills from damage dealt
             if (shadow && report.attackerBody.damage > 0f)

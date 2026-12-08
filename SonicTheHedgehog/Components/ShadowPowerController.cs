@@ -28,6 +28,15 @@ namespace ShadowTheHedgehog.Components
         public static float doomMoveSpeed = 0.15f, doomMoveSpeedPerLevel = 0.01f, doomMaxMoveSpeed = 0.5f;
         public static float doomArmor = 5f, doomArmorPerLevel = 1f;
         public static float doomRegen = 1f, doomRegenPerLevel = 0.3f;
+        public static float doomLifesteal = 0.01f, doomLifestealPerLevel = 0.001f; // heal 1% of damage dealt, +0.1% per level (level 30: ~3.9%)
+
+        // Doom Mode lifesteal (Ultimate Life Form: 1.5x). 0 when not in either mode.
+        public static float LifestealFraction(CharacterBody body)
+        {
+            if (!HasDoomPowers(body)) return 0f;
+            float fraction = doomLifesteal + doomLifestealPerLevel * Mathf.Max(0f, body.level - 1f);
+            return body.HasBuff(Buffs.limiterBuff) ? fraction * ultimateMultiplier : fraction;
+        }
 
         public static float DrainPerSecond(CharacterBody body)
         {

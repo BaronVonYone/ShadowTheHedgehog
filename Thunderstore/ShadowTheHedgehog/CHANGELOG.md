@@ -1,3 +1,6 @@
+## 1.4.3
+- Doom Mode lifesteal: heal 1% of damage dealt, +0.1% per level (about 3.9% at level 30). Ultimate Life Form: 1.5x.
+
 ## 1.4.2
 - Doom Mode lasts 10s at level 1, +0.7s per level (about 30s at level 30).
 
