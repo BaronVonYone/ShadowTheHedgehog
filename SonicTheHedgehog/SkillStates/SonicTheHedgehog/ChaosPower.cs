@@ -28,14 +28,14 @@ namespace ShadowTheHedgehog.SkillStates
 
         public static float blastRadius = 40f;
         public static float blastRadiusPerLevel = 0.025f;  // +2.5% size per level (level 30: about 1.7x)
-        public static float ultimateRadiusMultiplier = 1.5f; // Ultimate Life Form (limiters off): 50% bigger again
+        public static float doomRadiusMultiplier = 1.5f; // Doom Mode (limiters off): 50% bigger again
         public static float maxBlastRadius = 150f;
 
         public static float BlastRadiusFor(CharacterBody body)
         {
             if (!body) return blastRadius;
             float radius = blastRadius * (1f + blastRadiusPerLevel * Mathf.Max(0f, body.level - 1f));
-            if (body.HasBuff(Buffs.limiterBuff)) radius *= ultimateRadiusMultiplier;
+            if (body.HasBuff(Buffs.limiterBuff)) radius *= doomRadiusMultiplier;
             return Mathf.Min(radius, maxBlastRadius);
         }
         public static float blastMinDamage = 5f;   // 500% damage with an empty boost meter
@@ -246,7 +246,7 @@ namespace ShadowTheHedgehog.SkillStates
         private float spin;
         private GameObject indicator;
         private CameraTargetParams.CameraParamsOverrideHandle cameraHandle;
-        private float maxRadius;  // grows with level, bigger in Ultimate Life Form
+        private float maxRadius;  // grows with level, bigger in Doom Mode
         private bool doom;   // limiters off: Doom Blast (black/crimson, tentacles pull enemies in, adds Doom marks)
         public static int doomTendrilsPerTick = 8;
         private static readonly Vector3 spinAxis = new Vector3(0.25f, 1f, 0.15f).normalized;

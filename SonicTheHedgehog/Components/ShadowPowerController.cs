@@ -16,19 +16,45 @@ namespace ShadowTheHedgehog.Components
         // ---- Values you can tune ----
         public static float gaugePerDamageCoefficient = 1f; // +1 gauge per 100% damage dealt
         public static int minGaugeToActivate = 25;
-        public static float gaugeDrainPerSecond = 5f;
+        public static float gaugeDrainPerSecond = 7f;        // Doom Mode drain at level 1 (about 14s from a full gauge)...
+        public static float drainReductionPerLevel = 0.06f;  // ...drains slower every level (level 30: about 2.5/s, ~40s)
+        public static float minGaugeDrainPerSecond = 1.5f;
+
+        // ---- Doom Mode stats: weak at the start, grow with level and items ----
+        public static float doomDamage = 0.2f, doomDamagePerLevel = 0.03f;         // +20% damage, +3% per level
+        public static float doomAttackSpeed = 0.2f, doomAttackSpeedPerLevel = 0.03f;
+        public static float doomMoveSpeed = 0.15f, doomMoveSpeedPerLevel = 0.01f, doomMaxMoveSpeed = 0.5f;
+        public static float doomArmor = 5f, doomArmorPerLevel = 1f;
+        public static float doomRegen = 1f, doomRegenPerLevel = 0.3f;
+
+        public static float DrainPerSecond(CharacterBody body)
+        {
+            float level = body ? Mathf.Max(0f, body.level - 1f) : 0f;
+            return Mathf.Max(minGaugeDrainPerSecond, gaugeDrainPerSecond / (1f + drainReductionPerLevel * level));
+        }
+
+        public static void DoomModeStats(CharacterBody self, R2API.RecalculateStatsAPI.StatHookEventArgs stats)
+        {
+            float level = Mathf.Max(0f, self.level - 1f);
+            int items = CountItems(self);
+            stats.damageMultAdd += doomDamage + doomDamagePerLevel * level + bonusPerItem * items;
+            stats.attackSpeedMultAdd += doomAttackSpeed + doomAttackSpeedPerLevel * level + bonusPerItem * items;
+            stats.moveSpeedMultAdd += Mathf.Min(doomMaxMoveSpeed, doomMoveSpeed + doomMoveSpeedPerLevel * level);
+            stats.armorAdd += doomArmor + doomArmorPerLevel * level + armorPerItem * items;
+            stats.baseRegenAdd += doomRegen + doomRegenPerLevel * level;
+        }
         public static float exhaustedDuration = 6f;
         public const int maxGauge = 100;
 
-        // ---- Ultimate Life Form (limiters off) scaling ----
-        public static int gaugePerKill = 1;          // kills refill the gauge while in Ultimate Life Form...
+        // ---- Doom Mode (limiters off) scaling ----
+        public static int gaugePerKill = 1;          // kills refill the gauge while in Doom Mode...
         public static int gaugePerEliteKill = 3;
         public static int gaugePerBossKill = 15;
         public static float bonusPerItem = 0.01f;    // +1% damage and attack speed per item held
         public static float armorPerItem = 0.5f;     // +0.5 armor per item held
         public static int maxItemsCounted = 150;
 
-        // Every item Shadow holds makes Ultimate Life Form stronger (the ultimate life form absorbs power)
+        // Every item Shadow holds makes Doom Mode stronger
         public static int CountItems(CharacterBody body)
         {
             Inventory inventory = body ? body.inventory : null;
@@ -42,7 +68,7 @@ namespace ShadowTheHedgehog.Components
             return Mathf.Min(total, maxItemsCounted);
         }
 
-        // Server: a kill while in Ultimate Life Form feeds the gauge, so the mode lasts longer in big fights
+        // Server: a kill while in Doom Mode feeds the gauge, so the mode lasts longer in big fights
         public void AddGaugeFromKill(CharacterBody victim)
         {
             if (!NetworkServer.active || !LimitersOff || !victim) return;
@@ -119,7 +145,7 @@ namespace ShadowTheHedgehog.Components
 
             if (active)
             {
-                this.gaugeRemainder -= gaugeDrainPerSecond * Time.fixedDeltaTime;
+                this.gaugeRemainder -= DrainPerSecond(this.body) * Time.fixedDeltaTime; // lasts longer as you level
                 if (this.gaugeRemainder <= -1f)
                 {
                     int drain = Mathf.FloorToInt(-this.gaugeRemainder);
@@ -149,7 +175,7 @@ namespace ShadowTheHedgehog.Components
             if (wanted == this.visualMode) return;
             HideGlow();
             this.visualMode = wanted;
-            if (wanted == 2) ShowGlow();
+            if (wanted == 2) ShowDoomLook();
             else if (wanted == 1)
             {
                 if (Modules.ChaosBlastEffects.chaosModeOverlay) AddOverlay(Modules.ChaosBlastEffects.chaosModeOverlay);
@@ -158,11 +184,12 @@ namespace ShadowTheHedgehog.Components
             }
         }
 
-        private void ShowGlow()
+        private void ShowDoomLook()
         {
-            // Limiters off (rings mode): just a yellow glow on the body
-            if (Modules.ChaosBlastEffects.limiterGlowOverlay) AddOverlay(Modules.ChaosBlastEffects.limiterGlowOverlay);
-            else AddOverlay("Materials/matOnHelfire");
+            // Doom Mode (limiters off): deep crimson glow and dark red flames
+            if (Modules.ChaosBlastEffects.doomModeOverlay) AddOverlay(Modules.ChaosBlastEffects.doomModeOverlay);
+            else if (Modules.ChaosBlastEffects.chaosModeOverlay) AddOverlay(Modules.ChaosBlastEffects.chaosModeOverlay);
+            AddChaosFire();
         }
 
         private void AddOverlay(string materialPath)

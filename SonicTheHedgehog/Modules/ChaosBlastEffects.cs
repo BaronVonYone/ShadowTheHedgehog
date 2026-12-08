@@ -48,7 +48,9 @@ namespace ShadowTheHedgehog.Modules
             new Color(0.65f, 0.02f, 0.02f, 1f),
             new Color(0.9f, 0.12f, 0.08f, 1f),   // hottest spots stay red, never yellow
         };
-        public static Material limiterGlowOverlay;   // yellow body glow with limiters off (rings mode)
+        public static Material limiterGlowOverlay;
+        public static Material doomModeOverlay;      // Doom Mode body glow: dark crimson, faint so he doesn't wash out
+        public static Color doomModeGlowColor = new Color(0.4f, 0.0f, 0.03f, 1f);   // yellow body glow with limiters off (rings mode)
         public static Color limiterGlowColor = new Color(1f, 0.82f, 0.2f, 1f);
         public static Color[] yellowRampColors =
         {
@@ -127,7 +129,14 @@ namespace ShadowTheHedgehog.Modules
                 if (chaosModeOverlay.HasProperty("_Color")) chaosModeOverlay.SetColor("_Color", chaosModeGlowColor);
                 if (chaosModeOverlay.HasProperty("_RemapTex")) chaosModeOverlay.SetTexture("_RemapTex", ramp);
 
-                // Yellow glow for limiters off (rings mode)
+                // Doom Mode: deep crimson glow
+                doomModeOverlay = new Material(energized);
+                doomModeOverlay.name = "matShadowDoomMode";
+                if (doomModeOverlay.HasProperty("_TintColor")) doomModeOverlay.SetColor("_TintColor", doomModeGlowColor);
+                if (doomModeOverlay.HasProperty("_Color")) doomModeOverlay.SetColor("_Color", doomModeGlowColor);
+                if (doomModeOverlay.HasProperty("_RemapTex")) doomModeOverlay.SetTexture("_RemapTex", darkRedRamp);
+
+                // Yellow glow (unused now, kept for tweaking)
                 limiterGlowOverlay = new Material(energized);
                 limiterGlowOverlay.name = "matShadowLimiterGlow";
                 if (limiterGlowOverlay.HasProperty("_TintColor")) limiterGlowOverlay.SetColor("_TintColor", limiterGlowColor);
