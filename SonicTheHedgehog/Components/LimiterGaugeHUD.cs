@@ -30,7 +30,8 @@ namespace ShadowTheHedgehog.Components
         private HGTextMeshProUGUI label;
 
         // Chaos Power status: what releasing M3 gives right now, and how long Chaos Mode / the time slow have left
-        public static Color timeSlowTint = new Color(0.25f, 0.45f, 1f, 0.13f);   // Chaos Control: light blue screen
+        public static Color timeSlowTint = new Color(0.3f, 1f, 0.4f, 0.14f);     // Chaos Control: Shadow's green
+        public static float timeSlowFadeInTime = 2f;                             // the green creeps in as time slows down
         public static Color chaosBlastTint = new Color(1f, 0.1f, 0.05f, 0.15f);  // Chaos Blast: light red screen
         private Color tintColor = new Color(0.25f, 0.45f, 1f, 0f);
         private HGTextMeshProUGUI statusLabel;
@@ -185,7 +186,8 @@ namespace ShadowTheHedgehog.Components
             this.tintColor.r = Mathf.MoveTowards(this.tintColor.r, target.r, Time.unscaledDeltaTime * 4f);
             this.tintColor.g = Mathf.MoveTowards(this.tintColor.g, target.g, Time.unscaledDeltaTime * 4f);
             this.tintColor.b = Mathf.MoveTowards(this.tintColor.b, target.b, Time.unscaledDeltaTime * 4f);
-            this.tintColor.a = Mathf.MoveTowards(this.tintColor.a, target.a, Time.unscaledDeltaTime * 0.5f);
+            float alphaSpeed = chaosControl && !blasting && target.a > this.tintColor.a ? timeSlowTint.a / timeSlowFadeInTime : 0.5f;
+            this.tintColor.a = Mathf.MoveTowards(this.tintColor.a, target.a, Time.unscaledDeltaTime * alphaSpeed);
             if (this.timeSlowOverlay)
             {
                 bool show = this.tintColor.a > 0.002f;
@@ -202,11 +204,11 @@ namespace ShadowTheHedgehog.Components
                 float t = charging.HoldTime;
                 if (t < charging.ControlHoldTime)
                 {
-                    text = $"<color=#FFD84A>RELEASE: DOOM MODE</color>  <size=14>Chaos Control in {charging.ControlHoldTime - t:0.0}s</size>";
+                    text = "<color=#E8323C>RELEASE: DOOM MODE</color>";
                 }
                 else
                 {
-                    text = $"<color=#5AA8FF>RELEASE: CHAOS CONTROL</color>  <size=14><color=#FF5A3A>Chaos Blast in {charging.BlastHoldTime - t:0.0}s</color></size>";
+                    text = t < charging.BlastHoldTime ? "<color=#5AFF7A>RELEASE: CHAOS CONTROL</color>" : "<color=#FF5A3A>RELEASE: CHAOS BLAST</color>";
                 }
             }
             this.statusLabel.text = text;

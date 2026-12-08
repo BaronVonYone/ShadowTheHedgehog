@@ -58,7 +58,7 @@ namespace ShadowTheHedgehog.Modules
                 new Color(0.6f, 0.9f, 1f), false, false);
             chaosControlSlowDebuff = AddNewBuff("bdShadowChaosControlSlow",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Slow80").iconSprite,
-                new Color(0.6f, 0.9f, 1f), false, true);
+                new Color(0.4f, 1f, 0.5f), true, true);   // stacks = how far time has slowed
             boostBuff = AddNewBuff("bdShadowSonicBoost",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/CloakSpeed").iconSprite,
                 ShadowTheHedgehogCharacter.sonicColor2, 

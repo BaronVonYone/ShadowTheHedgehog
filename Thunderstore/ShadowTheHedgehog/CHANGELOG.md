@@ -1,3 +1,8 @@
+## 1.4.5
+- Chaos Control: time now slows gradually over 2 seconds (10% -> 30% -> 60% -> 80%) with a green screen tint that fades in alongside it. Lasts 11 seconds (was 8).
+- Removed the countdown timers from the hold hint.
+- Doom Mode: fainter, darker red glow.
+
 ## 1.4.4
 - New skill names (purple) and shorter descriptions; Doom Mode parts in red. Chaos Snap, Chaos Spear, Chaos Boost, Chaos Power, Chaos Energy, Ultimate Life Form [X].
 

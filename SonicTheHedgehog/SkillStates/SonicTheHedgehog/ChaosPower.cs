@@ -1,4 +1,5 @@
-﻿using EntityStates;
+using System.Collections.Generic;
+using EntityStates;
 using RoR2;
 using RoR2.Projectile;
 using ShadowTheHedgehog.Components;
@@ -23,7 +24,10 @@ namespace ShadowTheHedgehog.SkillStates
         public static float chaosModeDuration = 10f;           // Doom Mode length at level 1...
         public static float chaosModeDurationPerLevel = 0.7f;  // ...+0.7s per level (level 15: ~20s, level 30: ~30s)
 
-        public static float chaosControlDuration = 8f;
+        public static float chaosControlDuration = 11f;
+        // Time slows down gradually: enemies are this much slower at these moments after activation
+        public static float[] slowStageTimes = { 0f, 0.6f, 1.3f, 2f };
+        public static float[] slowStageAmounts = { 0.1f, 0.3f, 0.6f, 0.8f };
         public static float chaosControlRange = 100f;
         public static float projectileSlowMultiplier = 0.2f;   // projectiles already in the air fly at 20% speed
 
@@ -165,26 +169,26 @@ namespace ShadowTheHedgehog.SkillStates
             float rangeSqr = ChaosPower.chaosControlRange * ChaosPower.chaosControlRange;
             TeamIndex myTeam = base.GetTeam();
 
-            // Slow every enemy in range
+            // Enemies and enemy projectiles in range; ChaosControlRamp slows them down step by step
+            List<CharacterBody> enemies = new List<CharacterBody>();
             foreach (CharacterBody body in CharacterBody.readOnlyInstancesList)
             {
                 if (!body || !body.healthComponent || !body.healthComponent.alive) continue;
                 if (!FriendlyFireManager.ShouldDirectHitProceed(body.healthComponent, myTeam)) continue;
                 if (body.teamComponent && body.teamComponent.teamIndex == myTeam) continue;
                 if ((body.corePosition - center).sqrMagnitude > rangeSqr) continue;
-                body.AddTimedBuff(Buffs.chaosControlSlowDebuff, ChaosPower.chaosControlDuration);
+                enemies.Add(body);
             }
-
-            // Slow enemy projectiles that are already flying
+            List<ProjectileController> projectiles = new List<ProjectileController>();
             foreach (ProjectileController projectile in InstanceTracker.GetInstancesList<ProjectileController>())
             {
                 if (!projectile || projectile.teamFilter.teamIndex == myTeam) continue;
                 if ((projectile.transform.position - center).sqrMagnitude > rangeSqr) continue;
-                ProjectileSimple simple = projectile.GetComponent<ProjectileSimple>();
-                if (simple) simple.desiredForwardSpeed *= ChaosPower.projectileSlowMultiplier;
-                Rigidbody rb = projectile.GetComponent<Rigidbody>();
-                if (rb) rb.velocity *= ChaosPower.projectileSlowMultiplier;
+                projectiles.Add(projectile);
             }
+            ChaosControlRamp ramp = base.gameObject.AddComponent<ChaosControlRamp>();
+            ramp.enemies = enemies;
+            ramp.projectiles = projectiles;
         }
 
         public override void FixedUpdate()
@@ -438,6 +442,50 @@ namespace ShadowTheHedgehog.SkillStates
         public override InterruptPriority GetMinimumInterruptPriority()
         {
             return InterruptPriority.Frozen;
+        }
+    }
+
+    // Server: slows Chaos Control's targets in steps (10% -> 30% -> 60% -> 80%) instead of all at once.
+    // Each step adds one stack of the slow debuff; all stacks end together.
+    public class ChaosControlRamp : MonoBehaviour
+    {
+        public List<CharacterBody> enemies;
+        public List<ProjectileController> projectiles;
+        private float age;
+        private int stage;
+        private float projectileSpeed = 1f;
+
+        private void FixedUpdate()
+        {
+            this.age += Time.fixedDeltaTime;
+            while (this.stage < ChaosPower.slowStageTimes.Length && this.age >= ChaosPower.slowStageTimes[this.stage])
+            {
+                float remaining = ChaosPower.chaosControlDuration - ChaosPower.slowStageTimes[this.stage];
+                if (this.enemies != null)
+                {
+                    foreach (CharacterBody body in this.enemies)
+                    {
+                        if (body && body.healthComponent && body.healthComponent.alive) body.AddTimedBuff(Buffs.chaosControlSlowDebuff, remaining);
+                    }
+                }
+                // Projectiles: bring their speed down to the same fraction
+                float target = 1f - ChaosPower.slowStageAmounts[this.stage];
+                float step = target / this.projectileSpeed;
+                this.projectileSpeed = target;
+                if (this.projectiles != null)
+                {
+                    foreach (ProjectileController projectile in this.projectiles)
+                    {
+                        if (!projectile) continue;
+                        ProjectileSimple simple = projectile.GetComponent<ProjectileSimple>();
+                        if (simple) simple.desiredForwardSpeed *= step;
+                        Rigidbody rb = projectile.GetComponent<Rigidbody>();
+                        if (rb) rb.velocity *= step;
+                    }
+                }
+                this.stage++;
+            }
+            if (this.stage >= ChaosPower.slowStageTimes.Length) Destroy(this);
         }
     }
 }

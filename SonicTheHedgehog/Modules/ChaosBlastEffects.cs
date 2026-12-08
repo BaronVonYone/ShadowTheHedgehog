@@ -39,7 +39,8 @@ namespace ShadowTheHedgehog.Modules
         };
         public static Color homingColor = new Color(1f, 0.1f, 0.05f, 1f); // homing attack launch/hit/trail
         public static BurnEffectController.EffectParams chaosModeFire;
-        public static Color chaosFireColor = new Color(0.55f, 0.02f, 0.02f, 1f); // dark red Chaos Mode flames
+        public static Color chaosFireColor = new Color(0.55f, 0.02f, 0.02f, 1f); // dark red Doom Mode flames
+        public static Color chaosFireOverlayColor = new Color(0.25f, 0.01f, 0.01f, 1f); // the flames' tint on the body: faint so his black stays black
         public static Color[] darkRedRampColors =
         {
             new Color(0f, 0f, 0f, 0f),
@@ -50,7 +51,7 @@ namespace ShadowTheHedgehog.Modules
         };
         public static Material limiterGlowOverlay;
         public static Material doomModeOverlay;      // Doom Mode body glow: dark crimson, faint so he doesn't wash out
-        public static Color doomModeGlowColor = new Color(0.4f, 0.0f, 0.03f, 1f);   // yellow body glow with limiters off (rings mode)
+        public static Color doomModeGlowColor = new Color(0.22f, 0.0f, 0.02f, 1f);   // yellow body glow with limiters off (rings mode)
         public static Color limiterGlowColor = new Color(1f, 0.82f, 0.2f, 1f);
         public static Color[] yellowRampColors =
         {
@@ -214,8 +215,8 @@ namespace ShadowTheHedgehog.Modules
                 if (normal.overlayMaterial)
                 {
                     overlay = new Material(normal.overlayMaterial);
-                    if (overlay.HasProperty("_TintColor")) overlay.SetColor("_TintColor", chaosFireColor);
-                    if (overlay.HasProperty("_Color")) overlay.SetColor("_Color", chaosFireColor);
+                    if (overlay.HasProperty("_TintColor")) overlay.SetColor("_TintColor", chaosFireOverlayColor);
+                    if (overlay.HasProperty("_Color")) overlay.SetColor("_Color", chaosFireOverlayColor);
                     if (overlay.HasProperty("_RemapTex")) overlay.SetTexture("_RemapTex", darkRedRamp);
                 }
                 chaosModeFire = new BurnEffectController.EffectParams

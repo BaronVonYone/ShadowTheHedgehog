@@ -72,7 +72,7 @@ namespace ShadowTheHedgehog
         public const string MODUID = "com.BaronVonYone.ShadowTheHedgehog";
         public const string MODNAME = "ShadowTheHedgehog";
         public const string originalSonicGUID = "com.ds_gaming.SonicTheHedgehog"; // the original Sonic mod, which can be installed alongside
-        public const string MODVERSION = "1.4.4";
+        public const string MODVERSION = "1.4.5";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "BARONVONYONE";
@@ -275,10 +275,14 @@ namespace ShadowTheHedgehog
                 {
                     stats.armorAdd += 100f;    // 50% less damage taken while holding the special
                 }
-                if (self.HasBuff(Buffs.chaosControlSlowDebuff))
+                int slowStacks = self.GetBuffCount(Buffs.chaosControlSlowDebuff);
+                if (slowStacks > 0)
                 {
-                    stats.moveSpeedReductionMultAdd += 4f;   // 1/(1+4) = 20% speed, i.e. 80% slower
-                    stats.attackSpeedReductionMultAdd += 4f;
+                    // Chaos Control: each stack is one step of the slow-down (10% / 30% / 60% / 80% slower)
+                    float slow = SkillStates.ChaosPower.slowStageAmounts[Mathf.Min(slowStacks, SkillStates.ChaosPower.slowStageAmounts.Length) - 1];
+                    float reduction = slow / (1f - slow);   // 80% slower -> speed / 5
+                    stats.moveSpeedReductionMultAdd += reduction;
+                    stats.attackSpeedReductionMultAdd += reduction;
                 }
 
                 if (self.HasBuff(Buffs.superBoostBuff))
