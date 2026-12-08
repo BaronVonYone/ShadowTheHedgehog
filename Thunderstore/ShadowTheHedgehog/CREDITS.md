@@ -47,3 +47,5 @@ Modified or added by BaronVonYone:
 - Standalone mod: own plugin ID (`com.BaronVonYone.ShadowTheHedgehog`), DLL (`ShadowTheHedgehog.dll`), namespace,
   body name, text and unlock IDs, and its own copy of the asset bundle (`shadowthehedgehogassetbundle`), so it can be
   installed next to the original Sonic mod. Package in `Thunderstore/ShadowTheHedgehog/`.
+- Doom Powers while limiters are off (Doom Spear marks/bursts/healing, Doom Blast tentacles), inspired by
+  Shadow Generations (`Modules/DoomPowers.cs`).

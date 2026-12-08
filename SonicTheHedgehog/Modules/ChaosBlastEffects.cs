@@ -169,6 +169,9 @@ namespace ShadowTheHedgehog.Modules
                     });
                 }
             }
+
+            // Doom Powers (limiters off): black/crimson versions of the Chaos Blast effects
+            DoomPowers.CreateEffects(areaIndicator, burstEffect, ChaosSpearGhost.doomGlow);
         }
 
         private static GameObject Load(string path)
@@ -284,6 +287,8 @@ namespace ShadowTheHedgehog.Modules
             }
             return m;
         }
+
+        public static Texture2D MakeRampTexture(Color[] colors) => MakeRamp(colors);
 
         private static Texture2D MakeRamp(Color[] rampColors)
         {

@@ -176,7 +176,8 @@ namespace ShadowTheHedgehog.Modules
             // Red Chaos Spear look while limiters are off
             ProjectileController controller = chaosSpearPiercePrefab.GetComponent<ProjectileController>();
             controller.ghostPrefabAddress = null;
-            if (ChaosSpearGhost.redGhost) controller.ghostPrefab = ChaosSpearGhost.redGhost;
+            if (ChaosSpearGhost.doomGhost) controller.ghostPrefab = ChaosSpearGhost.doomGhost; // Doom Spear
+            else if (ChaosSpearGhost.redGhost) controller.ghostPrefab = ChaosSpearGhost.redGhost;
             else if (Modules.Assets.mainAssetBundle.LoadAsset<GameObject>("SonicBoomGhost") != null) controller.ghostPrefab = CreateGhostPrefab("SonicBoomGhost");
             controller.allowPrediction = true;
         }

@@ -13,6 +13,7 @@ namespace ShadowTheHedgehog.Modules
         internal static BuffDef chaosModeBuff;
         internal static BuffDef chaosSpearArmorShred;
         internal static BuffDef limiterBuff;
+        internal static BuffDef doomMarkBuff;
         internal static BuffDef limiterGaugeBuff;
         internal static BuffDef limiterExhaustedDebuff;
         internal static BuffDef chaosChargeBuff;
@@ -43,6 +44,9 @@ namespace ShadowTheHedgehog.Modules
             chaosSpearArmorShred = AddNewBuff("bdShadowChaosSpearShred",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Pulverized").iconSprite,
                 new Color(1f, 0.85f, 0.2f), true, true);
+            doomMarkBuff = AddNewBuff("bdShadowDoomMark",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Pulverized").iconSprite,
+                new Color(0.55f, 0.02f, 0.05f), true, true);
             chaosModeBuff = AddNewBuff("bdShadowChaosMode",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/WarCryBuff").iconSprite,
                 new Color(1f, 0.15f, 0.15f), false, false);

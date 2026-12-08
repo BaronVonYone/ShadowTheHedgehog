@@ -200,7 +200,7 @@ namespace ShadowTheHedgehog.SkillStates
                 owner = base.gameObject,
                 target = targetObject, // locks the spear onto this enemy
                 damage = damagePerSpear[this.level - 1] * this.damageStat,
-                damageTypeOverride = SpearDamageType(this.level == spearsPerLevel.Length),
+                damageTypeOverride = SpearDamageType(this.level == spearsPerLevel.Length, this.limitersOff),
                 force = force,
                 crit = base.RollCrit(),
                 speedOverride = projectileSpeed,
@@ -209,10 +209,11 @@ namespace ShadowTheHedgehog.SkillStates
 
         public static R2API.DamageAPI.ModdedDamageType armorShredDamageType;
 
-        private static DamageTypeCombo SpearDamageType(bool shred)
+        private static DamageTypeCombo SpearDamageType(bool shred, bool doom)
         {
             DamageTypeCombo combo = new DamageTypeCombo(DamageType.Stun1s, DamageTypeExtended.Generic, DamageSource.Secondary);
             if (shred) R2API.DamageAPI.AddModdedDamageType(ref combo, armorShredDamageType);
+            if (doom) R2API.DamageAPI.AddModdedDamageType(ref combo, Modules.DoomPowers.doomDamageType); // Doom Spear
             return combo;
         }
 

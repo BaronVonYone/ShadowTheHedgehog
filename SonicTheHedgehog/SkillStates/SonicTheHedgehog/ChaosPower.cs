@@ -235,12 +235,15 @@ namespace ShadowTheHedgehog.SkillStates
         private float spin;
         private GameObject indicator;
         private CameraTargetParams.CameraParamsOverrideHandle cameraHandle;
+        private bool doom;   // limiters off: Doom Blast (black/crimson, tentacles pull enemies in, adds Doom marks)
+        public static int doomTendrilsPerTick = 8;
         private static readonly Vector3 spinAxis = new Vector3(0.25f, 1f, 0.15f).normalized;
 
         public override void OnEnter()
         {
             base.OnEnter();
             this.origin = base.characterBody.corePosition;
+            this.doom = base.characterBody.HasBuff(Buffs.limiterBuff) && DoomPowers.areaIndicator;
             if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
             if (NetworkServer.active) base.characterBody.AddBuff(Buffs.chaosChargeBuff); // keeps the +armor until the finale
 
@@ -257,9 +260,10 @@ namespace ShadowTheHedgehog.SkillStates
                 }, 0.5f);
             }
 
-            if (ChaosBlastEffects.areaIndicator)
+            GameObject sphere = this.doom ? DoomPowers.areaIndicator : ChaosBlastEffects.areaIndicator;
+            if (sphere)
             {
-                this.indicator = Object.Instantiate(ChaosBlastEffects.areaIndicator, this.origin, Quaternion.identity);
+                this.indicator = Object.Instantiate(sphere, this.origin, Quaternion.identity);
                 this.indicator.transform.localScale = Vector3.one * startRadius;
             }
             Util.PlaySound("Play_shadow_chaosblast_chargeup", base.gameObject);
@@ -301,9 +305,11 @@ namespace ShadowTheHedgehog.SkillStates
                 while (this.ticksDone < tickCount && since >= this.ticksDone * tickInterval)
                 {
                     this.ticksDone++;
+                    if (this.doom) DoomPowers.SpawnTendrils(this.origin, radius, base.GetTeam(), doomTendrilsPerTick);
                     if (NetworkServer.active)
                     {
-                        Fire(radius, Mathf.Lerp(tickMinDamage, tickMaxDamage, this.meterFraction), tickProcCoefficient, 0f);
+                        // Doom Blast: tentacles drag enemies toward the middle (negative force pulls inward)
+                        Fire(radius, Mathf.Lerp(tickMinDamage, tickMaxDamage, this.meterFraction), tickProcCoefficient, this.doom ? -DoomPowers.blastPullForce : 0f);
                     }
                 }
 
@@ -324,7 +330,8 @@ namespace ShadowTheHedgehog.SkillStates
         // Runs on every player's game, so the bursts don't need to be sent over the network
         private void SpawnBursts(float radius, int count, float minScale, float maxScale)
         {
-            if (!ChaosBlastEffects.burstEffect) return;
+            GameObject burst = this.doom && DoomPowers.burstEffect ? DoomPowers.burstEffect : ChaosBlastEffects.burstEffect;
+            if (!burst) return;
             for (int i = 0; i < count; i++)
             {
                 Vector3 pos = this.origin;
@@ -333,7 +340,7 @@ namespace ShadowTheHedgehog.SkillStates
                     Vector2 flat = Random.insideUnitCircle * radius * 0.85f;
                     pos += new Vector3(flat.x, Random.Range(-0.25f, 0.4f) * radius * 0.5f, flat.y);
                 }
-                EffectManager.SpawnEffect(ChaosBlastEffects.burstEffect, new EffectData
+                EffectManager.SpawnEffect(burst, new EffectData
                 {
                     origin = pos,
                     scale = Random.Range(minScale, maxScale)
@@ -381,7 +388,7 @@ namespace ShadowTheHedgehog.SkillStates
 
         private void Fire(float radius, float damageCoefficient, float procCoefficient, float force)
         {
-            new BlastAttack
+            BlastAttack blast = new BlastAttack
             {
                 attacker = base.gameObject,
                 inflictor = base.gameObject,
@@ -395,7 +402,9 @@ namespace ShadowTheHedgehog.SkillStates
                 crit = base.RollCrit(),
                 damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Special),
                 attackerFiltering = AttackerFiltering.NeverHitSelf,
-            }.Fire();
+            };
+            if (this.doom) R2API.DamageAPI.AddModdedDamageType(blast, DoomPowers.doomDamageType); // every Doom Blast hit adds a Doom mark
+            blast.Fire();
         }
 
         public override void OnExit()

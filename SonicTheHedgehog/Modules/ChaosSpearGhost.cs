@@ -15,6 +15,9 @@ namespace ShadowTheHedgehog.Modules
 
         public static GameObject yellowGhost;
         public static GameObject redGhost;
+        public static GameObject doomGhost;   // limiters off: near-black spear with a crimson core
+        public static Material doomGlow;
+        public static Color doomCrimson = new Color(0.6f, 0.02f, 0.05f, 1f);
 
         private static Material baseGlow;
 
@@ -25,6 +28,8 @@ namespace ShadowTheHedgehog.Modules
                 baseGlow = FindGlowMaterial();
                 yellowGhost = Build("ShadowChaosSpearGhost", yellow);
                 redGhost = Build("ShadowChaosSpearGhostRed", red);
+                doomGlow = Glow(doomCrimson, false);
+                doomGhost = Build("ShadowDoomSpearGhost", doomCrimson, true);
             }
             catch (System.Exception e)
             {
@@ -49,13 +54,15 @@ namespace ShadowTheHedgehog.Modules
             return null;
         }
 
-        private static Material Glow(Color color)
+        private static Material Glow(Color color) => Glow(color, true);
+
+        private static Material Glow(Color color, bool whiteHot)
         {
             Material material = baseGlow ? new Material(baseGlow) : new Material(Shader.Find("Sprites/Default"));
             if (material.HasProperty("_TintColor")) material.SetColor("_TintColor", color);
             if (material.HasProperty("_Color")) material.SetColor("_Color", color);
             if (material.HasProperty("_MainTex")) material.SetTexture("_MainTex", SoftDot());
-            if (material.HasProperty("_RemapTex")) material.SetTexture("_RemapTex", Gradient(color));
+            if (material.HasProperty("_RemapTex")) material.SetTexture("_RemapTex", Gradient(color, whiteHot));
             if (material.HasProperty("_Cloud1Tex")) material.SetTexture("_Cloud1Tex", Texture2D.whiteTexture);
             if (material.HasProperty("_Cloud2Tex")) material.SetTexture("_Cloud2Tex", Texture2D.whiteTexture);
             if (material.HasProperty("_Boost")) material.SetFloat("_Boost", 3f);
@@ -64,15 +71,16 @@ namespace ShadowTheHedgehog.Modules
         }
 
         // Transparent -> colour -> white, used by the remap shader to colour the glow
-        private static Texture2D Gradient(Color color)
+        private static Texture2D Gradient(Color color, bool whiteHot = true)
         {
+            Color hot = whiteHot ? Color.white : new Color(0.85f, 0.08f, 0.1f, 1f); // Doom: hottest parts stay crimson
             Texture2D texture = new Texture2D(64, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
             for (int x = 0; x < 64; x++)
             {
                 float t = x / 63f;
                 Color c = t < 0.6f
                     ? new Color(color.r, color.g, color.b, Mathf.SmoothStep(0f, 1f, t / 0.6f))
-                    : Color.Lerp(color, Color.white, (t - 0.6f) / 0.4f);
+                    : Color.Lerp(color, hot, (t - 0.6f) / 0.4f);
                 texture.SetPixel(x, 0, c);
             }
             texture.Apply();
@@ -99,7 +107,7 @@ namespace ShadowTheHedgehog.Modules
             return texture;
         }
 
-        private static GameObject Build(string name, Color color)
+        private static GameObject Build(string name, Color color, bool doom = false)
         {
             GameObject temp = new GameObject(name);
             GameObject ghost = PrefabAPI.InstantiateClone(temp, name, false);
@@ -110,7 +118,13 @@ namespace ShadowTheHedgehog.Modules
             VFXAttributes vfx = ghost.AddComponent<VFXAttributes>();
             vfx.DoNotPool = true;
 
-            Material glow = Glow(color);
+            Material glow = doom && doomGlow ? doomGlow : Glow(color);
+            Material black = null;
+            if (doom)
+            {
+                Shader sprites = Shader.Find("Sprites/Default");
+                if (sprites) black = new Material(sprites) { name = "matShadowDoomSmoke", color = new Color(0.02f, 0f, 0f, 0.9f) };
+            }
 
             // Core: a long thin bright shape pointing forward
             GameObject core = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -133,6 +147,21 @@ namespace ShadowTheHedgehog.Modules
             trail.endColor = new Color(color.r, color.g, color.b, 0f);
             trail.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 
+            // Doom: a wider black smoke trail around the crimson one
+            if (black)
+            {
+                GameObject smoke = new GameObject("DoomSmoke");
+                smoke.transform.SetParent(ghost.transform, false);
+                TrailRenderer smokeTrail = smoke.AddComponent<TrailRenderer>();
+                smokeTrail.sharedMaterial = black;
+                smokeTrail.time = 0.22f;
+                smokeTrail.minVertexDistance = 0.2f;
+                smokeTrail.widthCurve = AnimationCurve.Linear(0f, 0.8f, 1f, 0.1f);
+                smokeTrail.startColor = new Color(0.02f, 0f, 0f, 0.9f);
+                smokeTrail.endColor = new Color(0f, 0f, 0f, 0f);
+                smokeTrail.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+
             // Flickering energy sparks around the trail
             ChaosSpearSparks sparks = ghost.AddComponent<ChaosSpearSparks>();
             sparks.lines = new LineRenderer[2];
@@ -141,7 +170,7 @@ namespace ShadowTheHedgehog.Modules
                 GameObject lineObject = new GameObject("Spark" + i);
                 lineObject.transform.SetParent(ghost.transform, false);
                 LineRenderer line = lineObject.AddComponent<LineRenderer>();
-                line.sharedMaterial = glow;
+                line.sharedMaterial = black && i == 0 ? black : glow; // Doom: one black tendril, one crimson
                 line.useWorldSpace = false;
                 line.positionCount = ChaosSpearSparks.points;
                 line.widthCurve = AnimationCurve.Linear(0f, 0.12f, 1f, 0.02f);
@@ -156,7 +185,7 @@ namespace ShadowTheHedgehog.Modules
             light.type = LightType.Point;
             light.color = color;
             light.range = 6f;
-            light.intensity = 3f;
+            light.intensity = doom ? 1.5f : 3f;
             sparks.flickerLight = light;
 
             return ghost;
