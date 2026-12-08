@@ -1,3 +1,6 @@
+## 1.4.11
+- Chaos Spear, Chaos Control, Chaos Blast, Doom Mode and Ultimate Life Form voice lines are about 15% louder so they cut through the game's noise.
+
 ## 1.4.10
 - Chaos Spear and homing attack / Chaos Snap lines now stack on top of each other (spam them for a Shadow choir). Other lines still cut each other off.
 
