@@ -1,3 +1,7 @@
+## 1.5.0
+- New skill icons and mod icon, drawn for this mod: Chaos Energy (gold ring), Chaos Snap (lock-on), Chaos Spear (lightning), Chaos Boost (hover shoe), Chaos Power (green Chaos Emerald), Ultimate Life Form (inhibitor rings).
+- In Doom Mode / Ultimate Life Form the Chaos Spear and Chaos Power icons switch to Doom Spear and the Doom eye.
+
 ## 1.4.11
 - Chaos Spear, Chaos Control, Chaos Blast, Doom Mode and Ultimate Life Form voice lines are about 15% louder so they cut through the game's noise.
 

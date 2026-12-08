@@ -1,5 +1,6 @@
 ﻿using EntityStates;
 using RoR2;
+using RoR2.Skills;
 using ShadowTheHedgehog.Modules;
 using ShadowTheHedgehog.SkillStates;
 using UnityEngine;
@@ -118,6 +119,7 @@ namespace ShadowTheHedgehog.Components
         private void Update()
         {
             UpdateVisuals();
+            UpdateDoomIcons();
             if (Modules.ShadowModel.mesh && this.body && this.body.modelLocator) Modules.ShadowModel.Enforce(this.body.modelLocator.modelTransform); // keep Shadow's mesh if anything puts Sonic's back
             if (!this.body || !this.body.hasEffectiveAuthority || !this.bodyStateMachine) return;
             if (!Config.LimiterReleaseKey().Value.IsDown()) return;
@@ -277,6 +279,29 @@ namespace ShadowTheHedgehog.Components
         private void OnDestroy()
         {
             HideGlow();
+            if (this.body && this.body.hasEffectiveAuthority) SetDoomIcons(false);
+        }
+
+        // The local player's HUD shows the Doom icons for Chaos Spear and Chaos Power while Doom Mode / Ultimate Life Form is on
+        private static bool doomIconsShown;
+        private static Sprite spearIcon, doomSpearIcon, powerIcon, doomPowerIcon;
+        private void UpdateDoomIcons()
+        {
+            if (!this.body || !this.body.hasEffectiveAuthority) return;
+            SetDoomIcons(HasDoomPowers(this.body));
+        }
+
+        private static void SetDoomIcons(bool doom)
+        {
+            if (doom == doomIconsShown) return;
+            SkillDef spear = Modules.Survivors.ShadowTheHedgehogCharacter.chaosSpearSkillDef;
+            SkillDef power = Modules.Survivors.ShadowTheHedgehogCharacter.chaosPowerSkillDef;
+            if (!spear || !power) return;
+            if (!spearIcon) { spearIcon = spear.icon; powerIcon = power.icon; }
+            if (!doomSpearIcon) { doomSpearIcon = ShadowModel.Icon("icoDoomSpear"); doomPowerIcon = ShadowModel.Icon("icoDoomMode"); }
+            spear.icon = doom && doomSpearIcon ? doomSpearIcon : spearIcon;
+            power.icon = doom && doomPowerIcon ? doomPowerIcon : powerIcon;
+            doomIconsShown = doom;
         }
 
         // Server: called from the damage hook

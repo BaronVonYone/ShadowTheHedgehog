@@ -16,7 +16,7 @@ namespace ShadowTheHedgehog.Components
     public class LimiterSkillIcon : MonoBehaviour
     {
         // ---- Look: tweak freely ----
-        public static string iconName = "texUninhibitedRedIcon";      // inhibitor rings icon (ShadowAssets/Icons)
+        public static string iconName = "icoUltimateLifeForm";        // inhibitor rings icon (ShadowAssets/Icons)
         public static Color unusableColor = new Color(0.45f, 0.45f, 0.45f);
         public static Color glowColor = new Color(1f, 0.25f, 0.1f);    // limiters-off glow
         public static Color fullGlowColor = new Color(1f, 0.8f, 0.15f); // pulsing glow when the gauge is full

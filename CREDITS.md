@@ -11,7 +11,7 @@ and none of the game assets below are ours: all credit goes to their owners.
 
 I can't code. I just really wanted to play Shadow my way in Risk of Rain 2, so I put this together with the help of AI,
 on top of the amazing work of the people credited below. It's free, it always will be, and none of the game assets are mine.
-Some icons and assets come from other mods for now; I plan to replace them with my own later.
+The skill icons and mod icon are drawn for this mod; some other assets come from other mods for now.
 
 If you made something used here and you're not happy about it, just message me and I'll change it or take the mod down, no hard feelings.
 
@@ -25,7 +25,11 @@ If you made something used here and you're not happy about it, just message me a
   (`Components/ShadowAnimator.cs`) and jet-shoe trails (`Components/ShadowJetTrails.cs`) are adapted from it.
 - Built on **BepInEx**, **R2API** (Risk of Thunder), **HookGenPatcher** and, optionally, **RiskOfOptions** (Rune580).
 
-## Shadow's model, animations, icons and sound effects
+## Icons
+
+- Skill icons and mod icon: drawn for this mod (vector art made in code), based on Sonic / Shadow game imagery © SEGA.
+
+## Shadow's model, animations, portrait and sound effects
 
 From the **ShadowTheHedgehog** mod by **CAG774** (Apache License 2.0), who credits:
 

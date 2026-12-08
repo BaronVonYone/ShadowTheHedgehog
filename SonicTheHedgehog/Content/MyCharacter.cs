@@ -565,6 +565,8 @@ namespace ShadowTheHedgehog.Modules.Survivors
         public static HedgehogUtils.Boost.SkillDefs.BoostSkillDef boostSkillDef;
 
         public static SkillDef grandSlamSkillDef;
+        public static SkillDef chaosSpearSkillDef;   // icons swap to the Doom versions in Doom Mode (ShadowPowerController)
+        public static SkillDef chaosPowerSkillDef;
         public static CyloopSkillDef cyloopSkillDef;
         public static RequiresTargetSkillDef quickCyloopSkillDef;
 
@@ -601,7 +603,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
                 skillNameToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_PRIMARY_MELEE_NAME",
                 skillDescriptionToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_PRIMARY_MELEE_DESCRIPTION",
                 keywordTokens = new string[] { HedgehogUtilsPlugin.Prefix+"LAUNCH_KEYWORD", prefix + "_SONIC_THE_HEDGEHOG_BODY_HOMING_KEYWORD" },
-                skillIcon = ShadowModel.IconOr("texMeleeIcon", "texMeleeIcon"),
+                skillIcon = ShadowModel.IconOr("icoChaosSnap", "texMeleeIcon"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.SonicMelee)),
                 activationStateMachineName = "Body",
                 baseMaxStock = 1,
@@ -661,7 +663,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
                 skillNameToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SECONDARY_CHAOS_SPEAR_NAME",
                 skillDescriptionToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SECONDARY_CHAOS_SPEAR_DESCRIPTION",
                 keywordTokens = new string[] { "KEYWORD_STUNNING" },
-                skillIcon = ShadowModel.IconOr("texSonicBoomIcon", "texSonicBoomIcon"), // Shadow's red spears icon
+                skillIcon = ShadowModel.IconOr("icoChaosSpear", "texSonicBoomIcon"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.ChaosSpear)),
                 activationStateMachineName = "Body",
                 baseMaxStock = 3, // 3 charges
@@ -679,7 +681,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
                 requiredStock = 1,
                 stockToConsume = 1,
             };
-            SkillDef chaosSpearSkillDef = Modules.Skills.CreateSkillDef(chaosSpear);
+            chaosSpearSkillDef = Modules.Skills.CreateSkillDef(chaosSpear);
 
             // Chaos Spear is the default secondary; Sonic Boom stays as an alternative in the loadout
             Modules.Skills.AddSecondarySkills(bodyPrefab, chaosSpearSkillDef, sonicBoomSkillDef);
@@ -758,7 +760,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
             boostSkillDef = HedgehogUtils.Boost.SkillDefs.CreateBoostSkillDef<SkillDefs.ShadowBoostSkillDef>(
                 prefix + "_SONIC_THE_HEDGEHOG_BODY_UTILITY_BOOST_NAME",
                 prefix + "_SONIC_THE_HEDGEHOG_BODY_UTILITY_BOOST_DESCRIPTION",
-                ShadowModel.IconOr("texBoostIcon", "texBoostIcon"),
+                ShadowModel.IconOr("icoChaosBoost", "texBoostIcon"),
                 new EntityStates.SerializableEntityStateType(typeof(SkillStates.NewBoost)),
                 new EntityStates.SerializableEntityStateType(typeof(SkillStates.BoostIdle)),
                 new EntityStates.SerializableEntityStateType(typeof(SkillStates.SonicBrake)),
@@ -858,7 +860,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
                 skillName = prefix + "_SONIC_THE_HEDGEHOG_BODY_SPECIAL_CHAOS_POWER_NAME",
                 skillNameToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SPECIAL_CHAOS_POWER_NAME",
                 skillDescriptionToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SPECIAL_CHAOS_POWER_DESCRIPTION",
-                skillIcon = ShadowModel.IconOr("texGrandSlamIcon", "texGrandSlamIcon"), // red chaos burst
+                skillIcon = ShadowModel.IconOr("icoChaosControl", "texGrandSlamIcon"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.ChaosPower)),
                 activationStateMachineName = "Body",
                 baseMaxStock = 1,
@@ -876,7 +878,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
                 requiredStock = 1,
                 stockToConsume = 1,
             };
-            SkillDef chaosPowerSkillDef = Modules.Skills.CreateSkillDef(chaosPower);
+            chaosPowerSkillDef = Modules.Skills.CreateSkillDef(chaosPower);
 
             // Chaos Power is the default special; Grand Slam and Cyloop stay as alternatives
             Modules.Skills.AddSpecialSkills(bodyPrefab, chaosPowerSkillDef, grandSlamSkillDef, cyloopSkillDef);
@@ -891,7 +893,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
                 enabled = true,
                 skillNameToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_PASSIVE_NAME",
                 skillDescriptionToken = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_PASSIVE_DESCRIPTION",
-                icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texMomentumIcon"),
+                icon = ShadowModel.IconOr("icoChaosEnergy", "texMomentumIcon"),
             };
             #endregion
             /*momentumPassiveDef = Modules.Skills.CreateSkillDef(new SkillDefInfo
