@@ -7,6 +7,14 @@ Risk of Rain 2 is © **Hopoo Games / Gearbox Publishing**.
 This is a free, non-commercial fan mod. It is not affiliated with or endorsed by SEGA, Hopoo Games or Gearbox,
 and none of the game assets below are ours: all credit goes to their owners.
 
+## A note from me
+
+I can't code. I just really wanted to play Shadow my way in Risk of Rain 2, so I put this together with the help of AI,
+on top of the amazing work of the people credited below. It's free, it always will be, and none of the game assets are mine.
+Some icons and assets come from other mods for now; I plan to replace them with my own later.
+
+If you made something used here and you're not happy about it, just message me and I'll change it or take the mod down, no hard feelings.
+
 ## Code
 
 - **Sonic the Hedgehog mod** by **DS-GAMING-SE (ds_gaming)**: https://github.com/DS-GAMING-SE/Sonic
