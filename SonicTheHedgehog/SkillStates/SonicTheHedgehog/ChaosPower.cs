@@ -261,6 +261,7 @@ namespace ShadowTheHedgehog.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
+            Components.ShadowVoice.Say(base.characterBody, Components.ShadowVoice.blast);
             this.origin = base.characterBody.corePosition;
             this.doom = ShadowPowerController.HasDoomPowers(base.characterBody) && DoomPowers.areaIndicator; // Doom Mode or Ultimate Life Form
             this.maxRadius = ChaosPower.BlastRadiusFor(base.characterBody);

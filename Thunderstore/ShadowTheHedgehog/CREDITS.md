@@ -52,3 +52,4 @@ Modified or added by BaronVonYone:
 
 ## Voice lines
 - Shadow's voice lines: *Sonic X Shadow Generations* (Sonic Team / SEGA), English voice of Shadow. Packed into ShadowGensVoice.bnk for this mod.
+- A few more Shadow lines (character select, teleporter, victory and others) from the sound bank of **ShadowVoiceMod** by **Dannyduartemgs**. Shadow the Hedgehog voice © SEGA.

@@ -32,13 +32,19 @@ namespace ShadowTheHedgehog.Components
         public static readonly Line attack = new Line("attack", 4, chance: 25f, cooldown: 4f);       // homing attack / Chaos Snap
         public static readonly Line spear = new Line("spear", 3, chance: 50f, cooldown: 6f);          // Chaos Spear
         public static readonly Line control = new Line("control", 2, important: true);                // Chaos Control
-        public static readonly Line doom = new Line("doom", 1, cooldown: 10f, important: true);       // Doom Mode
-        public static readonly Line ultimate = new Line("ultimate", 1, important: true);              // Ultimate Life Form (Limiter Release)
+        public static readonly Line blast = new Line("blast", 2, important: true);                    // Chaos Blast
+        public static readonly Line doom = new Line("doom", 3, cooldown: 10f, important: true);       // Doom Mode
+        public static readonly Line ultimate = new Line("ultimate", 2, important: true);              // Ultimate Life Form (Limiter Release)
         public static readonly Line hurt = new Line("hurt", 1, cooldown: 2.5f);
-        public static readonly Line lowHealth = new Line("lowhealth", 1, cooldown: 45f, important: true);
+        public static readonly Line lowHealth = new Line("lowhealth", 2, cooldown: 45f, important: true);
         public static readonly Line death = new Line("death", 2, important: true);
-        public static readonly Line bossKill = new Line("bosskill", 2, cooldown: 10f, important: true);
-        public static readonly Line levelUp = new Line("levelup", 3, chance: 60f, cooldown: 60f);
+        public static readonly Line bossKill = new Line("bosskill", 4, cooldown: 10f, important: true);
+        public static readonly Line levelUp = new Line("levelup", 1, chance: 60f, cooldown: 60f);
+        public static readonly Line item = new Line("item", 4, chance: 15f, cooldown: 20f);           // white / green items
+        public static readonly Line itemRare = new Line("itemrare", 2, cooldown: 5f, important: true); // red / yellow / lunar / void items
+        public static readonly Line tpStart = new Line("tpstart", 1, important: true);
+        public static readonly Line tpEnd = new Line("tpend", 1, important: true);
+        public static readonly Line victory = new Line("victory", 1, important: true);
         public static float hurtThreshold = 0.1f;       // lose 10% of max health in one hit
         public static float lowHealthFraction = 0.3f;
         public static float talkTime = 1.3f;            // a normal line waits this long after the previous one
@@ -50,6 +56,7 @@ namespace ShadowTheHedgehog.Components
         private bool wasLow;
         private bool wasAlive = true;
         private float spawnDelay = 1f;
+        private Inventory watchedInventory;
 
         private static bool Enabled => available && Modules.Config.VoiceLines().Value;
 
@@ -65,6 +72,12 @@ namespace ShadowTheHedgehog.Components
             available = true;
 
             GlobalEventManager.onCharacterLevelUp += b => Say(b, levelUp);
+            TeleporterInteraction.onTeleporterBeginChargingGlobal += _ => SayAll(tpStart);
+            TeleporterInteraction.onTeleporterChargedGlobal += _ => SayAll(tpEnd);
+            Run.onClientGameOverGlobal += (run, report) =>
+            {
+                if (report != null && report.gameEnding && report.gameEnding.isWin) SayAll(victory);
+            };
             CharacterBody.onBodyDestroyGlobal += OnBodyDestroyed;
             ShrineChanceBehavior.onShrineChancePurchaseGlobal += (failed, interactor) =>
             {
@@ -88,10 +101,41 @@ namespace ShadowTheHedgehog.Components
         {
             if (!dead || !dead.isChampion || !dead.healthComponent || dead.healthComponent.alive) return;
             if (dead.teamComponent && dead.teamComponent.teamIndex == TeamIndex.Player) return;
+            SayAll(bossKill);
+        }
+
+        private static void SayAll(Line line)
+        {
             foreach (CharacterBody b in CharacterBody.readOnlyInstancesList)
             {
-                if (b && b.GetComponent<ShadowVoice>()) Say(b, bossKill);
+                if (b && b.GetComponent<ShadowVoice>()) Say(b, line);
             }
+        }
+
+        // Item pickups: rare items always get a line, common ones only sometimes
+        private void OnItemAdded(ItemIndex index)
+        {
+            ItemDef def = ItemCatalog.GetItemDef(index);
+            if (!def || def.hidden) return;
+            switch (def.tier)
+            {
+                case ItemTier.Tier1:
+                case ItemTier.Tier2:
+                    Say(item); break;
+                case ItemTier.Tier3:
+                case ItemTier.Boss:
+                case ItemTier.Lunar:
+                case ItemTier.VoidTier1:
+                case ItemTier.VoidTier2:
+                case ItemTier.VoidTier3:
+                case ItemTier.VoidBoss:
+                    Say(itemRare); break;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (this.watchedInventory) this.watchedInventory.onItemAddedClient -= OnItemAdded;
         }
 
         public static void Say(CharacterBody b, Line line)
@@ -133,6 +177,13 @@ namespace ShadowTheHedgehog.Components
         {
             if (!this.body || !this.body.healthComponent) return;
             HealthComponent hc = this.body.healthComponent;
+
+            if (this.body.inventory && this.body.inventory != this.watchedInventory)
+            {
+                if (this.watchedInventory) this.watchedInventory.onItemAddedClient -= OnItemAdded;
+                this.watchedInventory = this.body.inventory;
+                this.watchedInventory.onItemAddedClient += OnItemAdded;
+            }
 
             if (this.spawnDelay > 0f)
             {

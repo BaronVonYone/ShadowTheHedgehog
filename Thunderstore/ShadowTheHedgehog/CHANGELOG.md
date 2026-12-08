@@ -1,3 +1,7 @@
+## 1.4.8
+- More voice lines (33 clips): Chaos Blast, item pickups (always for red / yellow / lunar / void items, sometimes for white / green), teleporter start and finish, and victory.
+- More variety for Doom Mode, Ultimate Life Form, boss kills and low health.
+
 ## 1.4.7
 - Shadow now has his own voice lines from Sonic X Shadow Generations, built into the mod (no extra download).
 - 23 clips: character select, stage start, homing attack / Chaos Snap, Chaos Spear, Chaos Control, Doom Mode, Ultimate Life Form, getting hurt, low health, boss kills, level up and death. Lines with several clips pick one at random.
