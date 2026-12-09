@@ -75,7 +75,7 @@ namespace ShadowTheHedgehog
         public const string MODUID = "com.BaronVonYone.ShadowTheHedgehog";
         public const string MODNAME = "ShadowTheHedgehog";
         public const string originalSonicGUID = "com.ds_gaming.SonicTheHedgehog"; // the original Sonic mod, which can be installed alongside
-        public const string MODVERSION = "1.8.3";
+        public const string MODVERSION = "1.8.4";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "BARONVONYONE";
@@ -170,6 +170,7 @@ namespace ShadowTheHedgehog
             Modules.DoomPowers.Init(); // Doom Spear marks / bursts / healing
             Components.ShadowVoice.Init(); // voice lines (ShadowSoundbank.sound, if installed)
             Modules.SkillList.Hook(); // character select: Ultimate Life Form [X] section
+            On.RoR2.FootstepHandler.Footstep_string_GameObject += QuietFootstepsWhileSprinting;
             GlobalEventManager.onCharacterDeathGlobal += ChaosEnergyOnKill;
 
             // Shadow only: no Sonic skin unlocks. The Chaos Emerald Super form is Super Shadow (Modules/SuperShadow.cs).
@@ -180,6 +181,14 @@ namespace ShadowTheHedgehog
             {
                 RoR2Application.onLoad += LookingGlassSetup;
             }
+        }
+
+        // Sprinting Shadow skates on his jet shoes (ShadowAnimator plays the skate sounds), so the normal
+        // running footsteps are skipped then. Walking keeps them.
+        private static void QuietFootstepsWhileSprinting(On.RoR2.FootstepHandler.orig_Footstep_string_GameObject orig, FootstepHandler self, string childName, GameObject footstepEffect)
+        {
+            if (self && self.body && self.body.isSprinting && self.body.GetComponent<ShadowPowerController>()) return;
+            orig(self, childName, footstepEffect);
         }
 
         private static void SonicLoadingScreenSprite()

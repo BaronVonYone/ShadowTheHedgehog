@@ -1,3 +1,6 @@
+## 1.8.4
+- No normal running footsteps while sprinting, only Shadow's jet-shoe skate sounds. Walking keeps the footsteps.
+
 ## 1.8.3
 - Chaos Spear: level 2 now uses 2 charges (level 1 uses 1, level 3 uses 3). Still 1 for every level with the rings off.
 
