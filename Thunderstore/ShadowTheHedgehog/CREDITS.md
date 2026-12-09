@@ -27,8 +27,8 @@ If you made something used here and you're not happy about it, just message me a
 
 ## Icons
 
-- AI-generated for this mod (Google Gemini image generation): Chaos Energy, Chaos Snap, Chaos Spear, Doom Spear, Chaos Boost,
-  Chaos Control, Chaos Blast, Doom Mode and Ultimate Life Form icons, Shadow's portrait and the mod icon.
+- Made for this mod with the help of AI (Google Gemini image generation): Chaos Energy, Chaos Snap, Chaos Spear, Doom Spear,
+  Chaos Boost, Chaos Control, Chaos Blast, Doom Mode and Ultimate Life Form icons, Shadow's portrait and the mod icon.
 - All based on Sonic / Shadow imagery; Shadow the Hedgehog © SEGA.
 
 ## Shadow's model, animations and sound effects
@@ -60,9 +60,9 @@ All of these © SEGA / Sonic Team.
 - **ShadowTheHedgehog** by **CAG774**: the Shadow survivor itself, Chaos Snap homing, Chaos Control momentum
   and the multi-hit Chaos Blast.
 - **SasukeMangekyouMod** by **Zerneas**: the gauge on its own key shown as an extra skill icon, the character select
-  skill list with a transformation section and its upgraded skills under it, the extra loadout row, frequent voice lines
+  skill list with a transformation section and its upgraded skills under it, frequent voice lines
   and the skill text style. No code was copied; the ideas were rebuilt for Shadow.
-- *Sonic X Shadow Generations*: Doom Powers (Doom Spears, Doom Blast tentacles) and the green Chaos Control time slow.
+- *Sonic X Shadow Generations*: Doom Powers (Doom Spears) and the green Chaos Control time slow.
 - The *Sonic the Hedgehog* movies: Super Shadow's look.
 
 ## Changes from the original Sonic mod (Apache 2.0, section 4b)

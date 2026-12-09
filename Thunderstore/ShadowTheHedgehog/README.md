@@ -37,7 +37,7 @@ If you made something used here and you're not happy about it, just message me a
 ## Credits
 
 - Code base: the Sonic the Hedgehog mod by **DS-GAMING-SE (ds_gaming)**, Apache 2.0. **HedgehogUtils** by ds_gaming.
-- Skill icons, portrait and mod icon: AI-generated for this mod.
+- Skill icons, portrait and mod icon: made for this mod with the help of AI.
 - Shadow model, animations and sound effects: the ShadowTheHedgehog mod by **CAG774**, Apache 2.0
   (model by Apoc Hedgie / Random Talking Bush via The Models Resource; animations imported with AdelQ's tools).
 - Voice lines: *Sonic X Shadow Generations* (Sonic Team / SEGA), plus a few from **ShadowVoiceMod** by **Dannyduartemgs**.
