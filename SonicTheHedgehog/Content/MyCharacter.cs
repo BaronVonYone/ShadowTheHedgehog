@@ -860,7 +860,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
                 skillName = prefix + "_SONIC_THE_HEDGEHOG_BODY_SPECIAL_CHAOS_POWER_NAME",
                 skillNameToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SPECIAL_CHAOS_POWER_NAME",
                 skillDescriptionToken = prefix + "_SONIC_THE_HEDGEHOG_BODY_SPECIAL_CHAOS_POWER_DESCRIPTION",
-                skillIcon = ShadowModel.IconOr("icoChaosControl", "texGrandSlamIcon"),
+                skillIcon = ShadowModel.IconOr("icoDoomMode", "texGrandSlamIcon"),   // Doom eye (tap = Doom Mode)
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.ChaosPower)),
                 activationStateMachineName = "Body",
                 baseMaxStock = 1,

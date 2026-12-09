@@ -16,6 +16,7 @@ namespace ShadowTheHedgehog.SkillStates
         // ---- Values you can tune ----
         public static int[] spearsPerLevel = { 5, 9, 15 };
         public static float[] damagePerSpear = { 2.0f, 1.5f, 1.25f }; // 200% / 150% / 125% damage each
+        public static float doomSpearDamageMultiplier = 1.25f;        // Doom Spears (Doom Mode / Ultimate Life Form) hit 25% harder
         public static float armorShredPerHit = 3f;           // Lv3: each spear hit removes 3 armor (stacks)
         public static float armorShredDuration = 8f;
         public static int armorShredMaxStacks = 30;
@@ -202,7 +203,7 @@ namespace ShadowTheHedgehog.SkillStates
                 rotation = Util.QuaternionSafeLookRotation(direction),
                 owner = base.gameObject,
                 target = targetObject, // locks the spear onto this enemy
-                damage = damagePerSpear[this.level - 1] * this.damageStat,
+                damage = damagePerSpear[this.level - 1] * this.damageStat * (this.doom ? doomSpearDamageMultiplier : 1f),
                 damageTypeOverride = SpearDamageType(this.level == spearsPerLevel.Length, this.doom),
                 force = force,
                 crit = base.RollCrit(),

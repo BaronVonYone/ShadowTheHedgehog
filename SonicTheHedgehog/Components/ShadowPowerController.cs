@@ -285,7 +285,7 @@ namespace ShadowTheHedgehog.Components
         // The local player's HUD shows the Doom icons for Chaos Spear and Chaos Power while Doom Mode / Ultimate Life Form is on
         // While Chaos Power is held, its icon shows what letting go does: Doom Mode -> Chaos Control -> Chaos Blast
         private static int iconState = -1;
-        private static Sprite spearIcon, doomSpearIcon, powerIcon, doomPowerIcon, blastIcon;
+        private static Sprite spearIcon, doomSpearIcon, powerIcon, controlIcon, blastIcon;
         private void UpdateDoomIcons()
         {
             if (!this.body || !this.body.hasEffectiveAuthority) return;
@@ -305,15 +305,13 @@ namespace ShadowTheHedgehog.Components
             SkillDef power = Modules.Survivors.ShadowTheHedgehogCharacter.chaosPowerSkillDef;
             if (!spear || !power) return;
             if (!spearIcon) { spearIcon = spear.icon; powerIcon = power.icon; }
-            if (!doomSpearIcon) { doomSpearIcon = ShadowModel.Icon("icoDoomSpear"); doomPowerIcon = ShadowModel.Icon("icoDoomMode"); blastIcon = ShadowModel.Icon("icoChaosBlast"); }
+            if (!doomSpearIcon) { doomSpearIcon = ShadowModel.Icon("icoDoomSpear"); controlIcon = ShadowModel.Icon("icoChaosControl"); blastIcon = ShadowModel.Icon("icoChaosBlast"); }
             spear.icon = doom && doomSpearIcon ? doomSpearIcon : spearIcon;
-            Sprite doomOrPower = doom && doomPowerIcon ? doomPowerIcon : powerIcon;
             switch (stage)
             {
-                case 0: power.icon = doomPowerIcon ? doomPowerIcon : powerIcon; break;   // release now: Doom Mode
-                case 1: power.icon = powerIcon; break;                                    // Chaos Control
+                case 1: power.icon = controlIcon ? controlIcon : powerIcon; break;        // Chaos Control
                 case 2: power.icon = blastIcon ? blastIcon : powerIcon; break;            // Chaos Blast
-                default: power.icon = doomOrPower; break;                                 // not holding
+                default: power.icon = powerIcon; break;                                   // Doom eye: tap = Doom Mode
             }
             iconState = wanted;
         }

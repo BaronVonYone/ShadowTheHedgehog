@@ -72,7 +72,7 @@ namespace ShadowTheHedgehog
         public const string MODUID = "com.BaronVonYone.ShadowTheHedgehog";
         public const string MODNAME = "ShadowTheHedgehog";
         public const string originalSonicGUID = "com.ds_gaming.SonicTheHedgehog"; // the original Sonic mod, which can be installed alongside
-        public const string MODVERSION = "1.5.5";
+        public const string MODVERSION = "1.6.0";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "BARONVONYONE";
@@ -165,6 +165,7 @@ namespace ShadowTheHedgehog
             SkillStates.ChaosSpear.armorShredDamageType = DamageAPI.ReserveDamageType();
             Modules.DoomPowers.Init(); // Doom Spear marks / bursts / healing
             Components.ShadowVoice.Init(); // voice lines (ShadowSoundbank.sound, if installed)
+            Modules.SkillList.Hook(); // character select: Ultimate Life Form [X] section
             GlobalEventManager.onCharacterDeathGlobal += ChaosEnergyOnKill;
 
             On.RoR2.UserProfile.OnLogin += ConfigUnlocks;

@@ -13,10 +13,10 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 - **Secondary – Chaos Spear:** charge up to 3 levels of spears; attack speed fires more of them.
 - **Utility – Chaos Boost / Chaos Control:** fast boost; in the air, Chaos Control zips you forward and keeps your momentum.
 - **Special – Chaos Power:**
-  - **Tap – Doom Mode:** buffs that grow with your level and items, lifesteal, Doom Spears that mark, burst and heal.
+  - **Tap – Doom Mode:** buffs that grow with your level and items, lifesteal, Doom Spears that hit 25% harder, mark, burst and heal.
   - **Hold – Chaos Control:** time slows down around you, turning the world green.
   - **Hold longer – Chaos Blast:** a huge blast that grows with your level; in Doom Mode it becomes a Doom Blast that pulls enemies in.
-- **Ultimate Life Form (X by default):** take off your inhibitor rings once the gauge is full for an even stronger form.
+- **Ultimate Life Form (X by default):** from 25% of the gauge, take off your inhibitor rings: every Doom power 50% stronger, faster Chaos Spear and Chaos Power. The character select screen lists it with the upgraded skills under it.
 
 Shadow also has voice lines from *Sonic X Shadow Generations* (can be turned off in the options).
 

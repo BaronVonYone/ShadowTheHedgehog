@@ -1,3 +1,10 @@
+## 1.6.0
+- Character select now lists an **Ultimate Life Form [X]** section under the main skills (like the Sasuke mod), with Doom Spear, Chaos Control and Chaos Blast as their own entries.
+- New Ultimate Life Form icon (the inhibitor rings).
+- Chaos Power's icon is now the Doom eye; while held it still switches to Chaos Control and Chaos Blast.
+- Shorter, cleaner skill descriptions; the Doom details moved to the new entries.
+- Doom Spears hit 25% harder.
+
 ## 1.5.5
 - While holding Chaos Power, its icon shows what releasing does: Doom Mode, then Chaos Control, then Chaos Blast.
 

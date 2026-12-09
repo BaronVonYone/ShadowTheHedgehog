@@ -76,7 +76,7 @@ namespace ShadowTheHedgehog.Modules
             LanguageAPI.Add(prefix + "PRIMARY_MELEE_NAME", Purple("Chaos Snap"));
             string meleeDescription =
                 $". Fast melee combo. Aim at a distant enemy to <style=cIsUtility>teleport behind it</style> and strike for <style=cIsDamage>{100f * StaticValues.homingAttackDamageCoefficient}%</style>, <style=cIsUtility>invincible</style> during the strike. <style=cIsDamage>Attack speed</style> adds extra slashes." +
-                "\n" + Red("Doom Mode: the teleport is instant.");
+                "";
             LanguageAPI.Add(prefix + "PRIMARY_MELEE_DESCRIPTION", "<style=cIsUtility>Launching</style>"+meleeDescription);
 
             #endregion
@@ -94,8 +94,7 @@ namespace ShadowTheHedgehog.Modules
 
             LanguageAPI.Add(prefix + "SECONDARY_CHAOS_SPEAR_NAME", Purple("Chaos Spear"));
             LanguageAPI.Add(prefix + "SECONDARY_CHAOS_SPEAR_DESCRIPTION",
-                "<style=cIsDamage>Stunning</style>. Hold to charge up to <style=cIsUtility>3 levels</style>, release to throw <style=cIsUtility>homing</style> spears at every enemy in front of you. Level 3 <style=cIsDamage>shreds armor</style> and uses all 3 charges. <style=cIsDamage>Attack speed</style> adds more spears." +
-                "\n" + Red("Doom Mode: Doom Spears. Hits mark enemies and heal you; 10 marks burst for a chunk of their max health."));
+                "<style=cIsDamage>Stunning</style>. Hold to charge up to <style=cIsUtility>3 levels</style>, release to throw <style=cIsUtility>homing</style> spears at every enemy in front of you. Level 3 <style=cIsDamage>shreds armor</style> and uses all 3 charges. <style=cIsDamage>Attack speed</style> adds more spears.");
             LanguageAPI.Add(prefix + "SECONDARY_SONIC_BOOM_NAME", "Sonic Boom");
             LanguageAPI.Add(prefix + "SECONDARY_SONIC_BOOM_DESCRIPTION",
                 $"Fire shockwaves dealing <style=cIsDamage>{Modules.StaticValues.sonicBoomCount}x{100f * StaticValues.sonicBoomDamageCoefficient}% damage</style> and reducing <style=cIsDamage>armor</style> by <style=cIsDamage>{Modules.StaticValues.sonicBoomCount}x{StaticValues.sonicBoomDebuffArmorReduction}</style>.");
@@ -153,8 +152,7 @@ namespace ShadowTheHedgehog.Modules
 
             LanguageAPI.Add(prefix + "UTILITY_BOOST_NAME", Purple("Chaos Boost"));
             string boostDescription =
-                "Spend boost meter to <style=cIsUtility>run faster</style>; more speed means a bigger meter. In the air: <style=cIsUtility>Chaos Control</style>, teleport ahead <style=cIsUtility>invincible</style> and keep your momentum." +
-                "\n" + Red("Doom Mode: twice as many teleports.");
+                "Spend boost meter to <style=cIsUtility>run faster</style>; more speed means a bigger meter. In the air: <style=cIsUtility>Chaos Control</style>, teleport ahead <style=cIsUtility>invincible</style> and keep your momentum.";
             LanguageAPI.Add(prefix + "UTILITY_BOOST_DESCRIPTION", boostDescription);
 
             #endregion
@@ -193,11 +191,29 @@ namespace ShadowTheHedgehog.Modules
                 "Dealing damage fills the <style=cIsDamage>Limiter Gauge</style> for the <style=cIsDamage>Ultimate Life Form</style> [X].");
             LanguageAPI.Add(prefix + "SPECIAL_CHAOS_POWER_NAME", Purple("Chaos Power"));
             LanguageAPI.Add(prefix + "SPECIAL_CHAOS_POWER_DESCRIPTION",
-                "Hold to choose, taking <style=cIsUtility>less damage</style> while you do." +
-                "\n<style=cIsUtility>Tap</style>: " + Red("Doom Mode") + ". Buffs and lifesteal that <style=cIsDamage>grow with your level and items</style>." +
-                $"\n<style=cIsUtility>Hold {SkillStates.ChaosPower.chaosControlHoldTime}s</style>: <style=cIsUtility>Chaos Control</style>. Slow time for {SkillStates.ChaosPower.chaosControlDuration}s." +
-                $"\n<style=cIsUtility>Hold {SkillStates.ChaosPower.chaosBlastHoldTime}s</style>: <style=cIsDamage>Chaos Blast</style>. A huge explosion fed by your boost meter, bigger every level." +
-                "\n" + Red("Doom Mode: Doom Blast. Tentacles drag enemies in."));
+                $"<style=cIsUtility>Tap</style>: " + Red("Doom Mode") + $" for {SkillStates.ChaosPower.chaosModeDuration:0}s (+{SkillStates.ChaosPower.chaosModeDurationPerLevel}s per level). <style=cIsDamage>Damage, attack speed, speed, armor, regen and lifesteal</style> that grow with your level and items. " +
+                "Chaos Spear becomes " + Red("Doom Spear") + ", Chaos Snap teleports <style=cIsUtility>instantly</style> and Chaos Boost gets <style=cIsUtility>twice the teleports</style>. " +
+                $"<style=cIsUtility>Hold</style> for <style=cIsUtility>Chaos Control</style> ({SkillStates.ChaosPower.chaosControlHoldTime:0}s) or <style=cIsDamage>Chaos Blast</style> ({SkillStates.ChaosPower.chaosBlastHoldTime:0}s), taking <style=cIsUtility>less damage</style> while you hold.");
+
+            // Character select: the Ultimate Life Form section under the main skills (Modules/SkillList.cs)
+            LanguageAPI.Add(prefix + "LIST_ULTIMATE_NAME", Red("Ultimate Life Form"));
+            LanguageAPI.Add(prefix + "LIST_ULTIMATE_DESCRIPTION",
+                $"From <style=cIsDamage>{Components.ShadowPowerController.minGaugeToActivate}%</style> of the Limiter Gauge, which fills as you deal damage. Take your inhibitor rings off: " +
+                $"all of Doom Mode's powers, <style=cIsDamage>{(Components.ShadowPowerController.ultimateMultiplier - 1f) * 100f:0}% stronger</style>. Kills refill the gauge, Chaos Spear charges <style=cIsUtility>twice as fast</style> and <style=cIsUtility>pierces</style>, and Chaos Power charges in half the time. " +
+                $"The gauge drains, <style=cIsUtility>slower every level</style>. Run it dry and you're <style=cIsHealth>exhausted for {Components.ShadowPowerController.exhaustedDuration:0}s</style>.");
+            LanguageAPI.Add(prefix + "LIST_DOOM_SPEAR_NAME", Red("Doom Spear"));
+            LanguageAPI.Add(prefix + "LIST_DOOM_SPEAR_DESCRIPTION",
+                $"Chaos Spear in Doom Mode. Spears hit <style=cIsDamage>{(SkillStates.ChaosSpear.doomSpearDamageMultiplier - 1f) * 100f:0}% harder</style> and every hit adds a <style=cIsDamage>Doom mark</style> and <style=cIsHealing>heals you</style>. " +
+                $"At <style=cIsDamage>{DoomPowers.marksToBurst} marks</style> the enemy bursts for <style=cIsDamage>{DoomPowers.burstMaxHealthFraction * 100f:0}% of its max health</style> (bosses {DoomPowers.burstBossMaxHealthFraction * 100f:0}%). A marked enemy that dies <style=cIsDamage>spreads its marks</style>.");
+            LanguageAPI.Add(prefix + "LIST_CHAOS_CONTROL_NAME", "<color=#5AFF7A>Chaos Control</color>");
+            LanguageAPI.Add(prefix + "LIST_CHAOS_CONTROL_DESCRIPTION",
+                $"Hold Chaos Power for <style=cIsUtility>{SkillStates.ChaosPower.chaosControlHoldTime:0}s</style> ({SkillStates.ChaosPower.limiterControlHoldTime}s with limiters off). <style=cIsUtility>Time slows</style> for {SkillStates.ChaosPower.chaosControlDuration:0}s: " +
+                $"enemies within {SkillStates.ChaosPower.chaosControlRange:0}m slow down step by step, up to <style=cIsUtility>{SkillStates.ChaosPower.slowStageAmounts[SkillStates.ChaosPower.slowStageAmounts.Length - 1] * 100f:0}%</style>, and projectiles in the air crawl at {SkillStates.ChaosPower.projectileSlowMultiplier * 100f:0}% speed.");
+            LanguageAPI.Add(prefix + "LIST_CHAOS_BLAST_NAME", Red("Chaos Blast"));
+            LanguageAPI.Add(prefix + "LIST_CHAOS_BLAST_DESCRIPTION",
+                $"Hold Chaos Power for <style=cIsUtility>{SkillStates.ChaosPower.chaosBlastHoldTime:0}s</style> ({SkillStates.ChaosPower.limiterBlastHoldTime}s with limiters off). A <style=cIsDamage>huge explosion</style> of {SkillStates.ChaosPower.blastRadius:0}m that grows every level: " +
+                $"<style=cIsDamage>{SkillStates.ChaosBlastDetonate.tickMinDamage * 100f:0}-{SkillStates.ChaosBlastDetonate.tickMaxDamage * 100f:0}%</style> bursts for {SkillStates.ChaosBlastDetonate.tickPhaseDuration:0}s, then a final <style=cIsDamage>{SkillStates.ChaosPower.blastMinDamage * 100f:0}-{SkillStates.ChaosPower.blastMaxDamage * 100f:0}%</style>; the fuller your boost meter, the harder it hits. " +
+                Red("Doom Blast") + $": tentacles <style=cIsUtility>drag enemies in</style> and every hit adds Doom marks. Ultimate Life Form: <style=cIsDamage>{(SkillStates.ChaosPower.doomRadiusMultiplier - 1f) * 100f:0}% bigger</style>.");
             LanguageAPI.Add(prefix + "SPECIAL_GRAND_SLAM_NAME", "Grand Slam");
             string grandSlamDescription =
                 $"<style=cIsUtility>Homing</style>. Dash forward into an enemy to attack with <style=cIsDamage>{100f * StaticValues.grandSlamSpinDamageCoefficient}% damage</style> repeatedly before unleashing a powerful attack from above dealing <style=cIsDamage>{100f * StaticValues.grandSlamFinalDamageCoefficient}% damage</style>";
