@@ -1,3 +1,6 @@
+## 1.7.9
+- Shorter character select descriptions so the text no longer runs into the next skill. Full details are on the mod page under "Skills in depth".
+
 ## 1.7.8
 - New page text with a short skill list and a "Skills in depth" section.
 - Super Shadow description no longer compares him to other Super forms.
