@@ -72,7 +72,7 @@ namespace ShadowTheHedgehog
         public const string MODUID = "com.BaronVonYone.ShadowTheHedgehog";
         public const string MODNAME = "ShadowTheHedgehog";
         public const string originalSonicGUID = "com.ds_gaming.SonicTheHedgehog"; // the original Sonic mod, which can be installed alongside
-        public const string MODVERSION = "1.6.1";
+        public const string MODVERSION = "1.6.2";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "BARONVONYONE";
@@ -168,7 +168,8 @@ namespace ShadowTheHedgehog
             Modules.SkillList.Hook(); // character select: Ultimate Life Form [X] section
             GlobalEventManager.onCharacterDeathGlobal += ChaosEnergyOnKill;
 
-            On.RoR2.UserProfile.OnLogin += ConfigUnlocks;
+            // Shadow only: no Sonic skin unlocks, and Shadow can never turn into Super Sonic (Chaos Emerald artifact)
+            BlockSuperForm();
 
             HedgehogUtils.Launch.LaunchManager.onLaunchServer += RemoveCyloopWhenLaunched;
 
@@ -216,32 +217,7 @@ namespace ShadowTheHedgehog
             ModSettingsManager.AddOption(new KeyBindOption(Modules.Config.LimiterReleaseKey()));
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.VoiceLines()));
             
-            ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockParry()));
-            Modules.Config.ForceUnlockParry().SettingChanged += ShadowTheHedgehogCharacter.UnlockParryConfig;
-
-            ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockMastery()));
-            Modules.Config.ForceUnlockMastery().SettingChanged += ShadowTheHedgehogCharacter.UnlockMasteryConfig;
-
-            ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockGrandMastery()));
-            Modules.Config.ForceUnlockGrandMastery().SettingChanged += ShadowTheHedgehogCharacter.UnlockGrandMasteryConfig;
-
-            ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockMeridian()));
-            Modules.Config.ForceUnlockMeridian().SettingChanged += ShadowTheHedgehogCharacter.UnlockMeridianConfig;
-
-            ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockDecompile()));
-            Modules.Config.ForceUnlockDecompile().SettingChanged += ShadowTheHedgehogCharacter.UnlockDecompileConfig;
-
-            ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockPurge()));
-            Modules.Config.ForceUnlockPurge().SettingChanged += ShadowTheHedgehogCharacter.UnlockPurgeConfig;
-
-            ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockClearGameHexes()));
-            Modules.Config.ForceUnlockClearGameHexes().SettingChanged += ShadowTheHedgehogCharacter.UnlockClearGameHexesConfig;
-            ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockClearChampRush()));
-            Modules.Config.ForceUnlockClearChampRush().SettingChanged += ShadowTheHedgehogCharacter.UnlockClearChampRushConfig;
-            ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ForceUnlockClearUltima()));
-            Modules.Config.ForceUnlockClearUltima().SettingChanged += ShadowTheHedgehogCharacter.UnlockClearUltimaConfig;
-
-            ModSettingsManager.AddOption(new IntSliderOption(SonicMountainShrinesAchievement.sonicMountainShrinesConfig, new RiskOfOptions.OptionConfigs.IntSliderConfig() { min = 0, max = 4 }));
+            // (Sonic skin / skill unlock options removed: Shadow only)
 
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.EnableLogs()));
         }
@@ -419,6 +395,23 @@ namespace ShadowTheHedgehog
             orig(self, ref verticalVelocity, ref gravity, deltaTime);
         }
 
+
+        private static void BlockSuperForm()
+        {
+            HedgehogUtils.Forms.FormDef super = HedgehogUtils.Forms.SuperForm.SuperFormDef.superFormDef;
+            if (!super) return;
+            HedgehogUtils.Forms.AllowedBodyList list = super.allowedBodyList;
+            string[] shadow = { "ShadowTheHedgehogBody", "ShadowTheHedgehog" };
+            if (list.whitelist)
+            {
+                if (list.bodyNames != null) list.bodyNames = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Except(list.bodyNames, shadow));
+            }
+            else
+            {
+                list.bodyNames = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Union(list.bodyNames ?? new string[0], shadow));
+            }
+            super.allowedBodyList = list;
+        }
 
         private void ConfigUnlocks(On.RoR2.UserProfile.orig_OnLogin orig, UserProfile self)
         {

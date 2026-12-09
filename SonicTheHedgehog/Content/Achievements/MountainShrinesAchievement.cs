@@ -10,7 +10,8 @@ using UnityEngine;
 
 namespace ShadowTheHedgehog.Modules.Achievements
 {
-    [RegisterAchievement(identifier, unlockableIdentifier, null, 3)]
+    // Shadow only: Sonic skin achievement, not registered
+    // [RegisterAchievement(identifier, unlockableIdentifier, null, 3)]
     public class SonicMountainShrinesAchievement : BaseAchievement
     {
         public const string identifier = ShadowTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "MOUNTAINSHRINESACHIEVEMENT";

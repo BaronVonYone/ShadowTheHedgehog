@@ -1,3 +1,8 @@
+## 1.6.2
+- Shadow only, nothing from Sonic triggers any more:
+  - Sonic's achievements (which unlocked Sonic skins) are off, and so are their unlock options in the settings.
+  - Shadow can't turn into Super Sonic with the Chaos Emerald artifact (no Super Sonic model or skills).
+
 ## 1.6.1
 - Shadow only: removed Sonic's leftover skills (Sonic Boom, Parry, Grand Slam, Cyloop) and the Metal skin.
 - Loadout: new **Limiter** row showing the Ultimate Life Form.

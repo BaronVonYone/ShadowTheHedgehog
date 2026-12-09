@@ -8,7 +8,8 @@ using ShadowTheHedgehog.Modules.Survivors;
 
 namespace ShadowTheHedgehog.Modules.Achievements
 {
-    [RegisterAchievement(identifier, unlockableIdentifier, null, 5U, typeof(KillSolusHeartServerAchievement))]
+    // Shadow only: Sonic skin achievement, not registered
+    // [RegisterAchievement(identifier, unlockableIdentifier, null, 5U, typeof(KillSolusHeartServerAchievement))]
     public class SonicPurgeAchievement : BasePerSurvivorPurgeAchievement
     {
         public const string identifier = ShadowTheHedgehogCharacter.SONIC_THE_HEDGEHOG_PREFIX + "PURGEACHIEVEMENT";

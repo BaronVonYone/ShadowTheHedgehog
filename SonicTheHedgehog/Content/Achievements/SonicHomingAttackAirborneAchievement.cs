@@ -8,7 +8,8 @@ using UnityEngine;
 namespace ShadowTheHedgehog.Modules.Achievements
 {
     // I have no god damn clue what SonicSkills.Parry is or what a reward identifier is I just ignore it and hope it works
-    [RegisterAchievement(identifier, unlockableIdentifier, null, 3)]
+    // Shadow only: Sonic skin achievement, not registered
+    // [RegisterAchievement(identifier, unlockableIdentifier, null, 3)]
     public class SonicHomingAttackAirborneAchievement : BaseAchievement
     {
         public const string identifier = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE";

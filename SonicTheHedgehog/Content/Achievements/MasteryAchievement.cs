@@ -4,7 +4,8 @@ using RoR2.Achievements;
 namespace ShadowTheHedgehog.Modules.Achievements
 {
     //automatically creates language tokens "ACHIEVMENT_{identifier.ToUpper()}_NAME" and "ACHIEVMENT_{identifier.ToUpper()}_DESCRIPTION" 
-    [RegisterAchievement(identifier, unlockableIdentifier, null, 10)]
+    // Shadow only: Sonic skin achievement, not registered
+    // [RegisterAchievement(identifier, unlockableIdentifier, null, 10)]
     public class SonicMasteryAchievement : BaseMasteryUnlockable
     {
         public const string identifier = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICMASTERYUNLOCKABLE";

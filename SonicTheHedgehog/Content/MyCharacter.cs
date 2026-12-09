@@ -580,7 +580,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
             bodyPrefab.AddComponent<Components.HomingTracker>();
             bodyPrefab.AddComponent<HedgehogUtils.Miscellaneous.StayOnGround>();
             //bodyPrefab.AddComponent<ParryController>();
-            bodyPrefab.AddComponent<SuperSkillReplacer>();
+            // (SuperSkillReplacer removed: no Super Sonic skills on Shadow)
             bodyPrefab.AddComponent<HedgehogUtils.Miscellaneous.MomentumPassive>();
             bodyPrefab.AddComponent<UniqueSkinEffect>();
             bodyPrefab.AddComponent<ShadowPowerController>();
@@ -1177,7 +1177,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
                 rendererInfo = defaultSkinSuperRenderer,
                 mesh = defaultSkinSuperMeshes
             };
-            Forms.AddSkinForForm(defaultSkin, defaultSkinSuper, ref SuperFormDef.superFormDef);
+            // Forms.AddSkinForForm(defaultSkin, defaultSkinSuper, ref SuperFormDef.superFormDef);
             #endregion
 
             #endregion
@@ -1215,7 +1215,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
                 rendererInfo = anointedSkinSuperRenderer,
                 mesh = new Mesh[] { Assets.superSonicMesh }
             };
-            Forms.AddSkinForForm(anointedSkin, anointedSkinSuper, ref SuperFormDef.superFormDef);
+            // Forms.AddSkinForForm(anointedSkin, anointedSkinSuper, ref SuperFormDef.superFormDef);
             return anointedSkin;
         }
     }
