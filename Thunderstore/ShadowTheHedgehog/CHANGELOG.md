@@ -5,6 +5,7 @@
 - Chaos Spear no longer leaves a sound hanging after the spears are gone (shorter hit sound, no flight hum).
 - Ultimate Life Form cooldown is shown on the X icon: red pulsing border and the seconds left.
 - After the Ultimate Life Form ends, Shadow is tired for 5s: no Chaos Spear or Chaos Power, and air Chaos Control becomes a short air dash (40% distance, no invincibility, costs half the boost bar).
+- Air Chaos Control no longer stuns nearby enemies (it could stun-lock a single enemy).
 
 ## 1.8.7
 - Chaos Control: enemy projectiles fired during the time slow are slowed too (before, they flew at full speed).

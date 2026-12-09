@@ -22,8 +22,6 @@ namespace ShadowTheHedgehog.SkillStates
         public static float lastTeleportMinFraction = 0.5f;  // a last teleport needs at least half a cost left; it empties the meter
         public static float distance = 25f;                  // grows with your move speed (speed items)
         public static float duration = 0.2f;                 // time spent zipping (invincible the whole time)
-        public static float freezeRadius = 10f;
-        public static float freezeDuration = 2f;
         public static float hangVelocity = 4f;               // small upward push at the end so chains don't drop you
         public static bool keepMomentum = true;        // true: you keep flying forward after the zip (free). false: stop after the zip
         public static float exitSpeedMultiplier = 1.7f; // forward speed right after the zip, times your move speed (boost is +70%)
@@ -116,11 +114,7 @@ namespace ShadowTheHedgehog.SkillStates
                     float cost = Mathf.Min(Cost(base.characterBody), boostLogic.boostMeter);
                     if (cost > 0f) boostLogic.RemoveBoost(cost); // reaching 0 turns the meter red until it refills
                 }
-                if (!this.tired)
-                {
-                    base.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
-                    FreezeNearbyEnemies();
-                }
+                if (!this.tired) base.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
             }
         }
 
@@ -151,20 +145,6 @@ namespace ShadowTheHedgehog.SkillStates
                     base.characterMotor.velocity = Vector3.up * hangVelocity;
                     this.outer.SetNextStateToMain(); // press Left Alt again in the air to chain
                 }
-            }
-        }
-
-        private void FreezeNearbyEnemies()
-        {
-            TeamMask enemies = TeamMask.GetEnemyTeams(base.GetTeam());
-            foreach (Collider collider in Physics.OverlapSphere(base.characterBody.corePosition, freezeRadius, LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Collide))
-            {
-                HurtBox hurtBox = collider.GetComponent<HurtBox>();
-                if (!hurtBox || !hurtBox.healthComponent || !hurtBox.healthComponent.alive) continue;
-                CharacterBody body = hurtBox.healthComponent.body;
-                if (!body || !enemies.HasTeam(body.teamComponent.teamIndex)) continue;
-                SetStateOnHurt stateOnHurt = body.GetComponent<SetStateOnHurt>();
-                if (stateOnHurt && stateOnHurt.canBeStunned) stateOnHurt.SetStun(freezeDuration);
             }
         }
 
