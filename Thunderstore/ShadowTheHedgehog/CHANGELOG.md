@@ -1,3 +1,7 @@
+## 1.8.7
+- Chaos Control: enemy projectiles fired during the time slow are slowed too (before, they flew at full speed).
+- Slowed projectiles also last longer, so they don't fizzle out mid-air, and go back to normal speed when Chaos Control ends.
+
 ## 1.8.6
 - Ultimate Life Form cooldown now starts directly when you turn back with X, when Chaos Blast uses it up, and when the gauge runs dry.
 

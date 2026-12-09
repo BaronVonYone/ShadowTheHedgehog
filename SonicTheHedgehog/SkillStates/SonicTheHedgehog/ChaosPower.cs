@@ -203,6 +203,9 @@ namespace ShadowTheHedgehog.SkillStates
             ramp.enemies = enemies;
             ramp.projectiles = projectiles;
             ramp.golden = Modules.SuperShadow.IsSuper(base.characterBody);
+            ramp.center = center;
+            ramp.rangeSqr = rangeSqr;
+            ramp.team = myTeam;
         }
 
         public override void FixedUpdate()
@@ -480,13 +483,57 @@ namespace ShadowTheHedgehog.SkillStates
         public List<CharacterBody> enemies;
         public List<ProjectileController> projectiles;
         public bool golden;   // Super Shadow: golden Chaos Control
+        public Vector3 center;
+        public float rangeSqr;
+        public TeamIndex team;
         private float age;
         private int stage;
-        private float projectileSpeed = 1f;
+        private float speed = 1f;      // current projectile speed fraction (1 = normal)
+        private float scanTimer;
+
+        private class Slowed
+        {
+            public ProjectileSimple simple;
+            public ProjectileImpactExplosion impact;
+            public Rigidbody body;
+            public float originalSpeed;
+            public float appliedSpeed = 1f; // fraction last applied to a rigidbody without ProjectileSimple
+        }
+        private readonly Dictionary<ProjectileController, Slowed> slowed = new Dictionary<ProjectileController, Slowed>();
+
+        private void Start()
+        {
+            if (this.projectiles != null) foreach (ProjectileController p in this.projectiles) Track(p);
+        }
+
+        private void Track(ProjectileController projectile)
+        {
+            if (!projectile || this.slowed.ContainsKey(projectile)) return;
+            Slowed s = new Slowed
+            {
+                simple = projectile.GetComponent<ProjectileSimple>(),
+                impact = projectile.GetComponent<ProjectileImpactExplosion>(),
+                body = projectile.GetComponent<Rigidbody>(),
+            };
+            if (s.simple) s.originalSpeed = s.simple.desiredForwardSpeed;
+            this.slowed[projectile] = s;
+            Apply(s);
+        }
+
+        private void Apply(Slowed s)
+        {
+            if (s.simple) s.simple.desiredForwardSpeed = s.originalSpeed * this.speed;
+            else if (s.body && !s.body.isKinematic && s.appliedSpeed > 0f)
+            {
+                s.body.velocity *= this.speed / s.appliedSpeed;
+                s.appliedSpeed = this.speed;
+            }
+        }
 
         private void FixedUpdate()
         {
-            this.age += Time.fixedDeltaTime;
+            float dt = Time.fixedDeltaTime;
+            this.age += dt;
             while (this.stage < ChaosPower.slowStageTimes.Length && this.age >= ChaosPower.slowStageTimes[this.stage])
             {
                 float remaining = ChaosPower.chaosControlDuration - ChaosPower.slowStageTimes[this.stage];
@@ -501,24 +548,45 @@ namespace ShadowTheHedgehog.SkillStates
                         }
                     }
                 }
-                // Projectiles: bring their speed down to the same fraction
-                float target = 1f - ChaosPower.slowStageAmounts[this.stage];
-                float step = target / this.projectileSpeed;
-                this.projectileSpeed = target;
-                if (this.projectiles != null)
-                {
-                    foreach (ProjectileController projectile in this.projectiles)
-                    {
-                        if (!projectile) continue;
-                        ProjectileSimple simple = projectile.GetComponent<ProjectileSimple>();
-                        if (simple) simple.desiredForwardSpeed *= step;
-                        Rigidbody rb = projectile.GetComponent<Rigidbody>();
-                        if (rb) rb.velocity *= step;
-                    }
-                }
+                this.speed = Mathf.Max(0.05f, 1f - ChaosPower.slowStageAmounts[this.stage]);
+                foreach (Slowed s in this.slowed.Values) Apply(s);
                 this.stage++;
             }
-            if (this.stage >= ChaosPower.slowStageTimes.Length) Destroy(this);
+
+            if (this.age >= ChaosPower.chaosControlDuration)
+            {
+                // Time flows again: projectiles go back to normal speed
+                this.speed = 1f;
+                foreach (Slowed s in this.slowed.Values) Apply(s);
+                Destroy(this);
+                return;
+            }
+
+            // Projectiles fired during Chaos Control are caught too
+            this.scanTimer -= dt;
+            if (this.scanTimer <= 0f)
+            {
+                this.scanTimer = 0.1f;
+                foreach (ProjectileController projectile in InstanceTracker.GetInstancesList<ProjectileController>())
+                {
+                    if (!projectile || this.slowed.ContainsKey(projectile)) continue;
+                    if (projectile.teamFilter && projectile.teamFilter.teamIndex == this.team) continue;
+                    if ((projectile.transform.position - this.center).sqrMagnitude > this.rangeSqr) continue;
+                    Track(projectile);
+                }
+            }
+
+            // Slowed projectiles also live longer, so they still reach their target instead of fizzling out mid-air
+            float lost = dt * (1f - this.speed);
+            List<ProjectileController> gone = null;
+            foreach (KeyValuePair<ProjectileController, Slowed> pair in this.slowed)
+            {
+                if (!pair.Key) { (gone ?? (gone = new List<ProjectileController>())).Add(pair.Key); continue; }
+                if (lost <= 0f) continue;
+                if (pair.Value.simple) pair.Value.simple.stopwatch -= lost;
+                if (pair.Value.impact) pair.Value.impact.stopwatch -= lost;
+            }
+            if (gone != null) foreach (ProjectileController p in gone) this.slowed.Remove(p);
         }
     }
 }
