@@ -1,3 +1,7 @@
+## 1.7.4
+- RiskOfOptions is now installed with the mod, so the in-game settings menu (voice lines, rings key) is always there.
+- New mod icon.
+
 ## 1.7.3
 - New, shorter overview: teleporting and dodging, the Limiter Gauge, the inhibitor rings and Super Shadow.
 - With the rings off, hits now give back a little of the gauge (a quarter of the normal rate); kills still give more.

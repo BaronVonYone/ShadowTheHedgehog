@@ -1,6 +1,6 @@
 {
     "name": "ShadowTheHedgehog",
-    "version_number": "1.7.3",
+    "version_number": "1.7.4",
     "website_url": "https://github.com/BaronVonYone/ShadowTheHedgehog",
     "description": "Shadow the Hedgehog as a scaling survivor: Chaos Snap, Chaos Spear, Doom Mode, Chaos Control, Chaos Blast and the Ultimate Life Form. Voiced.",
     "dependencies": [
@@ -20,6 +20,7 @@
         "RiskofThunder-R2API_Items-1.0.4",
         "RiskofThunder-R2API_DamageType-1.1.4",
         "ds_gaming-HedgehogUtils-2.0.0",
-        "RiskofThunder-R2API_TempVisualEffect-1.0.3"
+        "RiskofThunder-R2API_TempVisualEffect-1.0.3",
+        "Rune580-Risk_Of_Options-2.8.5"
     ]
 }
