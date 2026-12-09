@@ -75,7 +75,7 @@ namespace ShadowTheHedgehog
         public const string MODUID = "com.BaronVonYone.ShadowTheHedgehog";
         public const string MODNAME = "ShadowTheHedgehog";
         public const string originalSonicGUID = "com.ds_gaming.SonicTheHedgehog"; // the original Sonic mod, which can be installed alongside
-        public const string MODVERSION = "1.8.0";
+        public const string MODVERSION = "1.8.1";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "BARONVONYONE";
@@ -166,6 +166,7 @@ namespace ShadowTheHedgehog
             GlobalEventManager.onServerDamageDealt += ChaosEnergyOnHit;
             LimiterGaugeHUD.Hook();
             SkillStates.ChaosSpear.armorShredDamageType = DamageAPI.ReserveDamageType();
+            ShadowPowerController.noGaugeDamageType = DamageAPI.ReserveDamageType(); // turn-back shockwave: gives no gauge
             Modules.DoomPowers.Init(); // Doom Spear marks / bursts / healing
             Components.ShadowVoice.Init(); // voice lines (ShadowSoundbank.sound, if installed)
             Modules.SkillList.Hook(); // character select: Ultimate Life Form [X] section
@@ -338,7 +339,7 @@ namespace ShadowTheHedgehog
                 if (lifesteal > 0f) report.attackerBody.healthComponent.Heal(report.damageDealt * lifesteal, default(ProcChainMask), true);
             }
             // Limiter gauge fills from damage dealt
-            if (shadow && report.attackerBody.damage > 0f)
+            if (shadow && report.attackerBody.damage > 0f && !DamageAPI.HasModdedDamageType(report.damageInfo, ShadowPowerController.noGaugeDamageType))
             {
                 shadow.AddGaugeFromDamage(report.damageDealt / report.attackerBody.damage);
             }

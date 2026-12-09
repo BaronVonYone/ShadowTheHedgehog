@@ -1,4 +1,4 @@
-using EntityStates;
+﻿using EntityStates;
 using RoR2;
 using ShadowTheHedgehog.Components;
 using ShadowTheHedgehog.Modules;
@@ -119,7 +119,7 @@ namespace ShadowTheHedgehog.SkillStates
 
             if (base.isAuthority)
             {
-                new BlastAttack
+                BlastAttack shockwave = new BlastAttack
                 {
                     attacker = base.gameObject,
                     inflictor = base.gameObject,
@@ -132,7 +132,9 @@ namespace ShadowTheHedgehog.SkillStates
                     procCoefficient = 1f,
                     crit = base.RollCrit(),
                     attackerFiltering = AttackerFiltering.NeverHitSelf,
-                }.Fire();
+                };
+                R2API.DamageAPI.AddModdedDamageType(shockwave, ShadowPowerController.noGaugeDamageType); // no gauge back, so it can't be spammed
+                shockwave.Fire();
 
                 GameObject effect = LegacyResourcesAPI.Load<GameObject>("Prefabs/Effects/OmniEffect/OmniExplosionVFX");
                 if (effect)

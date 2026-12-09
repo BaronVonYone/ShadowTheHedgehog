@@ -344,6 +344,9 @@ namespace ShadowTheHedgehog.Components
         // Server: true while Chaos Blast is going off, so its hits and kills give no gauge
         public bool blastLock;
 
+        // Hits with this damage type give no gauge (the shockwave when you turn back with X)
+        public static R2API.DamageAPI.ModdedDamageType noGaugeDamageType;
+
         // Server: Chaos Blast with the rings off uses up the Ultimate Life Form (no exhaustion, gauge emptied)
         public void EndUltimateByBlast()
         {

@@ -1,3 +1,6 @@
+## 1.8.1
+- The shockwave when you turn back from the Ultimate Life Form with X no longer refills the gauge, so it can't be spammed.
+
 ## 1.8.0
 - Chaos Control: darker, softer green screen tint and flash.
 - Chaos Blast with the inhibitor rings off now ends the Ultimate Life Form and empties the gauge. Chaos Blast hits and kills no longer refill the gauge.

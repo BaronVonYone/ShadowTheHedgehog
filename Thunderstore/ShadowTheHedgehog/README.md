@@ -45,6 +45,7 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 - Chaos Spear charges twice as fast and pierces. Chaos Control is ready in 1.25s and Chaos Blast in 2.5s. Doom Blast is 50% bigger.
 - The gauge drains, slower every level. Hits give a little back and kills refill it. Run it dry and you're exhausted for 6s.
 - Chaos Blast with the rings off uses up the Ultimate Life Form: it ends when the blast is over and the gauge is emptied. The blast itself gives no gauge back.
+- Press X again to turn back early with a shockwave that grows with the gauge you have left. The shockwave gives no gauge back.
 - The key can be changed in the options.
 
 **Super Shadow (Chaos Emerald artifact)**
