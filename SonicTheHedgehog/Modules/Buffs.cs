@@ -19,6 +19,8 @@ namespace ShadowTheHedgehog.Modules
         internal static BuffDef chaosChargeBuff;
         internal static BuffDef chaosControlBuff;
         internal static BuffDef chaosControlSlowDebuff;
+        internal static BuffDef superSpentDebuff;   // after Super Chaos Blast: slower, takes more damage, no Chaos skills
+        internal static BuffDef goldenTimeDebuff;   // golden Chaos Control (Super): takes more damage
         internal static BuffDef superBoostBuff;
         internal static BuffDef ballBuff;
         internal static BuffDef parryBuff;
@@ -59,6 +61,12 @@ namespace ShadowTheHedgehog.Modules
             chaosControlSlowDebuff = AddNewBuff("bdShadowChaosControlSlow",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Slow80").iconSprite,
                 new Color(0.4f, 1f, 0.5f), true, true);   // stacks = how far time has slowed
+            superSpentDebuff = AddNewBuff("bdShadowSuperSpent",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Slow50").iconSprite,
+                new Color(1f, 0.55f, 0.2f), false, true);
+            goldenTimeDebuff = AddNewBuff("bdShadowGoldenTime",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/DeathMark").iconSprite,
+                new Color(1f, 0.8f, 0.25f), false, true);
             boostBuff = AddNewBuff("bdShadowSonicBoost",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/CloakSpeed").iconSprite,
                 ShadowTheHedgehogCharacter.sonicColor2, 

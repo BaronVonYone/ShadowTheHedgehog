@@ -116,10 +116,13 @@ namespace ShadowTheHedgehog.Components
             AttachShadowAnimator();
         }
 
+        private bool spentLocked;
+
         private void Update()
         {
             UpdateVisuals();
             UpdateDoomIcons();
+            Modules.SuperShadow.UpdateLocks(this.body, ref this.spentLocked); // spent after Super Chaos Blast: no Chaos skills
             if (Modules.ShadowModel.mesh && this.body && this.body.modelLocator) Modules.ShadowModel.Enforce(this.body.modelLocator.modelTransform); // keep Shadow's mesh if anything puts Sonic's back
             if (!this.body || !this.body.hasEffectiveAuthority || !this.bodyStateMachine) return;
             if (!Config.LimiterReleaseKey().Value.IsDown()) return;

@@ -48,6 +48,7 @@ namespace ShadowTheHedgehog.SkillStates
         {
             if (!boostLogic || !motor || motor.isGrounded) return false;
             CharacterBody body = motor.body;
+            if (Modules.SuperShadow.IsSpent(body)) return false; // spent after Super Chaos Blast
             if (body && body.HasBuff(Buffs.limiterBuff)) return true;
             // Any meter left is enough; the last teleport takes the rest and locks the meter (red) at 0
             return boostLogic.boostAvailable && boostLogic.boostMeter >= Cost(body) * lastTeleportMinFraction;

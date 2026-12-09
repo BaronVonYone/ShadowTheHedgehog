@@ -880,7 +880,8 @@ namespace ShadowTheHedgehog.Modules.Survivors
             chaosPowerSkillDef = Modules.Skills.CreateSkillDef(chaosPower);
 
             // Chaos Power is the default special; Grand Slam and Cyloop stay as alternatives
-            Modules.Skills.AddSpecialSkills(bodyPrefab, chaosPowerSkillDef);   // Shadow only (Grand Slam / Cyloop left out)
+            Modules.Skills.AddSpecialSkills(bodyPrefab, chaosPowerSkillDef);
+            Modules.SuperShadow.CreateLockedSkills(chaosSpearSkillDef, chaosPowerSkillDef); // locked while spent after Super Chaos Blast   // Shadow only (Grand Slam / Cyloop left out)
 
             // Loadout: an "Inhibitor Rings" row showing the Ultimate Life Form (like the Sasuke mod's form row).
             // Hidden from the character select overview, which already lists it (Modules/SkillList.cs).
@@ -1170,14 +1171,22 @@ namespace ShadowTheHedgehog.Modules.Survivors
 
             #region Super Form
             CharacterModel.RendererInfo[] defaultSkinSuperRenderer = ArrayUtils.Clone(defaultRendererinfos);
-            defaultSkinSuperRenderer[0].defaultMaterial = Materials.CreateHopooMaterial("matSuperSonic").Specular(0.3f).SetEmission(1.2f).FresnelEmission(AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC1_VoidSurvivor.texRampVoidSurvivorCorrupted3_png)).WaitForCompletion(), Assets.mainAssetBundle.LoadAsset<Texture>("texSuperSonicFresnelMask"), 0.2f, 4f);
+            // Super Shadow, movie look: pale fur, crimson stripes and a dark red glow around the edges (instead of gold)
+            Texture2D superRedRamp = ChaosBlastEffects.MakeRampTexture(new Color[]
+            {
+                new Color(0f, 0f, 0f, 0f),
+                new Color(0.35f, 0.02f, 0.04f, 1f),
+                new Color(0.85f, 0.12f, 0.12f, 1f),
+                new Color(1f, 0.55f, 0.45f, 1f),
+            });
+            defaultSkinSuperRenderer[0].defaultMaterial = Materials.CreateHopooMaterial("matSuperSonic").Specular(0.3f).SetEmission(0.35f).FresnelEmission(superRedRamp, Assets.mainAssetBundle.LoadAsset<Texture>("texSuperSonicFresnelMask"), 0.6f, 3f);
             Mesh[] defaultSkinSuperMeshes = new Mesh[]{ Assets.superSonicMesh };
             RenderReplacements defaultSkinSuper = new RenderReplacements
             {
                 rendererInfo = defaultSkinSuperRenderer,
                 mesh = defaultSkinSuperMeshes
             };
-            // Forms.AddSkinForForm(defaultSkin, defaultSkinSuper, ref SuperFormDef.superFormDef);
+            Forms.AddSkinForForm(defaultSkin, defaultSkinSuper, ref SuperFormDef.superFormDef); // Super Shadow look
             #endregion
 
             #endregion

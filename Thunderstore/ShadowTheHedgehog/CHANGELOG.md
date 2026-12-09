@@ -1,3 +1,12 @@
+## 1.7.0
+- **Super Shadow** (Chaos Emerald artifact, 7 emeralds, G):
+  - Movie look: pale fur, crimson stripes, dark red glow.
+  - Stronger than Super Sonic: +50% damage, +30% attack speed, +30% speed, +20% crit, +5 regen on top of the Super form.
+  - Every melee hit throws 2 golden homing Chaos Spears (40% of the hit each, they trigger item effects).
+  - Golden Chaos Control: slowed enemies take +15% damage.
+  - Super Chaos Blast: 3s of warning while a huge zone grows (like the Wandering Vagrant's nova), then 8000% to everything in 180m with a red-gold screen flash. It ends the Super form; for 5s Shadow is 40% slower, takes 20% more damage and can't use Chaos Spear, Chaos Power or the air teleport.
+- Character select lists Super Shadow under the Ultimate Life Form section.
+
 ## 1.6.2
 - Shadow only, nothing from Sonic triggers any more:
   - Sonic's achievements (which unlocked Sonic skins) are off, and so are their unlock options in the settings.

@@ -37,6 +37,7 @@ namespace ShadowTheHedgehog.Modules
             Modules.Content.AddEntityState(typeof(LimiterEnd));
             Modules.Content.AddEntityState(typeof(ChaosPowerRelease));
             Modules.Content.AddEntityState(typeof(ChaosBlastDetonate));
+            Modules.Content.AddEntityState(typeof(SuperChaosBlast));
 
             Modules.Content.AddEntityState(typeof(SuperSonicBoom));
 

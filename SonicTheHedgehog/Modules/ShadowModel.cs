@@ -92,7 +92,7 @@ namespace ShadowTheHedgehog.Modules
                 if (!shadowMesh) return;
 
                 texture = LoadTexture("texShadow.jpg");
-                superTexture = LoadTexture("texSuperShadow.jpg");
+                superTexture = LoadTexture("texSuperShadowMovie.jpg"); // Super Shadow, movie look: pale fur, crimson stripes
 
                 originalMesh = renderer.sharedMesh;
                 mesh = shadowMesh;

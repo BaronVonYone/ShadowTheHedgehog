@@ -218,6 +218,7 @@ namespace ShadowTheHedgehog.SkillStates
                         if (onAuthorityHitEnemy != null) onAuthorityHitEnemy.Invoke(this, hurtBox);
                     }
                     this.OnHitEnemyAuthority();
+                    Modules.SuperShadow.FireSpears(base.characterBody, this.attack.damage, this.attack.isCrit); // Super: golden spears
                 }
             }
         }

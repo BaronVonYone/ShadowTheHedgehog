@@ -104,7 +104,7 @@ namespace ShadowTheHedgehog.SkillStates
         private void Finish(int power)
         {
             this.finished = true;
-            if (power == 2) this.outer.SetNextState(new ChaosBlastDetonate());
+            if (power == 2) this.outer.SetNextState(Modules.SuperShadow.IsSuper(base.characterBody) ? (EntityState)new SuperChaosBlast() : new ChaosBlastDetonate());
             else this.outer.SetNextState(new ChaosPowerRelease { power = power });
         }
 
@@ -190,6 +190,7 @@ namespace ShadowTheHedgehog.SkillStates
             ChaosControlRamp ramp = base.gameObject.AddComponent<ChaosControlRamp>();
             ramp.enemies = enemies;
             ramp.projectiles = projectiles;
+            ramp.golden = Modules.SuperShadow.IsSuper(base.characterBody);
         }
 
         public override void FixedUpdate()
@@ -453,6 +454,7 @@ namespace ShadowTheHedgehog.SkillStates
     {
         public List<CharacterBody> enemies;
         public List<ProjectileController> projectiles;
+        public bool golden;   // Super Shadow: golden Chaos Control
         private float age;
         private int stage;
         private float projectileSpeed = 1f;
@@ -467,7 +469,11 @@ namespace ShadowTheHedgehog.SkillStates
                 {
                     foreach (CharacterBody body in this.enemies)
                     {
-                        if (body && body.healthComponent && body.healthComponent.alive) body.AddTimedBuff(Buffs.chaosControlSlowDebuff, remaining);
+                        if (body && body.healthComponent && body.healthComponent.alive)
+                        {
+                            body.AddTimedBuff(Buffs.chaosControlSlowDebuff, remaining);
+                            if (this.golden && this.stage == 0) body.AddTimedBuff(Buffs.goldenTimeDebuff, ChaosPower.chaosControlDuration); // Super: +15% damage taken
+                        }
                     }
                 }
                 // Projectiles: bring their speed down to the same fraction

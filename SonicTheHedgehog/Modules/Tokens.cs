@@ -199,6 +199,13 @@ namespace ShadowTheHedgehog.Modules
                 $"<style=cIsUtility>Hold</style> for <style=cIsUtility>Chaos Control</style> ({SkillStates.ChaosPower.chaosControlHoldTime:0}s) or <style=cIsDamage>Chaos Blast</style> ({SkillStates.ChaosPower.chaosBlastHoldTime:0}s), taking <style=cIsUtility>less damage</style> while you hold.");
 
             // Character select: the Ultimate Life Form section under the main skills (Modules/SkillList.cs)
+            LanguageAPI.Add(prefix + "LIST_SUPER_NAME", "<color=#FF8C5A>Super Shadow</color>");
+            LanguageAPI.Add(prefix + "LIST_SUPER_DESCRIPTION",
+                "With the <style=cIsUtility>Chaos Emerald</style> artifact: gather all 7 emeralds and press the Super form key (G). " +
+                $"Stronger than any Super form: <style=cIsDamage>+{SuperShadow.bonusDamage * 100f:0}% more damage</style>, attack speed, speed and crit. " +
+                $"Every melee hit throws <style=cIsDamage>{SuperShadow.spearsPerHit} golden Chaos Spears</style> at nearby enemies. Chaos Control turns <style=cIsDamage>golden</style>: slowed enemies take <style=cIsDamage>+{SuperShadow.goldenTimeDamageBonus * 100f:0}% damage</style>. " +
+                $"Chaos Blast becomes the <style=cIsDamage>Super Chaos Blast</style>: {SkillStates.SuperChaosBlast.chargeTime:0}s of warning, then <style=cIsDamage>{SkillStates.SuperChaosBlast.damageCoefficient * 100f:0}%</style> to everything in {SkillStates.SuperChaosBlast.radius:0}m. " +
+                $"It <style=cIsHealth>ends your Super form</style> and for {SuperShadow.spentDuration:0}s you're <style=cIsHealth>{SuperShadow.spentSlow * 100f:0}% slower, take {SuperShadow.spentDamageTaken * 100f:0}% more damage and can't use Chaos skills</style>.");
             LanguageAPI.Add(prefix + "LOADOUT_LIMITER", "Limiter");   // loadout row title (Primary / Secondary / ... / Limiter)
             LanguageAPI.Add(prefix + "LIST_ULTIMATE_NAME", Red("Ultimate Life Form"));
             LanguageAPI.Add(prefix + "LIST_ULTIMATE_DESCRIPTION",

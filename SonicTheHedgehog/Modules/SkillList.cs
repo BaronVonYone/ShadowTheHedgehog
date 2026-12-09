@@ -25,6 +25,7 @@ namespace ShadowTheHedgehog.Modules
             new Row { icon = "icoDoomSpear", token = "LIST_DOOM_SPEAR", color = red },
             new Row { icon = "icoChaosControl", token = "LIST_CHAOS_CONTROL", color = green },
             new Row { icon = "icoChaosBlast", token = "LIST_CHAOS_BLAST", color = red },
+            new Row { icon = "icoChaosEnergy", token = "LIST_SUPER", color = new Color(1f, 0.55f, 0.35f) },
         };
 
         private static Sprite[] sprites;

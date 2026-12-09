@@ -188,6 +188,7 @@ namespace ShadowTheHedgehog.SkillStates
                 if (this.attack.Fire())
                 {
                     this.OnHitEnemyAuthority();
+                    Modules.SuperShadow.FireSpears(base.characterBody, this.attack.damage, this.attack.isCrit); // Super: golden spears
 
                 }
             }

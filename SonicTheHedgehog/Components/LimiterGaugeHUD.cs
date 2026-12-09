@@ -176,7 +176,8 @@ namespace ShadowTheHedgehog.Components
             // Screen tint: light blue while time is stopped (Chaos Control), light red during Chaos Blast.
             // Fades in and out smoothly.
             bool blasting = state is ChaosBlastDetonate;
-            Color target = blasting ? chaosBlastTint : (chaosControl ? timeSlowTint : new Color(timeSlowTint.r, timeSlowTint.g, timeSlowTint.b, 0f));
+            Color slowTint = Modules.SuperShadow.IsSuper(body) ? Modules.SuperShadow.goldTint : timeSlowTint; // Super: golden time stop
+            Color target = blasting ? chaosBlastTint : (chaosControl ? slowTint : new Color(slowTint.r, slowTint.g, slowTint.b, 0f));
             if (chaosControl && !blasting)
             {
                 float left = Mathf.Clamp01(this.chaosControlEnd - now);
