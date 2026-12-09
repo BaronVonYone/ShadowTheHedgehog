@@ -16,6 +16,7 @@ namespace ShadowTheHedgehog.Components
     {
         // ---- Values you can tune ----
         public static float gaugePerDamageCoefficient = 1f; // +1 gauge per 100% damage dealt
+        public static float releasedGaugeFraction = 0.25f;  // with the rings off, hits still give back a quarter of that
         public static int minGaugeToActivate = 25;
         public static float gaugeDrainPerSecond = 7f;        // Ultimate Life Form drain at level 1 (about 14s from a full gauge)...
         public static float drainReductionPerLevel = 0.06f;  // ...drains slower every level (level 30: about 2.5/s, ~40s)
@@ -330,8 +331,8 @@ namespace ShadowTheHedgehog.Components
         // Server: called from the damage hook
         public void AddGaugeFromDamage(float damageCoefficient)
         {
-            if (!NetworkServer.active || LimitersOff || damageCoefficient <= 0f) return;
-            this.gaugeRemainder += damageCoefficient * gaugePerDamageCoefficient;
+            if (!NetworkServer.active || damageCoefficient <= 0f) return;
+            this.gaugeRemainder += damageCoefficient * gaugePerDamageCoefficient * (LimitersOff ? releasedGaugeFraction : 1f);
             if (this.gaugeRemainder >= 1f)
             {
                 int add = Mathf.FloorToInt(this.gaugeRemainder);

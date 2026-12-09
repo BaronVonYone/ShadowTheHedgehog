@@ -1,3 +1,7 @@
+## 1.7.3
+- New, shorter overview: teleporting and dodging, the Limiter Gauge, the inhibitor rings and Super Shadow.
+- With the rings off, hits now give back a little of the gauge (a quarter of the normal rate); kills still give more.
+
 ## 1.7.2
 - Chaos Power: no more "RELEASE: ..." text. The screen flashes green when Chaos Control is ready (golden while Super); keep holding and Chaos Blast goes off by itself.
 - New character overview and tips; skill descriptions explain the hold.

@@ -25,23 +25,19 @@ namespace ShadowTheHedgehog.Modules
             string prefix = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_";
 
             string desc =
-                "The Ultimate Life Form. Shadow fights up close, teleports behind anything that runs, and gets stronger the longer he stays in the fight. " +
-                "Keep the pressure on and you'll be able to take off your rings.<color=#CCD3E0>" +
+                "The Ultimate Life Form. Shadow fights up close and teleports behind his enemies, and the longer he fights, the more of his power he can unleash.<color=#CCD3E0>" +
                 Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Chaos Snap is your main attack. Aim at a far enemy to appear behind it; nothing can hit you during the strike." +
+                   "< ! > Chaos Snap teleports you behind the enemy you aim at, and nothing can hit you during the strike. Use it to dodge as well as to attack." +
                    Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Charge Chaos Spear fully against big targets: level 3 shreds their armor for everyone." +
+                   "< ! > Every hit fills the Limiter Gauge. Once it's a quarter full, take off your inhibitor rings to unleash more of Shadow's power." +
                    Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Chaos Boost in the air teleports you forward and keeps your speed. It's your dodge, too." +
+                   "< ! > With the rings off the gauge drains, but every hit gives a little back and kills give more, especially elites and bosses. Keep fighting to stay unleashed." +
                    Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Chaos Power: a quick tap is Doom Mode. Hold until the screen flashes green and let go to slow time down. Keep holding and Chaos Blast goes off, stronger the fuller your boost meter is." +
-                   Environment.NewLine + Environment.NewLine;
-            desc = desc +
-                   "< ! > Every hit fills the Limiter Gauge. Once it's a quarter full, take off your inhibitor rings to become the Ultimate Life Form, but don't let it run dry mid-fight." +
+                   "< ! > With the Chaos Emerald artifact on, gather all seven emeralds and press G to become Super Shadow." +
                    Environment.NewLine + Environment.NewLine;
 
             string outro = "..and so he left, the Ultimate Life Form, alone as always.";
@@ -211,7 +207,7 @@ namespace ShadowTheHedgehog.Modules
             LanguageAPI.Add(prefix + "LIST_ULTIMATE_NAME", Red("Ultimate Life Form"));
             LanguageAPI.Add(prefix + "LIST_ULTIMATE_DESCRIPTION",
                 $"From <style=cIsDamage>{Components.ShadowPowerController.minGaugeToActivate}%</style> of the Limiter Gauge, which fills as you deal damage. Take your inhibitor rings off: " +
-                $"all of Doom Mode's powers, <style=cIsDamage>{(Components.ShadowPowerController.ultimateMultiplier - 1f) * 100f:0}% stronger</style>. Kills refill the gauge, Chaos Spear charges <style=cIsUtility>twice as fast</style> and <style=cIsUtility>pierces</style>, and Chaos Power charges in half the time. " +
+                $"all of Doom Mode's powers, <style=cIsDamage>{(Components.ShadowPowerController.ultimateMultiplier - 1f) * 100f:0}% stronger</style>. Hits give a little of the gauge back and kills refill it, Chaos Spear charges <style=cIsUtility>twice as fast</style> and <style=cIsUtility>pierces</style>, and Chaos Power charges in half the time. " +
                 $"The gauge drains, <style=cIsUtility>slower every level</style>. Run it dry and you're <style=cIsHealth>exhausted for {Components.ShadowPowerController.exhaustedDuration:0}s</style>.");
             LanguageAPI.Add(prefix + "LIST_DOOM_SPEAR_NAME", Red("Doom Spear"));
             LanguageAPI.Add(prefix + "LIST_DOOM_SPEAR_DESCRIPTION",
