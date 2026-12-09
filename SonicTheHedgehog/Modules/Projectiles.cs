@@ -128,7 +128,7 @@ namespace ShadowTheHedgehog.Modules
             EffectComponent component = spearImpactEffect.GetComponent<EffectComponent>();
             if (component)
             {
-                component.soundName = "Play_mage_m1_impact";
+                component.soundName = ""; // silent: the spears only make Shadow's own Chaos Spear sound
                 Modules.Content.AddEffectDef(new EffectDef
                 {
                     prefab = spearImpactEffect,
@@ -159,6 +159,14 @@ namespace ShadowTheHedgehog.Modules
 #pragma warning restore CS0618
             impact.timerAfterImpact = false;
             impact.lifetimeAfterImpact = 0f;
+            // No fireball sounds: the Lemurian fireball's own explosion (with its long boom) is what hung around
+            impact.explosionEffect = null;
+            impact.blastImpactEffect = null;
+            impact.expiredEffect = null;
+            impact.lifetimeExpiredSound = null;
+#pragma warning disable CS0618
+            impact.lifetimeExpiredSoundString = "";
+#pragma warning restore CS0618
 
             ProjectileDamage damage = chaosSpearPrefab.GetComponent<ProjectileDamage>();
             damage.damageType = DamageType.Stun1s;

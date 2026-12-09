@@ -1,4 +1,4 @@
-using R2API;
+﻿using R2API;
 using RoR2;
 using RoR2.Projectile;
 using UnityEngine;
@@ -19,6 +19,8 @@ namespace ShadowTheHedgehog.Modules
         public static GameObject superGhost;  // Super Shadow's spears: red-orange
         public static Color doomOrange = new Color(1f, 0.62f, 0.1f, 1f);
         public static Color superRedOrange = new Color(1f, 0.32f, 0.06f, 1f);
+        public static Color superGold = new Color(1f, 0.74f, 0.12f, 1f);
+        public static float superThickness = 1.8f; // Super spears are this much thicker
         public static Material doomGlow;
         public static Color doomCrimson = new Color(0.6f, 0.02f, 0.05f, 1f);
 
@@ -33,7 +35,7 @@ namespace ShadowTheHedgehog.Modules
                 redGhost = Build("ShadowChaosSpearGhostRed", red);
                 doomGlow = Glow(doomCrimson, false);
                 doomGhost = Build("ShadowDoomSpearGhost", doomOrange, true);
-                superGhost = Build("ShadowSuperSpearGhost", superRedOrange);
+                superGhost = Build("ShadowSuperSpearGhost", superGold, false, superThickness);
             }
             catch (System.Exception e)
             {
@@ -111,7 +113,7 @@ namespace ShadowTheHedgehog.Modules
             return texture;
         }
 
-        private static GameObject Build(string name, Color color, bool doom = false)
+        private static GameObject Build(string name, Color color, bool doom = false, float thick = 1f)
         {
             GameObject temp = new GameObject(name);
             GameObject ghost = PrefabAPI.InstantiateClone(temp, name, false);
@@ -136,7 +138,7 @@ namespace ShadowTheHedgehog.Modules
             Object.Destroy(core.GetComponent<Collider>());
             core.transform.SetParent(ghost.transform, false);
             core.transform.localRotation = Quaternion.Euler(90f, 0f, 0f); // capsule points along z (flight direction)
-            core.transform.localScale = new Vector3(0.18f, 0.9f, 0.18f);
+            core.transform.localScale = new Vector3(0.18f * thick, 0.9f * Mathf.Sqrt(thick), 0.18f * thick);
             MeshRenderer coreRenderer = core.GetComponent<MeshRenderer>();
             coreRenderer.sharedMaterial = glow;
             coreRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -146,7 +148,7 @@ namespace ShadowTheHedgehog.Modules
             trail.sharedMaterial = glow;
             trail.time = 0.12f;
             trail.minVertexDistance = 0.2f;
-            trail.widthCurve = AnimationCurve.Linear(0f, 0.45f, 1f, 0f);
+            trail.widthCurve = AnimationCurve.Linear(0f, 0.45f * thick, 1f, 0f);
             trail.startColor = color;
             trail.endColor = new Color(color.r, color.g, color.b, 0f);
             trail.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -177,7 +179,7 @@ namespace ShadowTheHedgehog.Modules
                 line.sharedMaterial = black && i == 0 ? black : glow; // Doom: one black tendril, one crimson
                 line.useWorldSpace = false;
                 line.positionCount = ChaosSpearSparks.points;
-                line.widthCurve = AnimationCurve.Linear(0f, 0.12f, 1f, 0.02f);
+                line.widthCurve = AnimationCurve.Linear(0f, 0.12f * thick, 1f, 0.02f);
                 line.startColor = color;
                 line.endColor = new Color(color.r, color.g, color.b, 0f);
                 line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -188,7 +190,7 @@ namespace ShadowTheHedgehog.Modules
             Light light = ghost.AddComponent<Light>();
             light.type = LightType.Point;
             light.color = color;
-            light.range = 6f;
+            light.range = 6f * thick;
             light.intensity = doom ? 1.5f : 3f;
             sparks.flickerLight = light;
 

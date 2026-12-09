@@ -115,8 +115,13 @@ namespace ShadowTheHedgehog.Modules
                     force = 200f,
                 });
             }
-            Util.PlaySound("Play_shadow_spear_shoot", body.gameObject);
+            if (Time.time - lastSpearSound >= 0.2f) // fast melee would stack the sound
+            {
+                lastSpearSound = Time.time;
+                Util.PlaySound("Play_shadow_spear_shoot", body.gameObject);
+            }
         }
+        private static float lastSpearSound = -10f;
 
         // Server: Super Chaos Blast went off. End the Super form and leave Shadow spent.
         public static void SpendServer(CharacterBody body)

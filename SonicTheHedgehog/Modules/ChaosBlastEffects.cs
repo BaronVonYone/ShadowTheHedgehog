@@ -23,6 +23,16 @@ namespace ShadowTheHedgehog.Modules
         };
 
         public static GameObject areaIndicator;
+        public static GameObject superAreaIndicator; // Super Chaos Blast warning sphere: orange-gold
+        public static Color superBlastColor = new Color(1f, 0.6f, 0.1f, 1f);
+        public static Color[] superBlastRampColors =
+        {
+            new Color(0f, 0f, 0f, 0f),
+            new Color(0.4f, 0.15f, 0f, 0.6f),    // deep orange
+            new Color(1f, 0.5f, 0.05f, 0.9f),    // orange
+            new Color(1f, 0.78f, 0.2f, 1f),      // gold
+            new Color(1f, 0.96f, 0.75f, 1f),     // hottest spots, almost white
+        };
         public static GameObject burstEffect;
         public static GameObject chaosBlinkEffect;     // red flash for Chaos Snap / Chaos Control
         public static GameObject menuEntranceEffect;   // green Chaos Control flash when Shadow appears in character select
@@ -215,6 +225,11 @@ namespace ShadowTheHedgehog.Modules
                 foreach (ObjectScaleCurve curve in areaIndicator.GetComponentsInChildren<ObjectScaleCurve>(true)) Object.DestroyImmediate(curve);
                 foreach (DestroyOnTimer timer in areaIndicator.GetComponentsInChildren<DestroyOnTimer>(true)) Object.DestroyImmediate(timer);
                 Recolor(areaIndicator);
+
+                superAreaIndicator = PrefabAPI.InstantiateClone(sphere, "ShadowSuperChaosBlastArea", false);
+                foreach (ObjectScaleCurve curve in superAreaIndicator.GetComponentsInChildren<ObjectScaleCurve>(true)) Object.DestroyImmediate(curve);
+                foreach (DestroyOnTimer timer in superAreaIndicator.GetComponentsInChildren<DestroyOnTimer>(true)) Object.DestroyImmediate(timer);
+                Recolor(superAreaIndicator, superBlastColor, MakeRamp(superBlastRampColors));
             }
 
             GameObject explosion = Load("RoR2/Base/Vagrant/VagrantTrackingBombExplosion.prefab")

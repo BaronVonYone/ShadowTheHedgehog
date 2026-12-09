@@ -60,7 +60,7 @@ namespace ShadowTheHedgehog.SkillStates
             if (this.limitersOff) this.chargeTimePerLevel *= 0.5f; // Limiters off: charges twice as fast
             base.characterBody.SetAimTimer(2f);
             base.characterMotor.disableAirControlUntilCollision = false;
-            Util.PlaySound("Play_shadow_spear_chargeup", base.gameObject);
+            this.chargeSoundId = Util.PlaySound("Play_shadow_spear_chargeup", base.gameObject);
             Components.ShadowVoice.Say(base.characterBody, Components.ShadowVoice.spear);
             base.PlayAnimation("FullBody, Override", "ParryEnter", "Slash.playbackRate", chargeAnimDuration); // Sonic's parry pose as the charge-up
         }
@@ -118,13 +118,24 @@ namespace ShadowTheHedgehog.SkillStates
 
         public override void OnExit()
         {
+            StopChargeSound();
             base.PlayAnimation("FullBody, Override", "BufferEmpty");
             base.OnExit();
+        }
+
+        private uint chargeSoundId;
+        private float lastShootSound = -10f;
+
+        private void StopChargeSound()
+        {
+            if (this.chargeSoundId != 0) AkSoundEngine.StopPlayingID(this.chargeSoundId);
+            this.chargeSoundId = 0;
         }
 
         private void StartFiring()
         {
             this.firing = true;
+            StopChargeSound();
             base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", releaseAnimDuration);
             if (this.level > 1 && !this.limitersOff && this.activatorSkillSlot)
             {
@@ -167,7 +178,12 @@ namespace ShadowTheHedgehog.SkillStates
         {
             int index = this.spearsFired;
             this.spearsFired++;
-            Util.PlaySound("Play_shadow_spear_shoot", base.gameObject);
+            // One shoot sound every so often, not one per spear (a big volley stacked them into a long tail)
+            if (base.fixedAge - this.lastShootSound >= 0.25f)
+            {
+                this.lastShootSound = base.fixedAge;
+                Util.PlaySound("Play_shadow_spear_shoot", base.gameObject);
+            }
             if (!base.isAuthority) return;
 
             Ray aimRay = base.GetAimRay();

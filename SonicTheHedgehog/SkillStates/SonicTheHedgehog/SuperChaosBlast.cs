@@ -17,13 +17,13 @@ namespace ShadowTheHedgehog.SkillStates
         // ---- Values you can tune ----
         public static float chargeTime = 7f;          // warning time before it goes off
         public static float gatherTime = 5f;          // first part: the energy slowly gathers around Shadow
-        public static float gatherSize = 20f;         // how big the glow around Shadow gets while gathering
+        public static float gatherSize = 30f;         // how big the glow around Shadow gets while gathering
         public static float expandTime = 1.4f;        // then it sweeps out across the map this fast; the rest throbs at full size
-        public static float radius = 180f;            // most of a stage
+        public static float radius = 250f;            // nearly the whole stage
         public static float damageCoefficient = 80f;  // 8000% damage
         public static float force = 6000f;
         public static float endDelay = 0.8f;
-        public static Color warningColor = new Color(1f, 0.3f, 0.08f, 1f);  // red-gold
+        public static Color warningColor = new Color(1f, 0.62f, 0.12f, 1f);  // orange-gold
         public static Color flashColor = new Color(1f, 0.45f, 0.15f, 0.9f);
 
         private static GameObject vagrantIndicator, vagrantExplosion;
@@ -60,7 +60,7 @@ namespace ShadowTheHedgehog.SkillStates
                 }, chargeTime);
             }
 
-            GameObject sphere = vagrantIndicator ? vagrantIndicator : ChaosBlastEffects.areaIndicator;
+            GameObject sphere = ChaosBlastEffects.superAreaIndicator ? ChaosBlastEffects.superAreaIndicator : vagrantIndicator;
             if (sphere)
             {
                 this.indicator = Object.Instantiate(sphere, this.origin, Quaternion.identity);
@@ -150,17 +150,6 @@ namespace ShadowTheHedgehog.SkillStates
                     }
                 }
 
-                // Energy gathering around Shadow
-                this.burstTimer -= Time.fixedDeltaTime;
-                if (this.burstTimer <= 0f && ChaosBlastEffects.burstEffect)
-                {
-                    this.burstTimer = 0.2f;
-                    EffectManager.SpawnEffect(ChaosBlastEffects.burstEffect, new EffectData
-                    {
-                        origin = this.origin + Random.insideUnitSphere * 3f,
-                        scale = Random.Range(2f, 4f) * (0.5f + base.fixedAge / chargeTime)
-                    }, false);
-                }
 
                 if (base.fixedAge >= chargeTime) Detonate();
                 return;

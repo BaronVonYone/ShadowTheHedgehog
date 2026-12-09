@@ -6,7 +6,9 @@
 - Ultimate Life Form cooldown is shown on the X icon: red pulsing border and the seconds left.
 - After the Ultimate Life Form ends, Shadow is tired for 5s: no Chaos Spear or Chaos Power, and air Chaos Control becomes a short air dash (40% distance, no invincibility, costs half the boost bar).
 - Air Chaos Control no longer stuns nearby enemies (it could stun-lock a single enemy).
-- Super Chaos Blast is more cinematic and easier to see: a red-orange glow slowly gathers around Shadow for 5s, then the warning zone sweeps out across the map, brighter and pulsing, and it goes off 2s later (7s in total, was 3s).
+- Super Chaos Blast is more cinematic and easier to see: an orange-gold sphere slowly gathers around Shadow for 5s, then sweeps out across the map, brighter and pulsing, and goes off 2s later (7s in total, was 3s). No more explosions inside the sphere while it charges. Reach raised from 180m to 250m.
+- Super Spears are golden and thicker.
+- Chaos Spear sound fix: the spears themselves are silent now (no fireball booms on impact), so only Shadow's own Chaos Spear sound plays. The charge-up sound stops when you throw, and a big volley no longer stacks one sound per spear.
 
 ## 1.8.7
 - Chaos Control: enemy projectiles fired during the time slow are slowed too (before, they flew at full speed).
