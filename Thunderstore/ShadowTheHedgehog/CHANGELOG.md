@@ -1,3 +1,8 @@
+## 1.7.1
+- Super Shadow: no regen; extra +25% damage, +15% attack speed, +30% speed, +10% crit, plus the Ultimate Life Form's stats built in. Doom Mode and the Ultimate Life Form can't be used while Super (and end when you transform).
+- Super melee spears are red-orange Super Spears.
+- Doom Spears are now the normal spear, a bit more orange, with a dark smoke trail.
+
 ## 1.7.0
 - **Super Shadow** (Chaos Emerald artifact, 7 emeralds, G):
   - Movie look: pale fur, crimson stripes, dark red glow.

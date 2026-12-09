@@ -16,11 +16,13 @@ namespace ShadowTheHedgehog.Modules
     public static class SuperShadow
     {
         // ---- Values you can tune ----
-        public static float bonusDamage = 0.5f;        // +50% damage (on top of Super form's own +100%)
-        public static float bonusAttackSpeed = 0.3f;   // +30% attack speed (on top of +30%)
+        // On top of the Super form's own bonuses. Doom Mode and the Ultimate Life Form can't be used while Super,
+        // so Super Shadow gets their stats built in instead (Ultimate Life Form strength, growing with level and items).
+        public static float bonusDamage = 0.25f;       // +25% damage
+        public static float bonusAttackSpeed = 0.15f;  // +15% attack speed
         public static float bonusMoveSpeed = 0.3f;     // +30% speed
-        public static float bonusCrit = 20f;           // +20% crit chance
-        public static float bonusRegen = 5f;           // +5 hp/s
+        public static float bonusCrit = 10f;           // +10% crit chance
+        public static float doomStatsMultiplier = 1.5f; // Doom Mode stats x1.5, same as the Ultimate Life Form
 
         public static int spearsPerHit = 2;            // golden spears per melee hit
         public static float spearDamageFraction = 0.4f; // each spear: 40% of the hit's damage
@@ -56,7 +58,8 @@ namespace ShadowTheHedgehog.Modules
                 stats.attackSpeedMultAdd += bonusAttackSpeed;
                 stats.moveSpeedMultAdd += bonusMoveSpeed;
                 stats.critAdd += bonusCrit;
-                stats.baseRegenAdd += bonusRegen;
+                if (!body.HasBuff(Buffs.limiterBuff) && !body.HasBuff(Buffs.chaosModeBuff))
+                    Components.ShadowPowerController.DoomModeStats(body, stats, doomStatsMultiplier);
             }
             if (IsSpent(body))
             {
@@ -77,7 +80,7 @@ namespace ShadowTheHedgehog.Modules
         // Authority: a melee hit landed while Super, fire golden homing Chaos Spears at the nearest enemies
         public static void FireSpears(CharacterBody body, float hitDamage, bool crit)
         {
-            if (!body || !body.hasEffectiveAuthority || !IsSuper(body) || !Projectiles.chaosSpearPrefab) return;
+            if (!body || !body.hasEffectiveAuthority || !IsSuper(body) || !Projectiles.superSpearPrefab) return;
             BullseyeSearch search = new BullseyeSearch
             {
                 searchOrigin = body.corePosition,
@@ -99,7 +102,7 @@ namespace ShadowTheHedgehog.Modules
                 Vector3 direction = (target.transform.position - origin).normalized;
                 ProjectileManager.instance.FireProjectile(new FireProjectileInfo
                 {
-                    projectilePrefab = Projectiles.chaosSpearPrefab,
+                    projectilePrefab = Projectiles.superSpearPrefab,
                     position = origin,
                     rotation = Util.QuaternionSafeLookRotation(Util.ApplySpread(direction, 0f, 8f, 1f, 1f)),
                     owner = body.gameObject,

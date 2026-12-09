@@ -202,8 +202,8 @@ namespace ShadowTheHedgehog.Modules
             LanguageAPI.Add(prefix + "LIST_SUPER_NAME", "<color=#FF8C5A>Super Shadow</color>");
             LanguageAPI.Add(prefix + "LIST_SUPER_DESCRIPTION",
                 "With the <style=cIsUtility>Chaos Emerald</style> artifact: gather all 7 emeralds and press the Super form key (G). " +
-                $"Stronger than any Super form: <style=cIsDamage>+{SuperShadow.bonusDamage * 100f:0}% more damage</style>, attack speed, speed and crit. " +
-                $"Every melee hit throws <style=cIsDamage>{SuperShadow.spearsPerHit} golden Chaos Spears</style> at nearby enemies. Chaos Control turns <style=cIsDamage>golden</style>: slowed enemies take <style=cIsDamage>+{SuperShadow.goldenTimeDamageBonus * 100f:0}% damage</style>. " +
+                $"Stronger than any Super form: the <style=cIsDamage>Ultimate Life Form's power built in</style> plus extra damage, attack speed, speed and crit. <style=cIsHealth>No Doom Mode or Ultimate Life Form while Super.</style> " +
+                $"Every melee hit throws <style=cIsDamage>{SuperShadow.spearsPerHit} red-orange Super Spears</style> at nearby enemies. Chaos Control turns <style=cIsDamage>golden</style>: slowed enemies take <style=cIsDamage>+{SuperShadow.goldenTimeDamageBonus * 100f:0}% damage</style>. " +
                 $"Chaos Blast becomes the <style=cIsDamage>Super Chaos Blast</style>: {SkillStates.SuperChaosBlast.chargeTime:0}s of warning, then <style=cIsDamage>{SkillStates.SuperChaosBlast.damageCoefficient * 100f:0}%</style> to everything in {SkillStates.SuperChaosBlast.radius:0}m. " +
                 $"It <style=cIsHealth>ends your Super form</style> and for {SuperShadow.spentDuration:0}s you're <style=cIsHealth>{SuperShadow.spentSlow * 100f:0}% slower, take {SuperShadow.spentDamageTaken * 100f:0}% more damage and can't use Chaos skills</style>.");
             LanguageAPI.Add(prefix + "LOADOUT_LIMITER", "Limiter");   // loadout row title (Primary / Secondary / ... / Limiter)
@@ -214,7 +214,7 @@ namespace ShadowTheHedgehog.Modules
                 $"The gauge drains, <style=cIsUtility>slower every level</style>. Run it dry and you're <style=cIsHealth>exhausted for {Components.ShadowPowerController.exhaustedDuration:0}s</style>.");
             LanguageAPI.Add(prefix + "LIST_DOOM_SPEAR_NAME", Red("Doom Spear"));
             LanguageAPI.Add(prefix + "LIST_DOOM_SPEAR_DESCRIPTION",
-                $"Chaos Spear in Doom Mode. Spears hit <style=cIsDamage>{(SkillStates.ChaosSpear.doomSpearDamageMultiplier - 1f) * 100f:0}% harder</style> and every hit adds a <style=cIsDamage>Doom mark</style> and <style=cIsHealing>heals you</style>. " +
+                $"Chaos Spear in Doom Mode. Orange spears with a dark trail that hit <style=cIsDamage>{(SkillStates.ChaosSpear.doomSpearDamageMultiplier - 1f) * 100f:0}% harder</style> and every hit adds a <style=cIsDamage>Doom mark</style> and <style=cIsHealing>heals you</style>. " +
                 $"At <style=cIsDamage>{DoomPowers.marksToBurst} marks</style> the enemy bursts for <style=cIsDamage>{DoomPowers.burstMaxHealthFraction * 100f:0}% of its max health</style> (bosses {DoomPowers.burstBossMaxHealthFraction * 100f:0}%). A marked enemy that dies <style=cIsDamage>spreads its marks</style>.");
             LanguageAPI.Add(prefix + "LIST_CHAOS_CONTROL_NAME", "<color=#5AFF7A>Chaos Control</color>");
             LanguageAPI.Add(prefix + "LIST_CHAOS_CONTROL_DESCRIPTION",

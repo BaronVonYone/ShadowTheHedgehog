@@ -132,6 +132,7 @@ namespace ShadowTheHedgehog.Components
             if (localUser != null && localUser.isUIFocused) return;
             if (!this.body.healthComponent || !this.body.healthComponent.alive) return;
 
+            if (Modules.SuperShadow.IsSuper(this.body)) return; // Super Shadow already has the Ultimate Life Form's power
             if (LimitersOff)
             {
                 this.bodyStateMachine.SetInterruptState(new LimiterEnd(), InterruptPriority.PrioritySkill);
@@ -155,6 +156,13 @@ namespace ShadowTheHedgehog.Components
         private void FixedUpdate()
         {
             if (!NetworkServer.active || !this.body) return;
+
+            // Super Shadow: no Doom Mode or Ultimate Life Form (their stats are built into Super)
+            if (Modules.SuperShadow.IsSuper(this.body))
+            {
+                if (this.body.HasBuff(Buffs.chaosModeBuff)) this.body.ClearTimedBuffs(Buffs.chaosModeBuff);
+                if (this.body.HasBuff(Buffs.limiterBuff)) this.body.RemoveBuff(Buffs.limiterBuff);
+            }
 
             bool active = LimitersOff;
             if (this.boostLogic)

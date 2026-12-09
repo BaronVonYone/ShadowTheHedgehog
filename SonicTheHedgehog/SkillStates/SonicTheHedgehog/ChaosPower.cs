@@ -134,7 +134,8 @@ namespace ShadowTheHedgehog.SkillStates
         {
             base.OnEnter();
             base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", duration);
-            Components.ShadowVoice.Say(base.characterBody, this.power == 0 ? Components.ShadowVoice.doom : Components.ShadowVoice.control);
+            if (!(this.power == 0 && Modules.SuperShadow.IsSuper(base.characterBody))) // no Doom Mode while Super
+                Components.ShadowVoice.Say(base.characterBody, this.power == 0 ? Components.ShadowVoice.doom : Components.ShadowVoice.control);
             if (this.power == 0)
             {
                 // Chaos Mode: Shadow's activation pose; moving cancels it
@@ -156,6 +157,7 @@ namespace ShadowTheHedgehog.SkillStates
 
         private void ChaosMode()
         {
+            if (Modules.SuperShadow.IsSuper(base.characterBody)) return; // no Doom Mode while Super
             Util.PlaySound("Play_shadow_chaosmode_start", base.gameObject);
             float duration = ChaosPower.chaosModeDuration + ChaosPower.chaosModeDurationPerLevel * Mathf.Max(0f, base.characterBody.level - 1f);
             base.characterBody.AddTimedBuff(Buffs.chaosModeBuff, duration); // Doom Mode

@@ -205,7 +205,7 @@ namespace ShadowTheHedgehog.Components
                 float t = charging.HoldTime;
                 if (t < charging.ControlHoldTime)
                 {
-                    text = "<color=#E8323C>RELEASE: DOOM MODE</color>";
+                    text = Modules.SuperShadow.IsSuper(body) ? "<color=#FF8C5A>HOLD: CHAOS CONTROL</color>" : "<color=#E8323C>RELEASE: DOOM MODE</color>";
                 }
                 else
                 {

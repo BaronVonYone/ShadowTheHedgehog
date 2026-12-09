@@ -18,7 +18,8 @@ namespace ShadowTheHedgehog.Modules
         internal static GameObject sonicBoomPrefab;
         internal static GameObject chaosSpearPrefab;
         internal static GameObject chaosSpearPiercePrefab;
-        internal static GameObject doomSpearPrefab;   // Doom Mode: normal Chaos Spear with the dark Doom look
+        internal static GameObject doomSpearPrefab;   // Doom Mode: normal Chaos Spear, more orange, dark smoke trail
+        internal static GameObject superSpearPrefab;  // Super Shadow's melee spears: red-orange
         internal static GameObject superSonicBoomPrefab;
         internal static GameObject superMeleePunchProjectilePrefab;
         internal static GameObject superMeleeKickProjectilePrefab;
@@ -38,6 +39,8 @@ namespace ShadowTheHedgehog.Modules
             CreateChaosSpearPierce();
             doomSpearPrefab = PrefabAPI.InstantiateClone(chaosSpearPrefab, "DoomSpearProjectile", true);
             if (ChaosSpearGhost.doomGhost) doomSpearPrefab.GetComponent<ProjectileController>().ghostPrefab = ChaosSpearGhost.doomGhost;
+            superSpearPrefab = PrefabAPI.InstantiateClone(chaosSpearPrefab, "SuperShadowSpearProjectile", true);
+            if (ChaosSpearGhost.superGhost) superSpearPrefab.GetComponent<ProjectileController>().ghostPrefab = ChaosSpearGhost.superGhost;
             CreateSuperSonicBoom();
             CreateSuperMeleeProjectile();
             CreateSuperSonicAfterimageRain();
@@ -46,6 +49,7 @@ namespace ShadowTheHedgehog.Modules
             AddProjectile(chaosSpearPrefab);
             AddProjectile(chaosSpearPiercePrefab);
             AddProjectile(doomSpearPrefab);
+            AddProjectile(superSpearPrefab);
             AddProjectile(superSonicBoomPrefab);
 
             AddProjectile(superMeleePunchProjectilePrefab);

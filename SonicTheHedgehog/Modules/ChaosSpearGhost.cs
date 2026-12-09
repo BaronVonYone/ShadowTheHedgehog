@@ -15,7 +15,10 @@ namespace ShadowTheHedgehog.Modules
 
         public static GameObject yellowGhost;
         public static GameObject redGhost;
-        public static GameObject doomGhost;   // limiters off: near-black spear with a crimson core
+        public static GameObject doomGhost;   // Doom Spear: the normal spear, a bit more orange, with a dark smoke trail
+        public static GameObject superGhost;  // Super Shadow's spears: red-orange
+        public static Color doomOrange = new Color(1f, 0.62f, 0.1f, 1f);
+        public static Color superRedOrange = new Color(1f, 0.32f, 0.06f, 1f);
         public static Material doomGlow;
         public static Color doomCrimson = new Color(0.6f, 0.02f, 0.05f, 1f);
 
@@ -29,7 +32,8 @@ namespace ShadowTheHedgehog.Modules
                 yellowGhost = Build("ShadowChaosSpearGhost", yellow);
                 redGhost = Build("ShadowChaosSpearGhostRed", red);
                 doomGlow = Glow(doomCrimson, false);
-                doomGhost = Build("ShadowDoomSpearGhost", doomCrimson, true);
+                doomGhost = Build("ShadowDoomSpearGhost", doomOrange, true);
+                superGhost = Build("ShadowSuperSpearGhost", superRedOrange);
             }
             catch (System.Exception e)
             {
@@ -118,7 +122,7 @@ namespace ShadowTheHedgehog.Modules
             VFXAttributes vfx = ghost.AddComponent<VFXAttributes>();
             vfx.DoNotPool = true;
 
-            Material glow = doom && doomGlow ? doomGlow : Glow(color);
+            Material glow = Glow(color);  // Doom Spear keeps the normal bright core; only its trail is dark
             Material black = null;
             if (doom)
             {
