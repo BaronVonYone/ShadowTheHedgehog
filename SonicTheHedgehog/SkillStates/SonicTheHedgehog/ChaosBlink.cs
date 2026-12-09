@@ -112,6 +112,7 @@ namespace ShadowTheHedgehog.SkillStates
             Vector3 facing = this.target ? this.target.transform.position - destination : this.blinkDirection;
             facing.y = 0f;
             if (facing.sqrMagnitude > 0.01f) base.characterDirection.forward = facing.normalized;
+            if (this.target && facing.sqrMagnitude > 0.01f) TurnCamera(facing.normalized); // look at the enemy he just appeared behind
 
             PlayBlinkEffect(destination, true); // only the owner runs this, so send it to everyone
 
@@ -184,6 +185,26 @@ namespace ShadowTheHedgehog.SkillStates
                 return start + toWanted.normalized * Mathf.Max(0f, hit.distance - 0.5f);
             }
             return start + toWanted;
+        }
+
+        // Player's own camera: turn to face the way Shadow now faces, keeping the current up/down angle
+        private void TurnCamera(Vector3 flatForward)
+        {
+            try
+            {
+                foreach (CameraRigController rig in CameraRigController.readOnlyInstancesList)
+                {
+                    if (!rig || rig.target != base.gameObject || rig.cameraMode == null) continue;
+                    RoR2.CameraModes.CameraModePlayerBasic.InstanceData data = rig.cameraMode.DebugGetInstanceData(rig) as RoR2.CameraModes.CameraModePlayerBasic.InstanceData;
+                    if (data == null) continue;
+                    float yaw = Mathf.Atan2(flatForward.x, flatForward.z) * Mathf.Rad2Deg;
+                    data.pitchYaw = new PitchYawPair(data.pitchYaw.pitch, yaw);
+                }
+            }
+            catch (System.Exception e)
+            {
+                Log.Warning("Chaos Snap camera turn skipped: " + e.Message); // never let the camera break the skill
+            }
         }
 
         private void PlayBlinkEffect(Vector3 position, bool transmit = false)

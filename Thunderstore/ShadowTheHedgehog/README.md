@@ -24,7 +24,7 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 - A fast melee combo that launches enemies.
 - Aim at a distant enemy to teleport behind it and strike for 600% damage, invincible during the strike. Great for dodging.
 - Attack speed adds extra slashes.
-- In Doom Mode, the Ultimate Life Form and Super Shadow, the teleport is instant and leaves an afterimage behind (red in Doom Mode, light blue otherwise).
+- In Doom Mode, the Ultimate Life Form and Super Shadow, the teleport is instant and leaves an afterimage behind (red in Doom Mode, light blue otherwise). The camera turns with you to face the enemy.
 
 **Chaos Spear (secondary)**
 - Hold to charge up to 3 levels, release to throw homing spears at every enemy in front of you. Spears stun.
