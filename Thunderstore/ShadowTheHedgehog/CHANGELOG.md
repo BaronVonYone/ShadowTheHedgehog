@@ -1,3 +1,8 @@
+## 1.8.5
+- Chaos Snap grunts are louder.
+- Homing attack whoosh is quieter so Shadow can be heard over it.
+- All voice lines are 10% louder.
+
 ## 1.8.4
 - No normal running footsteps while sprinting, only Shadow's jet-shoe skate sounds. Walking keeps the footsteps.
 
