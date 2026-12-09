@@ -32,11 +32,12 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 **Chaos Boost (utility)**
 - Spend boost meter to run faster; the faster you are, the bigger the meter.
 - In the air: Chaos Control teleports you ahead, invincible, and keeps your momentum.
+- Above 90% health you power boost: orange jet flames and a glow around Shadow.
 
 **Chaos Power (special)**
 - **Tap – Doom Mode:** 10s (+0.7s per level). Damage, attack speed, speed, armor, regen and lifesteal that grow with your level and items. Chaos Snap teleports instantly and Chaos Boost gets twice the teleports.
 - **Doom Spear:** in Doom Mode, Chaos Spear throws orange spears with a dark trail that hit 25% harder. Every hit adds a Doom mark and heals you. At 10 marks the enemy bursts for 20% of its max health (6% for bosses). A marked enemy that dies spreads its marks.
-- **Hold – Chaos Control:** hold until the screen flashes green (2s), then let go. Time slows for 11s: enemies within 100m slow down step by step, up to 80%, and projectiles crawl at 20% speed.
+- **Hold – Chaos Control:** hold until the screen flashes green (2s), then let go. Time slows for 11s: enemies within 100m slow down step by step, up to 80%, and enemy projectiles crawl at 20% speed, including ones fired during it.
 - **Keep holding – Chaos Blast:** goes off by itself after 5s. A 40m explosion that grows every level: bursts of 100–300% for 4s, then a final 500–3000%. The fuller your boost meter, the harder it hits. In Doom Mode it becomes a Doom Blast that pulls enemies in and adds Doom marks.
 - Cooldown: 18s after Doom Mode, 24s after Chaos Control, 30s after Chaos Blast.
 - You take less damage while holding.
@@ -58,6 +59,17 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 - Super Chaos Blast: 3s of map-wide warning, then 8000% damage to everything within 180m. It ends your Super form, and for 5s you're 40% slower, take 20% more damage and can't use Chaos skills.
 
 Shadow also has voice lines from *Sonic X Shadow Generations* (can be turned off in the options).
+
+## Latest changes (1.8.x)
+
+- **Cooldowns:** Chaos Power 18s after Doom Mode, 24s after Chaos Control, 30s after Chaos Blast. Ultimate Life Form recharges for 30s after it ends.
+- **No more spamming the Ultimate Life Form:** the X shockwave and Chaos Blast give no gauge back. Chaos Blast with the rings off uses it up.
+- **Chaos Spear:** level 2 uses 2 charges. No lingering flight sound.
+- **Chaos Control:** softer, darker green. Enemy projectiles fired during the time slow are slowed too.
+- **Sound:** louder Chaos Snap grunts and voice lines, quieter homing whoosh, no running footsteps while sprinting.
+- **Power boost:** orange jet-flame aura like in CAG774's Shadow mod.
+
+Full list in `CHANGELOG.md`.
 
 ## Installing
 
