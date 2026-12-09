@@ -1,5 +1,5 @@
 ## 1.8.8
-- Power boost (health above 90%) has Shadow's orange jet-flame aura, flash and body glow, as in CAG774's Shadow mod.
+- Visual update for Shadow.
 - Chaos Spear no longer leaves a humming flight sound after the spears are gone.
 
 ## 1.8.7
@@ -10,9 +10,7 @@
 - Ultimate Life Form cooldown now starts directly when you turn back with X, when Chaos Blast uses it up, and when the gauge runs dry.
 
 ## 1.8.5
-- Chaos Snap grunts are louder.
 - Homing attack whoosh is quieter so Shadow can be heard over it.
-- All voice lines are 10% louder.
 
 ## 1.8.4
 - No normal running footsteps while sprinting, only Shadow's jet-shoe skate sounds. Walking keeps the footsteps.

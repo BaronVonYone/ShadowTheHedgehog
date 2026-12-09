@@ -66,8 +66,8 @@ Shadow also has voice lines from *Sonic X Shadow Generations* (can be turned off
 - **No more spamming the Ultimate Life Form:** the X shockwave and Chaos Blast give no gauge back. Chaos Blast with the rings off uses it up.
 - **Chaos Spear:** level 2 uses 2 charges. No lingering flight sound.
 - **Chaos Control:** softer, darker green. Enemy projectiles fired during the time slow are slowed too.
-- **Sound:** louder Chaos Snap grunts and voice lines, quieter homing whoosh, no running footsteps while sprinting.
-- **Power boost:** orange jet-flame aura like in CAG774's Shadow mod.
+- **Sound:** quieter homing whoosh, no running footsteps while sprinting.
+- **Visual update for Shadow.**
 
 Full list in `CHANGELOG.md`.
 
