@@ -11,7 +11,7 @@ and none of the game assets below are ours: all credit goes to their owners.
 
 I can't code. I just really wanted to play Shadow my way in Risk of Rain 2, so I put this together with the help of AI,
 on top of the amazing work of the people credited below. It's free, it always will be, and none of the game assets are mine.
-The skill icons and mod icon are drawn for this mod; some other assets come from other mods for now.
+The skill icons, portrait and mod icon are made for this mod (some AI-generated); some other assets come from other mods for now.
 
 If you made something used here and you're not happy about it, just message me and I'll change it or take the mod down, no hard feelings.
 
@@ -27,9 +27,11 @@ If you made something used here and you're not happy about it, just message me a
 
 ## Icons
 
-- Skill icons and mod icon: drawn for this mod (vector art made in code), based on Sonic / Shadow game imagery © SEGA.
+- AI-generated for this mod (Google Gemini image generation): Chaos Control, Chaos Spear, Doom Spear and Doom Mode icons, and Shadow's portrait.
+- Drawn in code for this mod: Chaos Energy, Chaos Snap, Chaos Boost, Ultimate Life Form and the mod icon.
+- All based on Sonic / Shadow imagery; Shadow the Hedgehog © SEGA.
 
-## Shadow's model, animations, portrait and sound effects
+## Shadow's model, animations and sound effects
 
 From the **ShadowTheHedgehog** mod by **CAG774** (Apache License 2.0), who credits:
 

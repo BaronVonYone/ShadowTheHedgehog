@@ -29,15 +29,15 @@ Requires HedgehogUtils and R2API (see dependencies). RiskOfOptions is optional, 
 
 I can't code. I just really wanted to play Shadow my way in Risk of Rain 2, so I put this together with the help of AI,
 on top of the amazing work of the people credited below. It's free, it always will be, and none of the game assets are mine.
-The skill icons and mod icon are drawn for this mod; some other assets come from other mods for now.
+The skill icons, portrait and mod icon are made for this mod (some AI-generated); some other assets come from other mods for now.
 
 If you made something used here and you're not happy about it, just message me and I'll change it or take the mod down, no hard feelings.
 
 ## Credits
 
 - Code base: the Sonic the Hedgehog mod by **DS-GAMING-SE (ds_gaming)**, Apache 2.0. **HedgehogUtils** by ds_gaming.
-- Skill icons and mod icon: drawn for this mod.
-- Shadow model, animations, portrait and sound effects: the ShadowTheHedgehog mod by **CAG774**, Apache 2.0
+- Skill icons, portrait and mod icon: made for this mod (some AI-generated, some drawn in code).
+- Shadow model, animations and sound effects: the ShadowTheHedgehog mod by **CAG774**, Apache 2.0
   (model by Apoc Hedgie / Random Talking Bush via The Models Resource; animations imported with AdelQ's tools).
 - Voice lines: *Sonic X Shadow Generations* (Sonic Team / SEGA), plus a few from **ShadowVoiceMod** by **Dannyduartemgs**.
 - Mod by **BaronVonYone**. Full credits and list of changes in `CREDITS.md`.
