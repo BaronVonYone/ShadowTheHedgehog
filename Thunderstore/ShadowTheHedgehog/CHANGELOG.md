@@ -1,3 +1,7 @@
+## 1.8.0
+- Chaos Control: darker, softer green screen tint and flash.
+- Chaos Blast with the inhibitor rings off now ends the Ultimate Life Form and empties the gauge. Chaos Blast hits and kills no longer refill the gauge.
+
 ## 1.7.9
 - Shorter character select descriptions so the text no longer runs into the next skill. Full details are on the mod page under "Skills in depth".
 
