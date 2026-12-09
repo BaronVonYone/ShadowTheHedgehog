@@ -30,7 +30,7 @@ Requires HedgehogUtils and R2API (see dependencies). RiskOfOptions is optional, 
 
 I can't code. I just really wanted to play Shadow my way in Risk of Rain 2, so I put this together with the help of AI,
 on top of the amazing work of the people credited below. It's free, it always will be, and none of the game assets are mine.
-The skill icons, portrait and mod icon are made for this mod (some AI-generated); some other assets come from other mods for now.
+The skill icons, portrait and mod icon were made for this mod with the help of AI; the model, animations and sounds come from the mods and games credited below.
 
 If you made something used here and you're not happy about it, just message me and I'll change it or take the mod down, no hard feelings.
 
