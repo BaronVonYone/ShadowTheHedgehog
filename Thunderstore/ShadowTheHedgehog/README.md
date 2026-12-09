@@ -39,7 +39,7 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 - **Tap – Doom Mode:** 10s (+0.7s per level). Damage, attack speed, speed, armor, regen and lifesteal that grow with your level and items. Chaos Snap teleports instantly and Chaos Boost gets twice the teleports.
 - **Doom Spear:** in Doom Mode, Chaos Spear throws orange spears with a dark trail that hit 25% harder. Every hit adds a Doom mark and heals you. At 10 marks the enemy bursts for 20% of its max health (6% for bosses). A marked enemy that dies spreads its marks.
 - **Hold – Chaos Control:** hold until the screen flashes green (2s), then let go. Time slows for 11s: enemies within 100m slow down step by step, up to 80%, and enemy projectiles crawl at 20% speed, including ones fired during it.
-- **Keep holding – Chaos Blast:** goes off by itself after 5s. One big boom: a sphere of energy bursts out from Shadow (40m, grows every level) and every enemy it reaches takes one hit of 1300–5400%. The fuller your boost meter, the harder it hits. In Doom Mode it becomes a Doom Blast that gives each enemy 8 Doom marks and heals you.
+- **Keep holding – Chaos Blast:** goes off by itself after 5s. Shadow slowly gathers his power for 2.5s, then one big boom: a sphere of energy bursts out from Shadow (40m, grows every level) and every enemy it reaches takes one hit of 1300–5400%. The fuller your boost meter, the harder it hits. In Doom Mode it becomes a Doom Blast that gives each enemy 8 Doom marks and heals you.
 - Cooldown: 18s after Doom Mode, 24s after Chaos Control, 30s after Chaos Blast.
 - You take less damage while holding.
 

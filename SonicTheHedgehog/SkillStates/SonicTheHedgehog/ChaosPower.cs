@@ -43,6 +43,7 @@ namespace ShadowTheHedgehog.SkillStates
             if (body.HasBuff(Buffs.limiterBuff)) radius *= doomRadiusMultiplier;
             return Mathf.Min(radius, maxBlastRadius);
         }
+        // The same total the old Chaos Blast dealt (8 bursts of 100-300% + a final 500-3000%), now in one hit
         public static float blastMinDamage = 13f;  // 1300% damage with an empty boost meter (one big hit)
         public static float blastMaxDamage = 54f;  // 5400% damage with a full boost meter
         public static float blastForce = 3000f;
@@ -248,7 +249,8 @@ namespace ShadowTheHedgehog.SkillStates
     public class ChaosBlastDetonate : BaseState
     {
         // ---- Values you can tune ----
-        public static float chargeTime = 0.6f;       // freeze + gathering before it goes off
+        public static float chargeTime = 2.5f;       // Shadow slowly gathers his power before it goes off (like Super Chaos Blast)
+        public static float gatherSize = 12f;        // how big the sphere slowly grows around him while gathering
         public static float expandTime = 0.6f;       // the sphere fills the area this fast; it hits as it goes
         public static float holdTime = 0.25f;        // the full sphere glows this long before fading
         public static float endDelay = 0.35f;
@@ -317,16 +319,18 @@ namespace ShadowTheHedgehog.SkillStates
 
             if (!this.detonated)
             {
-                // Gathering: the sphere throbs at a small size
-                float pulse = 1f + 0.25f * Mathf.Sin(base.fixedAge * 25f);
-                SetIndicator(startRadius * pulse);
+                // Gathering: the sphere slowly swells around Shadow, throbbing faster and faster
+                float g = Mathf.Clamp01(base.fixedAge / chargeTime);
+                float gather = Mathf.Min(gatherSize, this.maxRadius * 0.5f);
+                float pulse = 1f + 0.08f * Mathf.Sin(base.fixedAge * Mathf.Lerp(5f, 22f, g));
+                SetIndicator(Mathf.Lerp(startRadius * 0.5f, gather, g * g) * pulse);
                 if (base.fixedAge >= chargeTime) Detonate();
                 return;
             }
 
             float since = base.fixedAge - this.detonateTime;
             float e = Mathf.Clamp01(since / expandTime);
-            float radius = Mathf.Lerp(startRadius, this.maxRadius, 1f - (1f - e) * (1f - e)); // fast, then easing out
+            float radius = Mathf.Lerp(Mathf.Min(gatherSize, this.maxRadius * 0.5f), this.maxRadius, 1f - (1f - e) * (1f - e)); // fast, then easing out
             SetIndicator(radius);
 
             // The sphere itself is the attack: whatever it reaches gets hit, once
