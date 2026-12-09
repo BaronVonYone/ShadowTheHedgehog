@@ -38,7 +38,7 @@ namespace ShadowTheHedgehog.Modules
                    "< ! > Chaos Boost in the air teleports you forward and keeps your speed. It's your dodge, too." +
                    Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Chaos Power: a quick tap is Doom Mode. Hold until the screen flashes green and let go to stop time. Keep holding and Chaos Blast goes off, stronger the fuller your boost meter is." +
+                   "< ! > Chaos Power: a quick tap is Doom Mode. Hold until the screen flashes green and let go to slow time down. Keep holding and Chaos Blast goes off, stronger the fuller your boost meter is." +
                    Environment.NewLine + Environment.NewLine;
             desc = desc +
                    "< ! > Every hit fills the Limiter Gauge. Once it's a quarter full, take off your inhibitor rings to become the Ultimate Life Form, but don't let it run dry mid-fight." +
