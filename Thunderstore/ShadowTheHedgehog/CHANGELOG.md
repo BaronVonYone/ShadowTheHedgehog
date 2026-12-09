@@ -1,3 +1,7 @@
+## 1.7.8
+- New page text with a short skill list and a "Skills in depth" section.
+- Super Shadow description no longer compares him to other Super forms.
+
 ## 1.7.7
 - Fixed a startup error (left-over Cyloop unlock) that stopped Shadow from loading.
 

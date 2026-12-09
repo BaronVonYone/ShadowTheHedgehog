@@ -1,30 +1,64 @@
 # Shadow the Hedgehog
 
 Adds **Shadow the Hedgehog**, the Ultimate Life Form, as a playable survivor in Risk of Rain 2.
-Strong early, and built to scale into a late-game hyperscaler with levels, items and attack speed.
 
 Works on its own, or side by side with the original **Sonic the Hedgehog** mod: both show up as separate survivors.
 
 ## Skills
 
 - **Chaos Energy (passive):** build Chaos Energy by fighting; kills refill it.
-- **Primary – Chaos Snap:** melee combo; targeting a distant enemy teleports you behind it for a homing strike.
-  Attack speed adds extra slashes.
-- **Secondary – Chaos Spear:** charge up to 3 levels of spears; attack speed fires more of them.
-- **Utility – Chaos Boost / Chaos Control:** fast boost; in the air, Chaos Control zips you forward and keeps your momentum.
-- **Special – Chaos Power:**
-  - **Tap – Doom Mode:** buffs that grow with your level and items, lifesteal, Doom Spears that hit 25% harder, mark, burst and heal.
-  - **Hold until the screen flashes green, then let go – Chaos Control:** time slows down around you.
-  - **Keep holding – Chaos Blast (goes off by itself):** a huge blast that grows with your level; in Doom Mode it becomes a Doom Blast that pulls enemies in.
-- **Ultimate Life Form (X by default):** from 25% of the gauge, take off your inhibitor rings: every Doom power 50% stronger, faster Chaos Spear and Chaos Power. The character select screen lists it with the upgraded skills under it.
-- **Super Shadow (Chaos Emerald artifact):** stronger than Super Sonic; melee throws golden spears, golden Chaos Control, and a map-wide Super Chaos Blast that ends the form and leaves you spent for 5s.
+- **Primary – Chaos Snap:** melee combo; aim at a distant enemy to teleport behind it.
+- **Secondary – Chaos Spear:** charge and throw homing spears.
+- **Utility – Chaos Boost:** run fast; in the air, Chaos Control teleports you forward.
+- **Special – Chaos Power:** tap for Doom Mode, hold for Chaos Control, keep holding for Chaos Blast.
+- **Ultimate Life Form (X):** take off your inhibitor rings and unleash more of your power.
+- **Super Shadow:** transform with the seven Chaos Emeralds.
+
+## Skills in depth
+
+**Chaos Energy (passive)**
+- Hits and kills refill your boost meter, and you build speed running downhill.
+- Dealing damage fills the Limiter Gauge for the Ultimate Life Form.
+
+**Chaos Snap (primary)**
+- A fast melee combo that launches enemies.
+- Aim at a distant enemy to teleport behind it and strike for 600% damage, invincible during the strike. Great for dodging.
+- Attack speed adds extra slashes.
+
+**Chaos Spear (secondary)**
+- Hold to charge up to 3 levels, release to throw homing spears at every enemy in front of you. Spears stun.
+- Level 3 shreds armor and uses all 3 charges. Attack speed adds more spears.
+
+**Chaos Boost (utility)**
+- Spend boost meter to run faster; the faster you are, the bigger the meter.
+- In the air: Chaos Control teleports you ahead, invincible, and keeps your momentum.
+
+**Chaos Power (special)**
+- **Tap – Doom Mode:** 10s (+0.7s per level). Damage, attack speed, speed, armor, regen and lifesteal that grow with your level and items. Chaos Snap teleports instantly and Chaos Boost gets twice the teleports.
+- **Doom Spear:** in Doom Mode, Chaos Spear throws orange spears with a dark trail that hit 25% harder. Every hit adds a Doom mark and heals you. At 10 marks the enemy bursts for 20% of its max health (6% for bosses). A marked enemy that dies spreads its marks.
+- **Hold – Chaos Control:** hold until the screen flashes green (2s), then let go. Time slows for 11s: enemies within 100m slow down step by step, up to 80%, and projectiles crawl at 20% speed.
+- **Keep holding – Chaos Blast:** goes off by itself after 5s. A 40m explosion that grows every level: bursts of 100–300% for 4s, then a final 500–3000%. The fuller your boost meter, the harder it hits. In Doom Mode it becomes a Doom Blast that pulls enemies in and adds Doom marks.
+- You take less damage while holding.
+
+**Ultimate Life Form (X by default)**
+- Usable from 25% of the Limiter Gauge. Take your inhibitor rings off: every Doom Mode power is 50% stronger.
+- Chaos Spear charges twice as fast and pierces. Chaos Control is ready in 1.25s and Chaos Blast in 2.5s. Doom Blast is 50% bigger.
+- The gauge drains, slower every level. Hits give a little back and kills refill it. Run it dry and you're exhausted for 6s.
+- The key can be changed in the options.
+
+**Super Shadow (Chaos Emerald artifact)**
+- Gather all seven Chaos Emeralds and press G to transform.
+- The Ultimate Life Form's power is built in, plus +25% damage, +15% attack speed, +30% speed and +10% crit. No Doom Mode or Ultimate Life Form while Super.
+- Every melee hit throws 2 red-orange Super Spears at nearby enemies.
+- Chaos Control turns golden: slowed enemies take 15% more damage.
+- Super Chaos Blast: 3s of map-wide warning, then 8000% damage to everything within 180m. It ends your Super form, and for 5s you're 40% slower, take 20% more damage and can't use Chaos skills.
 
 Shadow also has voice lines from *Sonic X Shadow Generations* (can be turned off in the options).
 
 ## Installing
 
 Use r2modman / Thunderstore Mod Manager, or copy this folder into `BepInEx/plugins/`.
-Requires HedgehogUtils and R2API (see dependencies). RiskOfOptions is optional, for the in-game settings.
+Requires HedgehogUtils, R2API and RiskOfOptions (see dependencies).
 
 ## A note from me
 

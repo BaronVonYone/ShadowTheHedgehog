@@ -199,7 +199,7 @@ namespace ShadowTheHedgehog.Modules
             LanguageAPI.Add(prefix + "LIST_SUPER_NAME", "<color=#FF8C5A>Super Shadow</color>");
             LanguageAPI.Add(prefix + "LIST_SUPER_DESCRIPTION",
                 "With the <style=cIsUtility>Chaos Emerald</style> artifact: gather all 7 emeralds and press the Super form key (G). " +
-                $"Stronger than any Super form: the <style=cIsDamage>Ultimate Life Form's power built in</style> plus extra damage, attack speed, speed and crit. <style=cIsHealth>No Doom Mode or Ultimate Life Form while Super.</style> " +
+                $"The <style=cIsDamage>Ultimate Life Form's power built in</style> plus extra damage, attack speed, speed and crit. <style=cIsHealth>No Doom Mode or Ultimate Life Form while Super.</style> " +
                 $"Every melee hit throws <style=cIsDamage>{SuperShadow.spearsPerHit} red-orange Super Spears</style> at nearby enemies. Chaos Control turns <style=cIsDamage>golden</style>: slowed enemies take <style=cIsDamage>+{SuperShadow.goldenTimeDamageBonus * 100f:0}% damage</style>. " +
                 $"Chaos Blast becomes the <style=cIsDamage>Super Chaos Blast</style>: {SkillStates.SuperChaosBlast.chargeTime:0}s of warning, then <style=cIsDamage>{SkillStates.SuperChaosBlast.damageCoefficient * 100f:0}%</style> to everything in {SkillStates.SuperChaosBlast.radius:0}m. " +
                 $"It <style=cIsHealth>ends your Super form</style> and for {SuperShadow.spentDuration:0}s you're <style=cIsHealth>{SuperShadow.spentSlow * 100f:0}% slower, take {SuperShadow.spentDamageTaken * 100f:0}% more damage and can't use Chaos skills</style>.");
@@ -221,7 +221,7 @@ namespace ShadowTheHedgehog.Modules
             LanguageAPI.Add(prefix + "LIST_CHAOS_BLAST_DESCRIPTION",
                 $"Keep holding Chaos Power past Chaos Control and it <style=cIsDamage>goes off by itself</style> ({SkillStates.ChaosPower.chaosBlastHoldTime:0}s, {SkillStates.ChaosPower.limiterBlastHoldTime}s with limiters off). A <style=cIsDamage>huge explosion</style> of {SkillStates.ChaosPower.blastRadius:0}m that grows every level: " +
                 $"<style=cIsDamage>{SkillStates.ChaosBlastDetonate.tickMinDamage * 100f:0}-{SkillStates.ChaosBlastDetonate.tickMaxDamage * 100f:0}%</style> bursts for {SkillStates.ChaosBlastDetonate.tickPhaseDuration:0}s, then a final <style=cIsDamage>{SkillStates.ChaosPower.blastMinDamage * 100f:0}-{SkillStates.ChaosPower.blastMaxDamage * 100f:0}%</style>; the fuller your boost meter, the harder it hits. " +
-                Red("Doom Blast") + $": tentacles <style=cIsUtility>drag enemies in</style> and every hit adds Doom marks. Ultimate Life Form: <style=cIsDamage>{(SkillStates.ChaosPower.doomRadiusMultiplier - 1f) * 100f:0}% bigger</style>.");
+                Red("Doom Blast") + $": <style=cIsUtility>pulls enemies in</style> and every hit adds Doom marks. Ultimate Life Form: <style=cIsDamage>{(SkillStates.ChaosPower.doomRadiusMultiplier - 1f) * 100f:0}% bigger</style>.");
             LanguageAPI.Add(prefix + "SPECIAL_GRAND_SLAM_NAME", "Grand Slam");
             string grandSlamDescription =
                 $"<style=cIsUtility>Homing</style>. Dash forward into an enemy to attack with <style=cIsDamage>{100f * StaticValues.grandSlamSpinDamageCoefficient}% damage</style> repeatedly before unleashing a powerful attack from above dealing <style=cIsDamage>{100f * StaticValues.grandSlamFinalDamageCoefficient}% damage</style>";
