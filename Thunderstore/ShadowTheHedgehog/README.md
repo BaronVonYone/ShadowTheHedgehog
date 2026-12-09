@@ -58,7 +58,7 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 - The Ultimate Life Form's power is built in, plus +25% damage, +15% attack speed, +30% speed and +10% crit. No Doom Mode or Ultimate Life Form while Super.
 - Every melee hit throws 2 red-orange Super Spears at nearby enemies.
 - Chaos Control turns golden: slowed enemies take 15% more damage.
-- Super Chaos Blast: 3s of map-wide warning, then 8000% damage to everything within 180m. It ends your Super form, and for 5s you're 40% slower, take 20% more damage and can't use Chaos skills.
+- Super Chaos Blast: a red-orange glow slowly gathers around Shadow for 5s, then sweeps out across the map as a warning zone and goes off 2s later: 8000% damage to everything within 180m. It ends your Super form, and for 5s you're 40% slower, take 20% more damage and can't use Chaos skills.
 
 Shadow also has voice lines from *Sonic X Shadow Generations* (can be turned off in the options).
 

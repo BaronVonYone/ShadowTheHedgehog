@@ -6,6 +6,7 @@
 - Ultimate Life Form cooldown is shown on the X icon: red pulsing border and the seconds left.
 - After the Ultimate Life Form ends, Shadow is tired for 5s: no Chaos Spear or Chaos Power, and air Chaos Control becomes a short air dash (40% distance, no invincibility, costs half the boost bar).
 - Air Chaos Control no longer stuns nearby enemies (it could stun-lock a single enemy).
+- Super Chaos Blast is more cinematic and easier to see: a red-orange glow slowly gathers around Shadow for 5s, then the warning zone sweeps out across the map, brighter and pulsing, and it goes off 2s later (7s in total, was 3s).
 
 ## 1.8.7
 - Chaos Control: enemy projectiles fired during the time slow are slowed too (before, they flew at full speed).

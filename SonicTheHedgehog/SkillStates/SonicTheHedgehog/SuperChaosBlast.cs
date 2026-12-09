@@ -1,4 +1,4 @@
-using EntityStates;
+﻿using EntityStates;
 using RoR2;
 using ShadowTheHedgehog.Components;
 using ShadowTheHedgehog.Modules;
@@ -15,7 +15,10 @@ namespace ShadowTheHedgehog.SkillStates
     public class SuperChaosBlast : BaseState
     {
         // ---- Values you can tune ----
-        public static float chargeTime = 3f;          // warning time before it goes off
+        public static float chargeTime = 7f;          // warning time before it goes off
+        public static float gatherTime = 5f;          // first part: the energy slowly gathers around Shadow
+        public static float gatherSize = 20f;         // how big the glow around Shadow gets while gathering
+        public static float expandTime = 1.4f;        // then it sweeps out across the map this fast; the rest throbs at full size
         public static float radius = 180f;            // most of a stage
         public static float damageCoefficient = 80f;  // 8000% damage
         public static float force = 6000f;
@@ -32,6 +35,8 @@ namespace ShadowTheHedgehog.SkillStates
         private GameObject indicator;
         private CameraTargetParams.CameraParamsOverrideHandle cameraHandle;
         private uint chargeSound;
+        private bool expanding;
+        private System.Collections.Generic.List<Material> tintMaterials = new System.Collections.Generic.List<Material>();
 
         public override void OnEnter()
         {
@@ -61,9 +66,10 @@ namespace ShadowTheHedgehog.SkillStates
                 this.indicator = Object.Instantiate(sphere, this.origin, Quaternion.identity);
                 this.indicator.transform.localScale = Vector3.one * 1f;
                 Tint(this.indicator, warningColor);
+                foreach (Renderer renderer in this.indicator.GetComponentsInChildren<Renderer>(true))
+                    foreach (Material m in renderer.materials) if (m) this.tintMaterials.Add(m);
             }
 
-            this.chargeSound = Util.PlaySound("Play_vagrant_R_charge", base.gameObject);
             Util.PlaySound("Play_shadow_chaosblast_chargeup", base.gameObject);
             base.PlayAnimation("FullBody, Override", "ParryEnter", "Slash.playbackRate", 0.3f);
             ShadowAnimator.Play(base.GetModelTransform(), "Shadow_ChaosBlastCharge", loop: false, stopOnMove: false, holdAtEnd: true, speed: 0.5f, restart: true);
@@ -108,14 +114,40 @@ namespace ShadowTheHedgehog.SkillStates
 
             if (!this.detonated)
             {
-                // The warning zone grows to its full size during the first half of the charge, then throbs
-                float t = Mathf.Clamp01(base.fixedAge / (chargeTime * 0.5f));
-                float size = Mathf.Lerp(4f, radius, 1f - (1f - t) * (1f - t));
-                if (t >= 1f) size *= 1f + 0.015f * Mathf.Sin(base.fixedAge * 18f);
+                // 1) Gathering: a glowing sphere slowly swells around Shadow, pulsing faster and faster.
+                // 2) Then it sweeps out across the map fast, and throbs at full size until it goes off.
+                float size, glow;
+                if (base.fixedAge < gatherTime)
+                {
+                    float g = base.fixedAge / gatherTime;
+                    size = Mathf.Lerp(3f, gatherSize, g * g) * (1f + 0.06f * Mathf.Sin(base.fixedAge * Mathf.Lerp(4f, 16f, g)));
+                    glow = Mathf.Lerp(1.2f, 2.2f, g);
+                }
+                else
+                {
+                    if (!this.expanding)
+                    {
+                        this.expanding = true;
+                        this.chargeSound = Util.PlaySound("Play_vagrant_R_charge", base.gameObject);
+                        if (base.isAuthority) base.AddRecoil(-1f, 1f, -0.5f, 0.5f);
+                    }
+                    float e = Mathf.Clamp01((base.fixedAge - gatherTime) / expandTime);
+                    size = Mathf.Lerp(gatherSize, radius, 1f - (1f - e) * (1f - e) * (1f - e));
+                    if (e >= 1f) size *= 1f + 0.015f * Mathf.Sin(base.fixedAge * 18f);
+                    glow = 2.2f + 0.8f * Mathf.Abs(Mathf.Sin(base.fixedAge * 10f));
+                }
                 if (this.indicator)
                 {
                     this.indicator.transform.position = this.origin;
                     this.indicator.transform.localScale = Vector3.one * size;
+                    Color c = warningColor * glow;
+                    c.a = Mathf.Clamp01(warningColor.a);
+                    foreach (Material m in this.tintMaterials)
+                    {
+                        if (!m) continue;
+                        if (m.HasProperty("_TintColor")) m.SetColor("_TintColor", c);
+                        if (m.HasProperty("_Color")) m.SetColor("_Color", c);
+                    }
                 }
 
                 // Energy gathering around Shadow
@@ -190,6 +222,8 @@ namespace ShadowTheHedgehog.SkillStates
 
         public override void OnExit()
         {
+            foreach (Material m in this.tintMaterials) if (m) Destroy(m);
+            this.tintMaterials.Clear();
             if (this.indicator) Destroy(this.indicator);
             if (this.chargeSound != 0 && !this.detonated) AkSoundEngine.StopPlayingID(this.chargeSound);
             base.PlayAnimation("FullBody, Override", "BufferEmpty");
