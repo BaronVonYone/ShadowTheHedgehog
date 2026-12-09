@@ -116,6 +116,31 @@ namespace ShadowTheHedgehog.Modules
             bombController.allowPrediction = true;
         }
 
+        // Sonic Boom's hit flash with a short hit sound instead of its long explosion tail
+        // (a volley of spears stacked those tails into a sound that hung around after the spears were gone)
+        private static GameObject spearImpactEffect;
+        private static GameObject SpearImpactEffect()
+        {
+            if (spearImpactEffect) return spearImpactEffect;
+            GameObject source = Modules.Assets.sonicBoomImpactEffect;
+            if (!source) return null;
+            spearImpactEffect = PrefabAPI.InstantiateClone(source, "ShadowChaosSpearImpact", false);
+            EffectComponent component = spearImpactEffect.GetComponent<EffectComponent>();
+            if (component)
+            {
+                component.soundName = "Play_mage_m1_impact";
+                Modules.Content.AddEffectDef(new EffectDef
+                {
+                    prefab = spearImpactEffect,
+                    prefabEffectComponent = component,
+                    prefabName = spearImpactEffect.name,
+                    prefabVfxAttributes = spearImpactEffect.GetComponent<VFXAttributes>(),
+                    spawnSoundEventName = component.soundName
+                });
+            }
+            return spearImpactEffect;
+        }
+
         private static void CreateChaosSpear()
         {
             chaosSpearPrefab = CloneProjectilePrefab("LemurianBigFireball", "ChaosSpearProjectile");
@@ -128,7 +153,10 @@ namespace ShadowTheHedgehog.Modules
             impact.destroyOnEnemy = true;
             impact.destroyOnWorld = true;
             impact.lifetime = 1.5f;
-            impact.impactEffect = Modules.Assets.sonicBoomImpactEffect;
+            impact.impactEffect = SpearImpactEffect();
+#pragma warning disable CS0618
+            impact.explosionSoundString = "";
+#pragma warning restore CS0618
             impact.timerAfterImpact = false;
             impact.lifetimeAfterImpact = 0f;
 
@@ -171,7 +199,7 @@ namespace ShadowTheHedgehog.Modules
             if (overlap)
             {
                 overlap.damageCoefficient = 1f;
-                overlap.impactEffect = Modules.Assets.sonicBoomImpactEffect;
+                overlap.impactEffect = SpearImpactEffect();
             }
 
             ProjectileSimple simple = chaosSpearPiercePrefab.GetComponent<ProjectileSimple>();

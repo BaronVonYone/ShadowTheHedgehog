@@ -294,6 +294,9 @@ namespace ShadowTheHedgehog.Modules
 
             boostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowSonicBoostFlash", null, windColor, Color.black, false, 0.9f);
             boostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowSonicBoostAura", null, windColor, Color.black, Color.black, 0.9f);
+            // Shadow always boosts with his orange jet flames (the health-based power boost is off)
+            if (powerBoostAuraEffect) boostAuraEffect = powerBoostAuraEffect;
+            if (powerBoostFlashEffect) boostFlashEffect = powerBoostFlashEffect;
 
             superBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowSonicSuperBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampDroneFire_png).WaitForCompletion(), Color.white, ShadowTheHedgehogCharacter.superSonicColor, true, 1.25f);
             superBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowSonicSuperBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampDroneFire_png).WaitForCompletion(), Color.white, ShadowTheHedgehogCharacter.superSonicColor, new Color(1f, 0.8f, 0.6f), 1.25f);

@@ -91,11 +91,7 @@ namespace ShadowTheHedgehog.SkillStates
 
         public override Material GetOverlayMaterial()
         {
-            if (((PowerBoostLogic)boostLogic).powerBoosting)
-            {
-                return Modules.Assets.powerBoostOverlay ? Modules.Assets.powerBoostOverlay : LegacyResourcesAPI.Load<Material>("Materials/matOnHelfire"); // orange jet glow
-            }
-            return null;
+            return Modules.Assets.powerBoostOverlay; // Shadow's orange jet glow, every boost
         }
         public override GameObject GetAuraPrefab()
         {

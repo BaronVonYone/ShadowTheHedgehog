@@ -1,4 +1,4 @@
-using RoR2;
+﻿using RoR2;
 using RoR2.UI;
 using TMPro;
 using UnityEngine;
@@ -19,6 +19,9 @@ namespace ShadowTheHedgehog.Components
         public static string iconName = "icoUltimateLifeForm";        // inhibitor rings icon (ShadowAssets/Icons)
         public static Color unusableColor = new Color(0.45f, 0.45f, 0.45f);
         public static Color glowColor = new Color(1f, 0.25f, 0.1f);    // limiters-off glow
+        public static Color cooldownColor = new Color(1f, 0.05f, 0.05f); // red pulsing border while recharging
+        private bool wasOnCooldown;
+        private float cooldownEnd;
         public static Color fullGlowColor = new Color(1f, 0.8f, 0.15f); // pulsing glow when the gauge is full
         public static float gapAboveBar = 0.75f;                       // space above the skill bar, in icon heights
         public static string title = "Ultimate Life Form [X]";
@@ -71,7 +74,17 @@ namespace ShadowTheHedgehog.Components
             int gauge = this.shadow.Gauge;
             float fill = Mathf.Clamp01(gauge / (float)ShadowPowerController.maxGauge);
             bool active = this.shadow.LimitersOff;
-            bool usable = !active && gauge >= ShadowPowerController.minGaugeToActivate;
+            // Recharging after the Ultimate Life Form ended: red pulsing border + seconds left
+            bool onCooldown = !active && this.shadow.GetComponent<CharacterBody>() && this.shadow.GetComponent<CharacterBody>().HasBuff(Modules.Buffs.limiterCooldownDebuff);
+            if (onCooldown && !this.wasOnCooldown) this.cooldownEnd = Time.time + ShadowPowerController.ultimateCooldown;
+            this.wasOnCooldown = onCooldown;
+            float cooldownLeft = 0f;
+            if (onCooldown)
+            {
+                cooldownLeft = UnityEngine.Networking.NetworkServer.active ? this.shadow.UltimateCooldown : Mathf.Max(0f, this.cooldownEnd - Time.time);
+                if (cooldownLeft <= 0f) cooldownLeft = 0.1f;
+            }
+            bool usable = !active && !onCooldown && gauge >= ShadowPowerController.minGaugeToActivate;
             bool full = gauge >= ShadowPowerController.maxGauge;
 
             // Flash + sound the moment it becomes usable
@@ -100,13 +113,17 @@ namespace ShadowTheHedgehog.Components
                 this.sweep.enabled = fill < 1f;
                 this.sweep.color = new Color(1f, 1f, 1f, fill);
             }
-            if (this.percentText) this.percentText.text = (full && !active) ? "" : gauge.ToString();
+            if (this.percentText)
+            {
+                this.percentText.text = onCooldown ? $"<color=#FF4040>{Mathf.CeilToInt(cooldownLeft)}s</color>"
+                    : (full && !active) ? "" : gauge.ToString();
+            }
 
             if (this.glow)
             {
                 float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 8f);
-                Color c = active ? glowColor : fullGlowColor;
-                c.a = active ? Mathf.Lerp(0.45f, 0.75f, pulse) : (full ? Mathf.Lerp(0.3f, 0.85f, pulse) : 0f);
+                Color c = onCooldown ? cooldownColor : active ? glowColor : fullGlowColor;
+                c.a = onCooldown ? Mathf.Lerp(0.35f, 0.8f, pulse) : active ? Mathf.Lerp(0.45f, 0.75f, pulse) : (full ? Mathf.Lerp(0.3f, 0.85f, pulse) : 0f);
                 this.glow.color = c;
                 this.glow.enabled = c.a > 0f;
             }

@@ -33,7 +33,7 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 **Chaos Boost (utility)**
 - Spend boost meter to run faster; the faster you are, the bigger the meter.
 - In the air: Chaos Control teleports you ahead, invincible, and keeps your momentum.
-- Above 90% health you power boost: orange jet flames and a glow around Shadow.
+- Boosting shows orange jet flames and a glow around Shadow.
 
 **Chaos Power (special)**
 - **Tap – Doom Mode:** 10s (+0.7s per level). Damage, attack speed, speed, armor, regen and lifesteal that grow with your level and items. Chaos Snap teleports instantly and Chaos Boost gets twice the teleports.
@@ -49,7 +49,7 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 - The gauge drains, slower every level. Hits give a little back and kills refill it. Run it dry and you're exhausted for 6s.
 - Chaos Blast with the rings off uses up the Ultimate Life Form: it ends when the blast is over and the gauge is emptied. The blast itself gives no gauge back.
 - Press X again to turn back early with a shockwave that grows with the gauge you have left. The shockwave gives no gauge back.
-- After it ends (however it ends), it needs 30s to recharge before you can use it again.
+- After it ends (however it ends), it needs 30s to recharge before you can use it again. The X icon gets a red pulsing border and shows the seconds left.
 - The key can be changed in the options.
 
 **Super Shadow (Chaos Emerald artifact)**

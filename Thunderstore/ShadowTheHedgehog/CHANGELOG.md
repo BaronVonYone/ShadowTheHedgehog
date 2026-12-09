@@ -2,7 +2,8 @@
 - Visual update for Shadow.
 - Super Shadow teleports with Chaos Snap too, like in Doom Mode and the Ultimate Life Form.
 - Chaos Snap turns the camera to face the enemy you appear behind (can be turned off in the options).
-- Chaos Spear no longer leaves a humming flight sound after the spears are gone.
+- Chaos Spear no longer leaves a sound hanging after the spears are gone (shorter hit sound, no flight hum).
+- Ultimate Life Form cooldown is shown on the X icon: red pulsing border and the seconds left.
 
 ## 1.8.7
 - Chaos Control: enemy projectiles fired during the time slow are slowed too (before, they flew at full speed).
