@@ -4,7 +4,7 @@
 - Air Chaos Control no longer stuns nearby enemies (it could stun-lock a single enemy).
 - Super Chaos Blast: an orange-gold sphere slowly gathers around Shadow for 5s, then sweeps out across the map, brighter and pulsing, and goes off 2s later (7s in total, was 3s). No more explosions inside the sphere while it charges. Reach raised from 180m to 250m.
 - Super Spears are golden and thicker.
-- Chaos Blast is one big boom now: Shadow slowly gathers his power for 2.5s, then the sphere bursts out from Shadow and every enemy it reaches takes one hit (1300–5400%, exactly the old total of all the explosions added up). No more 4s string of explosions. Doom Blast gives each enemy 8 Doom marks at once instead of pulling them in.
+- Chaos Blast is one big boom now: a sphere grows steadily from Shadow out to the full size of the explosion in 2.5s, then it goes off and every enemy inside takes one hit (1300–5400%, exactly the old total of all the explosions added up). No more 4s string of explosions. Doom Blast gives each enemy 8 Doom marks at once instead of pulling them in.
 - Chaos Blast in the Ultimate Life Form glows amber-gold with a red edge (Doom Mode stays dark crimson, Super stays bright gold).
 - Chaos Spear sound fix: the spears themselves are silent now (no fireball booms on impact), so only Shadow's own Chaos Spear sound plays. The charge-up sound stops when you throw, and a big volley no longer stacks one sound per spear.
 

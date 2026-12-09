@@ -244,15 +244,13 @@ namespace ShadowTheHedgehog.SkillStates
     // and it ends with one big explosion.
     //   Ticks:  8 hits over 4s of 100-300% (based on the boost meter)
     //   Finale: 500-3000% (based on the boost meter). Limiters off: free and always full power.
-    // Chaos Blast: one big boom. Shadow gathers his power for a moment, then a sphere of energy bursts out
-    // from him; every enemy takes one big hit the moment the sphere's edge reaches it. No string of explosions.
+    // Chaos Blast: one big boom. A sphere of energy grows steadily from Shadow out to the full size of the
+    // explosion; when it's full it goes off and everything inside takes one big hit. No string of explosions.
     public class ChaosBlastDetonate : BaseState
     {
         // ---- Values you can tune ----
-        public static float chargeTime = 2.5f;       // Shadow slowly gathers his power before it goes off (like Super Chaos Blast)
-        public static float gatherSize = 12f;        // how big the sphere slowly grows around him while gathering
-        public static float expandTime = 0.6f;       // the sphere fills the area this fast; it hits as it goes
-        public static float holdTime = 0.25f;        // the full sphere glows this long before fading
+        public static float chargeTime = 2.5f;       // the sphere grows steadily from Shadow to full size in this time, then it goes off
+        public static float holdTime = 0.3f;         // the full sphere flares this long before fading
         public static float endDelay = 0.35f;
         public static float startRadius = 4f;
         public static float cameraDistance = 26f;    // camera pulls back this far while it goes off
@@ -319,26 +317,25 @@ namespace ShadowTheHedgehog.SkillStates
 
             if (!this.detonated)
             {
-                // Gathering: the sphere slowly swells around Shadow, throbbing faster and faster
+                // Charging: the sphere grows steadily from Shadow out to the full size of the explosion
                 float g = Mathf.Clamp01(base.fixedAge / chargeTime);
-                float gather = Mathf.Min(gatherSize, this.maxRadius * 0.5f);
-                float pulse = 1f + 0.08f * Mathf.Sin(base.fixedAge * Mathf.Lerp(5f, 22f, g));
-                SetIndicator(Mathf.Lerp(startRadius * 0.5f, gather, g * g) * pulse);
+                float pulse = 1f + 0.03f * Mathf.Sin(base.fixedAge * Mathf.Lerp(6f, 24f, g));
+                SetIndicator(Mathf.Lerp(startRadius * 0.5f, this.maxRadius, g) * pulse);
                 if (base.fixedAge >= chargeTime) Detonate();
                 return;
             }
 
+            // Full: one boom, everything inside the sphere gets hit once
             float since = base.fixedAge - this.detonateTime;
-            float e = Mathf.Clamp01(since / expandTime);
-            float radius = Mathf.Lerp(Mathf.Min(gatherSize, this.maxRadius * 0.5f), this.maxRadius, 1f - (1f - e) * (1f - e)); // fast, then easing out
-            SetIndicator(radius);
+            if (!this.finished)
+            {
+                if (NetworkServer.active) HitInside(this.maxRadius);
+                Finish();
+            }
+            SetIndicator(this.maxRadius * (1f + 0.06f * Mathf.Clamp01(since / holdTime))); // a little flare as it goes off
 
-            // The sphere itself is the attack: whatever it reaches gets hit, once
-            if (NetworkServer.active && !this.finished) HitInside(radius);
-            if (e >= 1f && !this.finished) Finish();
-
-            if (since >= expandTime + holdTime && this.indicator) Destroy(this.indicator);
-            if (base.isAuthority && since >= expandTime + holdTime + endDelay) this.outer.SetNextStateToMain();
+            if (since >= holdTime && this.indicator) Destroy(this.indicator);
+            if (base.isAuthority && since >= holdTime + endDelay) this.outer.SetNextStateToMain();
         }
 
         private void SetIndicator(float radius)
@@ -367,7 +364,7 @@ namespace ShadowTheHedgehog.SkillStates
             {
                 EffectManager.SpawnEffect(burst, new EffectData { origin = this.origin, scale = 18f * Mathf.Sqrt(this.maxRadius / ChaosPower.blastRadius) }, false);
             }
-            base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", expandTime + holdTime + endDelay);
+            base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", holdTime + endDelay);
             if (base.isAuthority) base.AddRecoil(-3f, 3f, -1.5f, 1.5f);
 
             if (!NetworkServer.active) return;
