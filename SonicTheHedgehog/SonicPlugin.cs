@@ -268,6 +268,10 @@ namespace ShadowTheHedgehog
                 {
                     stats.armorAdd += 100f;    // 50% less damage taken while holding the special
                 }
+                if (self.HasBuff(Buffs.blastChargeBuff))
+                {
+                    stats.armorAdd += 200f;    // charging a Chaos Blast: 300 armor in total, 75% less damage taken
+                }
                 int slowStacks = self.GetBuffCount(Buffs.chaosControlSlowDebuff);
                 if (slowStacks > 0)
                 {

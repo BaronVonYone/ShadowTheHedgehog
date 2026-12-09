@@ -19,6 +19,7 @@ namespace ShadowTheHedgehog.Modules
         internal static BuffDef limiterCooldownDebuff;
         internal static BuffDef ultimateTiredDebuff; // a few seconds after the Ultimate Life Form ends: no Chaos skills, air dash only
         internal static BuffDef chaosChargeBuff;
+        internal static BuffDef blastChargeBuff; // while a Chaos Blast charges: extra armor on top of chaosChargeBuff
         internal static BuffDef chaosControlBuff;
         internal static BuffDef chaosControlSlowDebuff;
         internal static BuffDef superSpentDebuff;   // after Super Chaos Blast: slower, takes more damage, no Chaos skills
@@ -63,6 +64,9 @@ namespace ShadowTheHedgehog.Modules
             chaosChargeBuff = AddNewBuff("bdShadowChaosCharge",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/ArmorBoost").iconSprite,
                 new Color(1f, 0.15f, 0.15f), false, false);
+            blastChargeBuff = AddNewBuff("bdShadowBlastCharge",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/ArmorBoost").iconSprite,
+                new Color(1f, 0.6f, 0.15f), false, false);
             chaosControlBuff = AddNewBuff("bdShadowChaosControl",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/HiddenInvincibility").iconSprite,
                 new Color(0.6f, 0.9f, 1f), false, false);

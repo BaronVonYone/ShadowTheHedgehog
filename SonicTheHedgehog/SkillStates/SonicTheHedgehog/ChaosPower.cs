@@ -249,7 +249,7 @@ namespace ShadowTheHedgehog.SkillStates
     public class ChaosBlastDetonate : BaseState
     {
         // ---- Values you can tune ----
-        public static float chargeTime = 2.5f;       // the sphere grows steadily from Shadow to full size in this time, then it goes off
+        public static float chargeTime = 3.5f;       // the sphere grows steadily from Shadow to full size in this time, then it goes off
         public static float holdTime = 0.3f;         // the full sphere flares this long before fading
         public static float endDelay = 0.35f;
         public static float startRadius = 4f;
@@ -283,6 +283,7 @@ namespace ShadowTheHedgehog.SkillStates
             float sizeScale = this.maxRadius / ChaosPower.blastRadius;
             if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
             if (NetworkServer.active) base.characterBody.AddBuff(Buffs.chaosChargeBuff); // keeps the +armor until it's over
+            if (NetworkServer.active) base.characterBody.AddBuff(Buffs.blastChargeBuff); // 75% less damage taken while it charges
 
             if (base.cameraTargetParams)
             {
@@ -428,6 +429,7 @@ namespace ShadowTheHedgehog.SkillStates
         {
             this.finished = true;
             if (NetworkServer.active && base.characterBody.HasBuff(Buffs.chaosChargeBuff)) base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
+            if (NetworkServer.active && base.characterBody.HasBuff(Buffs.blastChargeBuff)) base.characterBody.RemoveBuff(Buffs.blastChargeBuff);
         }
 
         public override void OnExit()
@@ -437,6 +439,7 @@ namespace ShadowTheHedgehog.SkillStates
             ShadowAnimator.Stop(base.GetModelTransform());
             if (base.cameraTargetParams) base.cameraTargetParams.RemoveParamsOverride(this.cameraHandle, 0.8f);
             if (NetworkServer.active && base.characterBody.HasBuff(Buffs.chaosChargeBuff)) base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
+            if (NetworkServer.active && base.characterBody.HasBuff(Buffs.blastChargeBuff)) base.characterBody.RemoveBuff(Buffs.blastChargeBuff);
             if (NetworkServer.active)
             {
                 ShadowPowerController shadow = base.GetComponent<ShadowPowerController>();

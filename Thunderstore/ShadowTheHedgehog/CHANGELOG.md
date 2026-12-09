@@ -2,9 +2,10 @@
 - Chaos Blast starts after 4s of holding Chaos Power (was 5s). Chaos Control still comes at 2s.
 - After the Ultimate Life Form ends, Shadow is tired for 5s: no Chaos Spear or Chaos Power, and air Chaos Control becomes a short air dash (40% distance, no invincibility, costs half the boost bar).
 - Air Chaos Control no longer stuns nearby enemies (it could stun-lock a single enemy).
-- Super Chaos Blast: an orange-gold sphere slowly gathers around Shadow for 5s, then sweeps out across the map, brighter and pulsing, and goes off 2s later (7s in total, was 3s). No more explosions inside the sphere while it charges. Reach raised from 180m to 250m.
+- Super Chaos Blast: an orange-gold sphere grows steadily from Shadow across the map for 8.5s (was 3s), glowing brighter, then one big golden boom. No explosions inside the sphere while it charges, and no blue Wandering Vagrant lightning. Reach raised from 180m to 250m.
 - Super Spears are golden and thicker.
-- Chaos Blast is one big boom now: a sphere grows steadily from Shadow out to the full size of the explosion in 2.5s, then it goes off and every enemy inside takes one hit (1300–5400%, exactly the old total of all the explosions added up). No more 4s string of explosions. Doom Blast gives each enemy 8 Doom marks at once instead of pulling them in.
+- Chaos Blast is one big boom now: a sphere grows steadily from Shadow out to the full size of the explosion in 3.5s, then it goes off and every enemy inside takes one hit (1300–5400%, exactly the old total of all the explosions added up). No more 4s string of explosions. Doom Blast gives each enemy 8 Doom marks at once instead of pulling them in.
+- Shadow takes 75% less damage while a Chaos Blast or Super Chaos Blast charges (50% while holding Chaos Power, as before).
 - Chaos Blast in the Ultimate Life Form glows amber-gold with a red edge (Doom Mode stays dark crimson, Super stays bright gold).
 - Chaos Spear sound fix: the spears themselves are silent now (no fireball booms on impact), so only Shadow's own Chaos Spear sound plays. The charge-up sound stops when you throw, and a big volley no longer stacks one sound per spear.
 

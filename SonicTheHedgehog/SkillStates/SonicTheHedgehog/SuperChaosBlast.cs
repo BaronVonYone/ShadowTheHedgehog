@@ -15,10 +15,7 @@ namespace ShadowTheHedgehog.SkillStates
     public class SuperChaosBlast : BaseState
     {
         // ---- Values you can tune ----
-        public static float chargeTime = 7f;          // warning time before it goes off
-        public static float gatherTime = 5f;          // first part: the energy slowly gathers around Shadow
-        public static float gatherSize = 30f;         // how big the glow around Shadow gets while gathering
-        public static float expandTime = 1.4f;        // then it sweeps out across the map this fast; the rest throbs at full size
+        public static float chargeTime = 8.5f;        // the sphere grows steadily from Shadow to full size in this time, then it goes off
         public static float radius = 250f;            // nearly the whole stage
         public static float damageCoefficient = 80f;  // 8000% damage
         public static float force = 6000f;
@@ -46,6 +43,7 @@ namespace ShadowTheHedgehog.SkillStates
             this.origin = base.characterBody.corePosition;
             if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
             if (NetworkServer.active) base.characterBody.AddBuff(Buffs.chaosChargeBuff);
+            if (NetworkServer.active) base.characterBody.AddBuff(Buffs.blastChargeBuff); // 75% less damage taken while it charges
 
             if (base.cameraTargetParams)
             {
@@ -114,28 +112,15 @@ namespace ShadowTheHedgehog.SkillStates
 
             if (!this.detonated)
             {
-                // 1) Gathering: a glowing sphere slowly swells around Shadow, pulsing faster and faster.
-                // 2) Then it sweeps out across the map fast, and throbs at full size until it goes off.
-                float size, glow;
-                if (base.fixedAge < gatherTime)
+                // The sphere grows steadily from Shadow out to the full size of the blast, glowing brighter as it goes
+                float g = Mathf.Clamp01(base.fixedAge / chargeTime);
+                if (!this.expanding && g >= 0.6f)
                 {
-                    float g = base.fixedAge / gatherTime;
-                    size = Mathf.Lerp(3f, gatherSize, g * g) * (1f + 0.06f * Mathf.Sin(base.fixedAge * Mathf.Lerp(4f, 16f, g)));
-                    glow = Mathf.Lerp(1.2f, 2.2f, g);
+                    this.expanding = true; // the Vagrant's charge-up sound for the last part
+                    this.chargeSound = Util.PlaySound("Play_vagrant_R_charge", base.gameObject);
                 }
-                else
-                {
-                    if (!this.expanding)
-                    {
-                        this.expanding = true;
-                        this.chargeSound = Util.PlaySound("Play_vagrant_R_charge", base.gameObject);
-                        if (base.isAuthority) base.AddRecoil(-1f, 1f, -0.5f, 0.5f);
-                    }
-                    float e = Mathf.Clamp01((base.fixedAge - gatherTime) / expandTime);
-                    size = Mathf.Lerp(gatherSize, radius, 1f - (1f - e) * (1f - e) * (1f - e));
-                    if (e >= 1f) size *= 1f + 0.015f * Mathf.Sin(base.fixedAge * 18f);
-                    glow = 2.2f + 0.8f * Mathf.Abs(Mathf.Sin(base.fixedAge * 10f));
-                }
+                float size = Mathf.Lerp(3f, radius, g) * (1f + 0.02f * Mathf.Sin(base.fixedAge * Mathf.Lerp(4f, 18f, g)));
+                float glow = Mathf.Lerp(1.2f, 3f, g);
                 if (this.indicator)
                 {
                     this.indicator.transform.position = this.origin;
@@ -170,21 +155,11 @@ namespace ShadowTheHedgehog.SkillStates
             Util.PlaySound("Play_shadow_chaosblast_explosion", base.gameObject);
             Util.PlaySound("Play_item_use_BFG_explode", base.gameObject);
             ScreenFlash.Play(flashColor, 1.6f);
-            if (vagrantExplosion)
+            // One big golden burst on Shadow (no Wandering Vagrant lightning, no scattered explosions)
+            GameObject burst = DoomPowers.ultimateBurstEffect ? DoomPowers.ultimateBurstEffect : ChaosBlastEffects.burstEffect;
+            if (burst)
             {
-                EffectManager.SpawnEffect(vagrantExplosion, new EffectData { origin = this.origin, scale = radius }, false);
-            }
-            if (ChaosBlastEffects.burstEffect)
-            {
-                for (int i = 0; i < 24; i++)
-                {
-                    Vector2 flat = Random.insideUnitCircle * radius * 0.8f;
-                    EffectManager.SpawnEffect(ChaosBlastEffects.burstEffect, new EffectData
-                    {
-                        origin = this.origin + new Vector3(flat.x, Random.Range(-5f, 15f), flat.y),
-                        scale = Random.Range(15f, 30f)
-                    }, false);
-                }
+                EffectManager.SpawnEffect(burst, new EffectData { origin = this.origin, scale = 40f }, false);
             }
             base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", endDelay);
             if (base.isAuthority) base.AddRecoil(-4f, 4f, -2f, 2f);
@@ -206,6 +181,7 @@ namespace ShadowTheHedgehog.SkillStates
                 attackerFiltering = AttackerFiltering.NeverHitSelf,
             }.Fire();
             if (base.characterBody.HasBuff(Buffs.chaosChargeBuff)) base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
+            if (base.characterBody.HasBuff(Buffs.blastChargeBuff)) base.characterBody.RemoveBuff(Buffs.blastChargeBuff);
             SuperShadow.SpendServer(base.characterBody); // Super form ends, Shadow is spent
         }
 
@@ -219,6 +195,7 @@ namespace ShadowTheHedgehog.SkillStates
             ShadowAnimator.Stop(base.GetModelTransform());
             if (base.cameraTargetParams) base.cameraTargetParams.RemoveParamsOverride(this.cameraHandle, 1f);
             if (NetworkServer.active && base.characterBody.HasBuff(Buffs.chaosChargeBuff)) base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
+            if (NetworkServer.active && base.characterBody.HasBuff(Buffs.blastChargeBuff)) base.characterBody.RemoveBuff(Buffs.blastChargeBuff);
             base.OnExit();
         }
 
