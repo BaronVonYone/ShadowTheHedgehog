@@ -260,6 +260,7 @@ namespace ShadowTheHedgehog.SkillStates
         private bool detonated;
         private bool finished;
         private float detonateTime;
+        private float detonateAge;
         private float damageCoefficient; // server only
         private bool crit;
         private float spin;
@@ -314,14 +315,8 @@ namespace ShadowTheHedgehog.SkillStates
         {
             base.FixedUpdate();
             if (base.isAuthority && base.characterMotor) base.characterMotor.velocity = Vector3.zero;
-            this.spin = (this.spin + 25f * Time.fixedDeltaTime) % 360f;
-
             if (!this.detonated)
             {
-                // Charging: the sphere grows steadily from Shadow out to the full size of the explosion
-                float g = Mathf.Clamp01(base.fixedAge / chargeTime);
-                float pulse = 1f + 0.03f * Mathf.Sin(base.fixedAge * Mathf.Lerp(6f, 24f, g));
-                SetIndicator(Mathf.Lerp(startRadius * 0.5f, this.maxRadius, g) * pulse);
                 if (base.fixedAge >= chargeTime) Detonate();
                 return;
             }
@@ -333,10 +328,25 @@ namespace ShadowTheHedgehog.SkillStates
                 if (NetworkServer.active) HitInside(this.maxRadius);
                 Finish();
             }
-            SetIndicator(this.maxRadius * (1f + 0.06f * Mathf.Clamp01(since / holdTime))); // a little flare as it goes off
-
             if (since >= holdTime && this.indicator) Destroy(this.indicator);
             if (base.isAuthority && since >= holdTime + endDelay) this.outer.SetNextStateToMain();
+        }
+
+        // The sphere is moved every frame (not 50 times a second), so it grows smoothly at a steady speed
+        public override void Update()
+        {
+            base.Update();
+            this.spin = (this.spin + 25f * Time.deltaTime) % 360f;
+            if (!this.detonated)
+            {
+                // Charging: the sphere grows steadily from Shadow out to the full size of the explosion
+                SetIndicator(Mathf.Lerp(startRadius * 0.5f, this.maxRadius, Mathf.Clamp01(base.age / chargeTime)));
+            }
+            else
+            {
+                float since = base.age - this.detonateAge;
+                SetIndicator(this.maxRadius * (1f + 0.06f * Mathf.Clamp01(since / holdTime))); // a little flare as it goes off
+            }
         }
 
         private void SetIndicator(float radius)
@@ -351,6 +361,7 @@ namespace ShadowTheHedgehog.SkillStates
         {
             this.detonated = true;
             this.detonateTime = base.fixedAge;
+            this.detonateAge = base.age;
 
             // One big boom, seen and heard by everyone (this runs on every player's game)
             Util.PlaySound("Play_shadow_chaosblast_explosion", base.gameObject);

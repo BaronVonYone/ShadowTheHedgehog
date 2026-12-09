@@ -105,6 +105,25 @@ namespace ShadowTheHedgehog.SkillStates
             foreach (Light light in target.GetComponentsInChildren<Light>(true)) light.color = color;
         }
 
+        // The sphere is moved every frame (not 50 times a second), so it grows smoothly at a steady speed
+        // and its glow brightens evenly, with no wobble
+        public override void Update()
+        {
+            base.Update();
+            if (this.detonated || !this.indicator) return;
+            float g = Mathf.Clamp01(base.age / chargeTime);
+            this.indicator.transform.position = this.origin;
+            this.indicator.transform.localScale = Vector3.one * Mathf.Lerp(3f, radius, g);
+            Color c = warningColor * Mathf.Lerp(1.2f, 3f, g);
+            c.a = Mathf.Clamp01(warningColor.a);
+            foreach (Material m in this.tintMaterials)
+            {
+                if (!m) continue;
+                if (m.HasProperty("_TintColor")) m.SetColor("_TintColor", c);
+                if (m.HasProperty("_Color")) m.SetColor("_Color", c);
+            }
+        }
+
         public override void FixedUpdate()
         {
             base.FixedUpdate();
@@ -119,22 +138,6 @@ namespace ShadowTheHedgehog.SkillStates
                     this.expanding = true; // the Vagrant's charge-up sound for the last part
                     this.chargeSound = Util.PlaySound("Play_vagrant_R_charge", base.gameObject);
                 }
-                float size = Mathf.Lerp(3f, radius, g) * (1f + 0.02f * Mathf.Sin(base.fixedAge * Mathf.Lerp(4f, 18f, g)));
-                float glow = Mathf.Lerp(1.2f, 3f, g);
-                if (this.indicator)
-                {
-                    this.indicator.transform.position = this.origin;
-                    this.indicator.transform.localScale = Vector3.one * size;
-                    Color c = warningColor * glow;
-                    c.a = Mathf.Clamp01(warningColor.a);
-                    foreach (Material m in this.tintMaterials)
-                    {
-                        if (!m) continue;
-                        if (m.HasProperty("_TintColor")) m.SetColor("_TintColor", c);
-                        if (m.HasProperty("_Color")) m.SetColor("_Color", c);
-                    }
-                }
-
 
                 if (base.fixedAge >= chargeTime) Detonate();
                 return;
