@@ -37,10 +37,11 @@ If you made something used here and you're not happy about it, just message me a
 ## Credits
 
 - Code base: the Sonic the Hedgehog mod by **DS-GAMING-SE (ds_gaming)**, Apache 2.0. **HedgehogUtils** by ds_gaming.
-- Skill icons, portrait and mod icon: made for this mod (some AI-generated, some drawn in code).
+- Skill icons and portrait: AI-generated for this mod; mod icon drawn in code.
 - Shadow model, animations and sound effects: the ShadowTheHedgehog mod by **CAG774**, Apache 2.0
   (model by Apoc Hedgie / Random Talking Bush via The Models Resource; animations imported with AdelQ's tools).
 - Voice lines: *Sonic X Shadow Generations* (Sonic Team / SEGA), plus a few from **ShadowVoiceMod** by **Dannyduartemgs**.
+- Inspiration: **SasukeMangekyouMod** by **Zerneas** (skill list layout, gauge skill icon, voice lines) and CAG774's Shadow mod.
 - Mod by **BaronVonYone**. Full credits and list of changes in `CREDITS.md`.
 
 Shadow the Hedgehog is © SEGA. Risk of Rain 2 is © Hopoo Games / Gearbox. This is a free, non-commercial fan mod,

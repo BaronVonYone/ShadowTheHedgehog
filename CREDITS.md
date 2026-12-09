@@ -27,8 +27,9 @@ If you made something used here and you're not happy about it, just message me a
 
 ## Icons
 
-- AI-generated for this mod (Google Gemini image generation): Chaos Energy, Chaos Snap, Chaos Spear, Doom Spear, Chaos Control and Doom Mode icons, and Shadow's portrait.
-- Drawn in code for this mod: Chaos Boost, Ultimate Life Form and the mod icon.
+- AI-generated for this mod (Google Gemini image generation): Chaos Energy, Chaos Snap, Chaos Spear, Doom Spear, Chaos Boost,
+  Chaos Control, Chaos Blast, Doom Mode and Ultimate Life Form icons, and Shadow's portrait.
+- Drawn in code for this mod: the mod icon.
 - All based on Sonic / Shadow imagery; Shadow the Hedgehog © SEGA.
 
 ## Shadow's model, animations and sound effects
@@ -39,6 +40,7 @@ From the **ShadowTheHedgehog** mod by **CAG774** (Apache License 2.0), who credi
   (export script / mouth fixes by **Random Talking Bush**).
 - **Animations:** *Sonic X Shadow Generations*, imported with the Hedgehog Engine PXD Animation Tools by **AdelQ** and contributors.
 - **Sound effects:** *Shadow the Hedgehog* (2005), *Sonic X Shadow Generations* and *Sonic the Hedgehog* (2006).
+- **Super Shadow texture:** from CAG774's mod, recolored here to a darker, movie-style look.
 
 All of these © SEGA / Sonic Team.
 
@@ -50,15 +52,19 @@ All of these © SEGA / Sonic Team.
 
 ## Effects
 
-- Skill effects (Chaos Blast, Doom Blast, Chaos Spear, flames, overlays, tentacles) are recolored or built from
-  Risk of Rain 2's own effects and materials © Hopoo Games / Gearbox.
+- Skill effects (Chaos Blast, Doom Blast, Chaos Spear, flames, overlays, tentacles, the character select flash) are recolored
+  or built from Risk of Rain 2's own effects and materials © Hopoo Games / Gearbox.
+- Super Chaos Blast uses the Wandering Vagrant's nova warning zone, explosion and sounds from Risk of Rain 2.
 
 ## Inspiration
 
 - **ShadowTheHedgehog** by **CAG774**: the Shadow survivor itself, Chaos Snap homing, Chaos Control momentum
   and the multi-hit Chaos Blast.
-- The **Sasuke** survivor mod: the gauge on its own key shown as an extra skill icon, and the skill text style.
-- *Sonic X Shadow Generations*: Doom Powers (Doom Spears, Doom Blast tentacles) and the green Chaos Control time stop.
+- **SasukeMangekyouMod** by **Zerneas**: the gauge on its own key shown as an extra skill icon, the character select
+  skill list with a transformation section and its upgraded skills under it, the extra loadout row, frequent voice lines
+  and the skill text style. No code was copied; the ideas were rebuilt for Shadow.
+- *Sonic X Shadow Generations*: Doom Powers (Doom Spears, Doom Blast tentacles) and the green Chaos Control time slow.
+- The *Sonic the Hedgehog* movies: Super Shadow's look.
 
 ## Changes from the original Sonic mod (Apache 2.0, section 4b)
 
@@ -76,6 +82,13 @@ Modified or added by BaronVonYone:
 - **Passive – Chaos Energy** and **Limiter Release → Ultimate Life Form** with its gauge, HUD and skill icon
   (`Components/ShadowPowerController.cs`, `Components/LimiterGaugeHUD.cs`, `Components/LimiterSkillIcon.cs`, `LimiterRelease.cs`).
 - **Voice lines** with random picks per moment (`Components/ShadowVoice.cs`).
+- **Super Shadow** (HedgehogUtils' Chaos Emerald form): extra stats, red-orange Super Spears on melee hits, golden Chaos Control,
+  and the Super Chaos Blast that ends the form (`Modules/SuperShadow.cs`, `SkillStates/SonicTheHedgehog/SuperChaosBlast.cs`,
+  `Components/ScreenFlash.cs`).
+- **Character select:** Ultimate Life Form section with upgraded skills (`Modules/SkillList.cs`), Limiter loadout row,
+  Chaos Control entrance (`Components/MenuSound.cs`), Shadow overview, lore and endings.
+- **Shadow only:** Sonic's skills (Sonic Boom, Parry, Grand Slam, Cyloop), Metal skin, Super Sonic skills and Sonic skin
+  achievements are removed or switched off.
 - Shadow's model, textures, icons, animations and sounds from CAG774's mod (`SonicTheHedgehog/ShadowAssets/`,
   `Modules/ShadowModel.cs`, `Components/ShadowAnimator.cs`); recolored effects (red homing, orange Chaos Control flash,
   dark red Doom Mode flames, golden Ultimate Life Form glow) and jet-shoe trails (`Components/ShadowJetTrails.cs`).
