@@ -50,6 +50,9 @@ namespace ShadowTheHedgehog
     [BepInDependency("com.bepis.r2api.sound", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("com.bepis.r2api.director", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("com.bepis.r2api.damagetype", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInDependency("com.bepis.r2api.tempvisualeffect", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInDependency("com.bepis.r2api.recalculatestats", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInDependency("com.bepis.r2api.loadout", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency(HedgehogUtils.HedgehogUtilsPlugin.PluginGUID, BepInDependency.DependencyFlags.HardDependency)]
 
     [BepInDependency("com.weliveinasociety.CustomEmotesAPI", BepInDependency.DependencyFlags.SoftDependency)]
@@ -72,7 +75,7 @@ namespace ShadowTheHedgehog
         public const string MODUID = "com.BaronVonYone.ShadowTheHedgehog";
         public const string MODNAME = "ShadowTheHedgehog";
         public const string originalSonicGUID = "com.ds_gaming.SonicTheHedgehog"; // the original Sonic mod, which can be installed alongside
-        public const string MODVERSION = "1.7.5";
+        public const string MODVERSION = "1.7.6";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "BARONVONYONE";

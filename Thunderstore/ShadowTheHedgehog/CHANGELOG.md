@@ -1,3 +1,6 @@
+﻿## 1.7.6
+- Fixed Shadow not appearing in character select: the mod now waits for R2API TempVisualEffect, RecalculateStats and Loadout to load first.
+
 ## 1.7.5
 - Added contact info (Discord) to the page and credits.
 
