@@ -94,7 +94,7 @@ namespace ShadowTheHedgehog.Modules
 
             LanguageAPI.Add(prefix + "SECONDARY_CHAOS_SPEAR_NAME", Purple("Chaos Spear"));
             LanguageAPI.Add(prefix + "SECONDARY_CHAOS_SPEAR_DESCRIPTION",
-                "<style=cIsDamage>Stunning</style>. Hold to charge up to <style=cIsUtility>3 levels</style>, release to throw <style=cIsUtility>homing</style> spears at every enemy in front of you. Level 3 <style=cIsDamage>shreds armor</style> and uses all 3 charges. <style=cIsDamage>Attack speed</style> adds more spears.");
+                "<style=cIsDamage>Stunning</style>. Hold to charge up to <style=cIsUtility>3 levels</style>, release to throw <style=cIsUtility>homing</style> spears at every enemy in front of you. Each level uses that many charges; level 3 <style=cIsDamage>shreds armor</style>. <style=cIsDamage>Attack speed</style> adds more spears.");
             LanguageAPI.Add(prefix + "SECONDARY_SONIC_BOOM_NAME", "Sonic Boom");
             LanguageAPI.Add(prefix + "SECONDARY_SONIC_BOOM_DESCRIPTION",
                 $"Fire shockwaves dealing <style=cIsDamage>{Modules.StaticValues.sonicBoomCount}x{100f * StaticValues.sonicBoomDamageCoefficient}% damage</style> and reducing <style=cIsDamage>armor</style> by <style=cIsDamage>{Modules.StaticValues.sonicBoomCount}x{StaticValues.sonicBoomDebuffArmorReduction}</style>.");

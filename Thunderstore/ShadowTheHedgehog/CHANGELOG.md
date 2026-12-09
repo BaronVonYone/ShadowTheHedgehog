@@ -1,3 +1,6 @@
+## 1.8.3
+- Chaos Spear: level 2 now uses 2 charges (level 1 uses 1, level 3 uses 3). Still 1 for every level with the rings off.
+
 ## 1.8.2
 - Chaos Power cooldown: 18s after Doom Mode (was 15s), 24s after Chaos Control, 30s after Chaos Blast.
 - Ultimate Life Form: 30s recharge after it ends. The gauge shows the time left.

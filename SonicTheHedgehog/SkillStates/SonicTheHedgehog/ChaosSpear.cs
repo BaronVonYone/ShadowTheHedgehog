@@ -106,14 +106,14 @@ namespace ShadowTheHedgehog.SkillStates
             }
         }
 
-        // Lv3 uses all 3 charges: one was already spent when the skill started,
-        // so Lv3 is only reachable while 2 more are stored (limiters off: no extra cost).
+        // Each level uses that many charges (Lv1: 1, Lv2: 2, Lv3: 3). One was already spent when the skill
+        // started, so a level is only reachable while enough more are stored (limiters off: no extra cost).
         private int MaxReachableLevel()
         {
             if (this.limitersOff) return spearsPerLevel.Length;
             GenericSkill slot = this.activatorSkillSlot;
-            if (slot && slot.stock < lv3ExtraStockCost) return spearsPerLevel.Length - 1;
-            return spearsPerLevel.Length;
+            int stored = slot ? slot.stock : spearsPerLevel.Length;
+            return Mathf.Clamp(stored + 1, 1, spearsPerLevel.Length);
         }
 
         public override void OnExit()
@@ -126,9 +126,9 @@ namespace ShadowTheHedgehog.SkillStates
         {
             this.firing = true;
             base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", releaseAnimDuration);
-            if (this.level == spearsPerLevel.Length && !this.limitersOff && this.activatorSkillSlot)
+            if (this.level > 1 && !this.limitersOff && this.activatorSkillSlot)
             {
-                this.activatorSkillSlot.DeductStock(lv3ExtraStockCost);
+                this.activatorSkillSlot.DeductStock(this.level - 1); // Lv2: 1 more charge, Lv3: 2 more
             }
             this.fireStartTime = base.fixedAge;
             this.spearsToFire = spearsPerLevel[this.level - 1];

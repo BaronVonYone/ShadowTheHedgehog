@@ -27,7 +27,7 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 
 **Chaos Spear (secondary)**
 - Hold to charge up to 3 levels, release to throw homing spears at every enemy in front of you. Spears stun.
-- Level 3 shreds armor and uses all 3 charges. Attack speed adds more spears.
+- Each level uses that many charges: level 1 uses 1, level 2 uses 2, level 3 uses all 3 and shreds armor. With the rings off, every level uses only 1. Attack speed adds more spears.
 
 **Chaos Boost (utility)**
 - Spend boost meter to run faster; the faster you are, the bigger the meter.
