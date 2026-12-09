@@ -85,6 +85,9 @@ namespace ShadowTheHedgehog.SkillStates
             {
                 this.reachedControl = true;
                 Util.PlaySound("Play_hedgehogutils_lockon", base.gameObject); // "ding": Chaos Control is ready
+                // ...and a quick flash on the player's own screen: green (golden while Super)
+                if (base.isAuthority)
+                    Components.ScreenFlash.Play(Modules.SuperShadow.IsSuper(base.characterBody) ? new Color(1f, 0.8f, 0.25f, 0.35f) : new Color(0.3f, 1f, 0.45f, 0.35f), 0.6f);
             }
 
             if (!base.isAuthority || this.finished) return;

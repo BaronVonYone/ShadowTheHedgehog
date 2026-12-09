@@ -25,22 +25,23 @@ namespace ShadowTheHedgehog.Modules
             string prefix = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_";
 
             string desc =
-                "Shadow is the Ultimate Life Form: a fast fighter who teleports through enemies, pins them with Chaos Spears and grows stronger the longer the run goes on.<color=#CCD3E0>" +
+                "The Ultimate Life Form. Shadow fights up close, teleports behind anything that runs, and gets stronger the longer he stays in the fight. " +
+                "Keep the pressure on and you'll be able to take off your rings.<color=#CCD3E0>" +
                 Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Chaos Snap is your bread and butter. Aim at a far enemy to teleport behind it; you can't be hit during the strike." +
+                   "< ! > Chaos Snap is your main attack. Aim at a far enemy to appear behind it; nothing can hit you during the strike." +
                    Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Charge Chaos Spear to level 3 against tough enemies to shred their armor. Attack speed means more spears." +
+                   "< ! > Charge Chaos Spear fully against big targets: level 3 shreds their armor for everyone." +
                    Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Chaos Boost gets you anywhere. Teleport ahead in the air to dodge attacks and keep your speed." +
+                   "< ! > Chaos Boost in the air teleports you forward and keeps your speed. It's your dodge, too." +
                    Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Tap Chaos Power for Doom Mode, hold it to slow time with Chaos Control, or hold longer to unleash Chaos Blast. Fill your boost meter first for a stronger blast." +
+                   "< ! > Chaos Power: a quick tap is Doom Mode. Hold until the screen flashes green and let go to stop time. Keep holding and Chaos Blast goes off, stronger the fuller your boost meter is." +
                    Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Keep dealing damage to fill the Limiter Gauge, then take off your inhibitor rings to become the Ultimate Life Form. Don't run it dry in the middle of a fight." +
+                   "< ! > Every hit fills the Limiter Gauge. Once it's a quarter full, take off your inhibitor rings to become the Ultimate Life Form, but don't let it run dry mid-fight." +
                    Environment.NewLine + Environment.NewLine;
 
             string outro = "..and so he left, the Ultimate Life Form, alone as always.";
@@ -196,7 +197,7 @@ namespace ShadowTheHedgehog.Modules
             LanguageAPI.Add(prefix + "SPECIAL_CHAOS_POWER_DESCRIPTION",
                 $"<style=cIsUtility>Tap</style>: " + Red("Doom Mode") + $" for {SkillStates.ChaosPower.chaosModeDuration:0}s (+{SkillStates.ChaosPower.chaosModeDurationPerLevel}s per level). <style=cIsDamage>Damage, attack speed, speed, armor, regen and lifesteal</style> that grow with your level and items. " +
                 "Chaos Spear becomes " + Red("Doom Spear") + ", Chaos Snap teleports <style=cIsUtility>instantly</style> and Chaos Boost gets <style=cIsUtility>twice the teleports</style>. " +
-                $"<style=cIsUtility>Hold</style> for <style=cIsUtility>Chaos Control</style> ({SkillStates.ChaosPower.chaosControlHoldTime:0}s) or <style=cIsDamage>Chaos Blast</style> ({SkillStates.ChaosPower.chaosBlastHoldTime:0}s), taking <style=cIsUtility>less damage</style> while you hold.");
+                "<style=cIsUtility>Hold</style> until the screen <style=cIsUtility>flashes green</style> and let go for <style=cIsUtility>Chaos Control</style>. Keep holding and <style=cIsDamage>Chaos Blast</style> goes off by itself. You take <style=cIsUtility>less damage</style> while you hold.");
 
             // Character select: the Ultimate Life Form section under the main skills (Modules/SkillList.cs)
             LanguageAPI.Add(prefix + "LIST_SUPER_NAME", "<color=#FF8C5A>Super Shadow</color>");
@@ -218,11 +219,11 @@ namespace ShadowTheHedgehog.Modules
                 $"At <style=cIsDamage>{DoomPowers.marksToBurst} marks</style> the enemy bursts for <style=cIsDamage>{DoomPowers.burstMaxHealthFraction * 100f:0}% of its max health</style> (bosses {DoomPowers.burstBossMaxHealthFraction * 100f:0}%). A marked enemy that dies <style=cIsDamage>spreads its marks</style>.");
             LanguageAPI.Add(prefix + "LIST_CHAOS_CONTROL_NAME", "<color=#5AFF7A>Chaos Control</color>");
             LanguageAPI.Add(prefix + "LIST_CHAOS_CONTROL_DESCRIPTION",
-                $"Hold Chaos Power for <style=cIsUtility>{SkillStates.ChaosPower.chaosControlHoldTime:0}s</style> ({SkillStates.ChaosPower.limiterControlHoldTime}s with limiters off). <style=cIsUtility>Time slows</style> for {SkillStates.ChaosPower.chaosControlDuration:0}s: " +
+                $"Hold Chaos Power until the screen <style=cIsUtility>flashes green</style> ({SkillStates.ChaosPower.chaosControlHoldTime:0}s, {SkillStates.ChaosPower.limiterControlHoldTime}s with limiters off), then let go. <style=cIsUtility>Time slows</style> for {SkillStates.ChaosPower.chaosControlDuration:0}s: " +
                 $"enemies within {SkillStates.ChaosPower.chaosControlRange:0}m slow down step by step, up to <style=cIsUtility>{SkillStates.ChaosPower.slowStageAmounts[SkillStates.ChaosPower.slowStageAmounts.Length - 1] * 100f:0}%</style>, and projectiles in the air crawl at {SkillStates.ChaosPower.projectileSlowMultiplier * 100f:0}% speed.");
             LanguageAPI.Add(prefix + "LIST_CHAOS_BLAST_NAME", Red("Chaos Blast"));
             LanguageAPI.Add(prefix + "LIST_CHAOS_BLAST_DESCRIPTION",
-                $"Hold Chaos Power for <style=cIsUtility>{SkillStates.ChaosPower.chaosBlastHoldTime:0}s</style> ({SkillStates.ChaosPower.limiterBlastHoldTime}s with limiters off). A <style=cIsDamage>huge explosion</style> of {SkillStates.ChaosPower.blastRadius:0}m that grows every level: " +
+                $"Keep holding Chaos Power past Chaos Control and it <style=cIsDamage>goes off by itself</style> ({SkillStates.ChaosPower.chaosBlastHoldTime:0}s, {SkillStates.ChaosPower.limiterBlastHoldTime}s with limiters off). A <style=cIsDamage>huge explosion</style> of {SkillStates.ChaosPower.blastRadius:0}m that grows every level: " +
                 $"<style=cIsDamage>{SkillStates.ChaosBlastDetonate.tickMinDamage * 100f:0}-{SkillStates.ChaosBlastDetonate.tickMaxDamage * 100f:0}%</style> bursts for {SkillStates.ChaosBlastDetonate.tickPhaseDuration:0}s, then a final <style=cIsDamage>{SkillStates.ChaosPower.blastMinDamage * 100f:0}-{SkillStates.ChaosPower.blastMaxDamage * 100f:0}%</style>; the fuller your boost meter, the harder it hits. " +
                 Red("Doom Blast") + $": tentacles <style=cIsUtility>drag enemies in</style> and every hit adds Doom marks. Ultimate Life Form: <style=cIsDamage>{(SkillStates.ChaosPower.doomRadiusMultiplier - 1f) * 100f:0}% bigger</style>.");
             LanguageAPI.Add(prefix + "SPECIAL_GRAND_SLAM_NAME", "Grand Slam");

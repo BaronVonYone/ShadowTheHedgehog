@@ -198,21 +198,9 @@ namespace ShadowTheHedgehog.Components
                 this.timeSlowOverlay.color = shown;
             }
 
-            // Only the hint while holding M3 (what you get if you let go now); active powers show as screen tints
-            string text = "";
-            if (state is ChaosPower charging)
-            {
-                float t = charging.HoldTime;
-                if (t < charging.ControlHoldTime)
-                {
-                    text = Modules.SuperShadow.IsSuper(body) ? "<color=#FF8C5A>HOLD: CHAOS CONTROL</color>" : "<color=#E8323C>RELEASE: DOOM MODE</color>";
-                }
-                else
-                {
-                    text = t < charging.BlastHoldTime ? "<color=#5AFF7A>RELEASE: CHAOS CONTROL</color>" : "<color=#FF5A3A>RELEASE: CHAOS BLAST</color>";
-                }
-            }
-            this.statusLabel.text = text;
+            // No hint text while holding Chaos Power: the screen flashes green when Chaos Control is ready
+            // and Chaos Blast goes off by itself (see ChaosPower), so it all reads from the game itself.
+            this.statusLabel.text = "";
         }
 
         private void Update()

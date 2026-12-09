@@ -1,3 +1,7 @@
+## 1.7.2
+- Chaos Power: no more "RELEASE: ..." text. The screen flashes green when Chaos Control is ready (golden while Super); keep holding and Chaos Blast goes off by itself.
+- New character overview and tips; skill descriptions explain the hold.
+
 ## 1.7.1
 - Super Shadow: no regen; extra +25% damage, +15% attack speed, +30% speed, +10% crit, plus the Ultimate Life Form's stats built in. Doom Mode and the Ultimate Life Form can't be used while Super (and end when you transform).
 - Super melee spears are red-orange Super Spears.
