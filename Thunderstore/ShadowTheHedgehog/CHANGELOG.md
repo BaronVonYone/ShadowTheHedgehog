@@ -1,3 +1,6 @@
+## 1.5.3
+- New icons for Chaos Snap, Chaos Control, Doom Mode and the Chaos Energy passive.
+
 ## 1.5.2
 - New Chaos Spear and Doom Spear icons.
 

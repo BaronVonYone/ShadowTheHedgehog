@@ -27,8 +27,8 @@ If you made something used here and you're not happy about it, just message me a
 
 ## Icons
 
-- AI-generated for this mod (Google Gemini image generation): Chaos Control, Chaos Spear, Doom Spear and Doom Mode icons, and Shadow's portrait.
-- Drawn in code for this mod: Chaos Energy, Chaos Snap, Chaos Boost, Ultimate Life Form and the mod icon.
+- AI-generated for this mod (Google Gemini image generation): Chaos Energy, Chaos Snap, Chaos Spear, Doom Spear, Chaos Control and Doom Mode icons, and Shadow's portrait.
+- Drawn in code for this mod: Chaos Boost, Ultimate Life Form and the mod icon.
 - All based on Sonic / Shadow imagery; Shadow the Hedgehog © SEGA.
 
 ## Shadow's model, animations and sound effects
