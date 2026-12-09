@@ -279,29 +279,33 @@ namespace ShadowTheHedgehog.Components
         private void OnDestroy()
         {
             HideGlow();
-            if (this.body && this.body.hasEffectiveAuthority) SetDoomIcons(false);
+            if (this.body && this.body.hasEffectiveAuthority) SetDoomIcons(false, false);
         }
 
         // The local player's HUD shows the Doom icons for Chaos Spear and Chaos Power while Doom Mode / Ultimate Life Form is on
-        private static bool doomIconsShown;
-        private static Sprite spearIcon, doomSpearIcon, powerIcon, doomPowerIcon;
+        // ...and Chaos Power shows the Chaos Blast icon while the button is held long enough to fire it
+        private static int iconState = -1;
+        private static Sprite spearIcon, doomSpearIcon, powerIcon, doomPowerIcon, blastIcon;
         private void UpdateDoomIcons()
         {
             if (!this.body || !this.body.hasEffectiveAuthority) return;
-            SetDoomIcons(HasDoomPowers(this.body));
+            EntityState state = this.bodyStateMachine ? this.bodyStateMachine.state : null;
+            bool blast = (state is ChaosPower charging && charging.HoldTime >= charging.BlastHoldTime) || state is ChaosBlastDetonate;
+            SetDoomIcons(HasDoomPowers(this.body), blast);
         }
 
-        private static void SetDoomIcons(bool doom)
+        private static void SetDoomIcons(bool doom, bool blast)
         {
-            if (doom == doomIconsShown) return;
+            int wanted = (doom ? 1 : 0) + (blast ? 2 : 0);
+            if (wanted == iconState) return;
             SkillDef spear = Modules.Survivors.ShadowTheHedgehogCharacter.chaosSpearSkillDef;
             SkillDef power = Modules.Survivors.ShadowTheHedgehogCharacter.chaosPowerSkillDef;
             if (!spear || !power) return;
             if (!spearIcon) { spearIcon = spear.icon; powerIcon = power.icon; }
-            if (!doomSpearIcon) { doomSpearIcon = ShadowModel.Icon("icoDoomSpear"); doomPowerIcon = ShadowModel.Icon("icoDoomMode"); }
+            if (!doomSpearIcon) { doomSpearIcon = ShadowModel.Icon("icoDoomSpear"); doomPowerIcon = ShadowModel.Icon("icoDoomMode"); blastIcon = ShadowModel.Icon("icoChaosBlast"); }
             spear.icon = doom && doomSpearIcon ? doomSpearIcon : spearIcon;
-            power.icon = doom && doomPowerIcon ? doomPowerIcon : powerIcon;
-            doomIconsShown = doom;
+            power.icon = blast && blastIcon ? blastIcon : doom && doomPowerIcon ? doomPowerIcon : powerIcon;
+            iconState = wanted;
         }
 
         // Server: called from the damage hook

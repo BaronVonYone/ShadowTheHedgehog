@@ -1,3 +1,6 @@
+## 1.5.4
+- Chaos Blast icon: the Chaos Power icon switches to it while you hold long enough to fire Chaos Blast.
+
 ## 1.5.3
 - New icons for Chaos Snap, Chaos Control, Doom Mode and the Chaos Energy passive.
 
