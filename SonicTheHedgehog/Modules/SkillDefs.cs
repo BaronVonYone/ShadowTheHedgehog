@@ -40,7 +40,7 @@ namespace ShadowTheHedgehog.Modules
                     Type homingType = ((MeleeSkillDef)skillSlot.skillDef).homingAttackState.stateType;
                     // Shadow: Chaos Snap instead of the dash (see ChaosBlink.onlyWhenLimitersOff)
                     if (skillSlot.characterBody && skillSlot.characterBody.GetComponent<ShadowPowerController>()
-                        && (!ChaosBlink.onlyWhenLimitersOff || skillSlot.characterBody.HasBuff(Buffs.limiterBuff) || skillSlot.characterBody.HasBuff(Buffs.chaosModeBuff)))
+                        && (!ChaosBlink.onlyWhenLimitersOff || skillSlot.characterBody.HasBuff(Buffs.limiterBuff) || skillSlot.characterBody.HasBuff(Buffs.chaosModeBuff) || Modules.SuperShadow.IsSuper(skillSlot.characterBody)))
                     {
                         homingType = typeof(ChaosBlink);
                     }

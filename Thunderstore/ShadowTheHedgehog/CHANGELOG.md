@@ -1,5 +1,6 @@
 ## 1.8.8
 - Visual update for Shadow.
+- Super Shadow teleports with Chaos Snap too, like in Doom Mode and the Ultimate Life Form.
 - Chaos Spear no longer leaves a humming flight sound after the spears are gone.
 
 ## 1.8.7

@@ -1,4 +1,4 @@
-using R2API;
+﻿using R2API;
 using RoR2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -28,7 +28,9 @@ namespace ShadowTheHedgehog.Modules
         public static GameObject menuEntranceEffect;   // green Chaos Control flash when Shadow appears in character select
         public static Material chaosModeOverlay;       // red glow on Shadow's body in Chaos Mode
         public static Color chaosModeGlowColor = new Color(1f, 0.15f, 0.08f, 1f);
-        public static GameObject chaosControlFlash;    // orange flash for the air Chaos Control
+        public static GameObject chaosControlFlash;    // light blue flash for the air Chaos Control
+        public static GameObject chaosBlinkBlueEffect; // light blue Chaos Snap flash (Ultimate Life Form / Super)
+        public static Color chaosBlue = new Color(0.35f, 0.75f, 1f, 1f); // Chaos Control light blue
         public static Color chaosControlColor = new Color(0.973f, 0.635f, 0.173f, 1f); // Shadow orange
         public static Color[] orangeRampColors =
         {
@@ -101,16 +103,42 @@ namespace ShadowTheHedgehog.Modules
                 }
             }
 
-            // Green Chaos Control flash for the character select entrance
+            // Light blue Chaos Snap flash (Ultimate Life Form / Super Shadow)
+            if (blink)
+            {
+                chaosBlinkBlueEffect = PrefabAPI.InstantiateClone(blink, "ShadowChaosBlinkBlueEffect", false);
+                Recolor(chaosBlinkBlueEffect, chaosBlue, MakeRamp(new Color[]
+                {
+                    new Color(0f, 0f, 0f, 0f),
+                    new Color(0.05f, 0.2f, 0.45f, 0.8f),
+                    new Color(0.35f, 0.75f, 1f, 1f),
+                    new Color(0.85f, 0.95f, 1f, 1f),
+                }));
+                EffectComponent blueComponent = chaosBlinkBlueEffect.GetComponent<EffectComponent>();
+                if (blueComponent)
+                {
+                    blueComponent.soundName = "";
+                    Modules.Content.AddEffectDef(new EffectDef
+                    {
+                        prefab = chaosBlinkBlueEffect,
+                        prefabEffectComponent = blueComponent,
+                        prefabName = chaosBlinkBlueEffect.name,
+                        prefabVfxAttributes = chaosBlinkBlueEffect.GetComponent<VFXAttributes>(),
+                        spawnSoundEventName = ""
+                    });
+                }
+            }
+
+            // Light blue Chaos Control flash for the character select entrance
             if (blink)
             {
                 menuEntranceEffect = PrefabAPI.InstantiateClone(blink, "ShadowMenuEntranceEffect", false);
-                Recolor(menuEntranceEffect, new Color(0.3f, 1f, 0.45f, 1f), MakeRamp(new Color[]
+                Recolor(menuEntranceEffect, chaosBlue, MakeRamp(new Color[]
                 {
                     new Color(0f, 0f, 0f, 0f),
-                    new Color(0.05f, 0.35f, 0.1f, 0.8f),
-                    new Color(0.3f, 1f, 0.45f, 1f),
-                    new Color(0.85f, 1f, 0.9f, 1f),
+                    new Color(0.05f, 0.2f, 0.45f, 0.8f),
+                    new Color(0.35f, 0.75f, 1f, 1f),
+                    new Color(0.85f, 0.95f, 1f, 1f),
                 }));
                 EffectComponent entranceComponent = menuEntranceEffect.GetComponent<EffectComponent>();
                 if (entranceComponent)
@@ -132,7 +160,13 @@ namespace ShadowTheHedgehog.Modules
             if (blink)
             {
                 chaosControlFlash = PrefabAPI.InstantiateClone(blink, "ShadowChaosControlFlash", false);
-                Recolor(chaosControlFlash, chaosControlColor, orangeRamp);
+                Recolor(chaosControlFlash, chaosBlue, MakeRamp(new Color[]
+                {
+                    new Color(0f, 0f, 0f, 0f),
+                    new Color(0.05f, 0.2f, 0.45f, 0.8f),
+                    new Color(0.35f, 0.75f, 1f, 1f),
+                    new Color(0.85f, 0.95f, 1f, 1f),
+                }));
                 EffectComponent flashComponent = chaosControlFlash.GetComponent<EffectComponent>();
                 if (flashComponent)
                 {

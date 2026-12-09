@@ -59,7 +59,7 @@ namespace ShadowTheHedgehog.SkillStates
             base.OnEnter();
             if (!blinkEffect)
             {
-                blinkEffect = ChaosBlastEffects.chaosControlFlash ? ChaosBlastEffects.chaosControlFlash : Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Huntress/HuntressBlinkEffect.prefab").WaitForCompletion(); // orange Chaos Control flash
+                blinkEffect = ChaosBlastEffects.chaosControlFlash ? ChaosBlastEffects.chaosControlFlash : Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Huntress/HuntressBlinkEffect.prefab").WaitForCompletion(); // light blue Chaos Control flash
             }
 
             // Direction: movement keys (relative to the camera, but always level).

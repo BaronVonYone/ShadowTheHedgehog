@@ -33,6 +33,7 @@ namespace ShadowTheHedgehog.SkillStates
         private bool snapped;
         private float snapTime;
         private bool hidden;
+        private bool blue;
         private CharacterModel characterModel;
 
         public override void OnEnter()
@@ -50,7 +51,10 @@ namespace ShadowTheHedgehog.SkillStates
                 ? (this.target.transform.position - base.transform.position).normalized
                 : base.GetAimRay().direction;
 
+            // Doom Mode: red. Ultimate Life Form / Super Shadow: light blue.
+            this.blue = base.characterBody.HasBuff(Buffs.limiterBuff) || Modules.SuperShadow.IsSuper(base.characterBody);
             Util.PlaySound("Play_shadow_chaossnap", base.gameObject);
+            Components.Afterimage.Spawn(base.GetModelTransform(), this.blue ? ChaosBlastEffects.chaosBlue : new Color(1f, 0.12f, 0.06f, 1f)); // left behind where he vanished
             PlayBlinkEffect(base.characterBody.corePosition);
 
             if (this.snapDelay > 0f)
@@ -184,9 +188,10 @@ namespace ShadowTheHedgehog.SkillStates
 
         private void PlayBlinkEffect(Vector3 position, bool transmit = false)
         {
-            if (blinkEffect)
+            GameObject effect = this.blue && ChaosBlastEffects.chaosBlinkBlueEffect ? ChaosBlastEffects.chaosBlinkBlueEffect : blinkEffect;
+            if (effect)
             {
-                EffectManager.SpawnEffect(blinkEffect, new EffectData
+                EffectManager.SpawnEffect(effect, new EffectData
                 {
                     origin = position,
                     rotation = Util.QuaternionSafeLookRotation(this.blinkDirection)
