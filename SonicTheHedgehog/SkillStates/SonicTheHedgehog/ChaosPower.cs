@@ -43,8 +43,8 @@ namespace ShadowTheHedgehog.SkillStates
             if (body.HasBuff(Buffs.limiterBuff)) radius *= doomRadiusMultiplier;
             return Mathf.Min(radius, maxBlastRadius);
         }
-        public static float blastMinDamage = 5f;   // 500% damage with an empty boost meter
-        public static float blastMaxDamage = 30f;  // 3000% damage with a full boost meter
+        public static float blastMinDamage = 13f;  // 1300% damage with an empty boost meter (one big hit)
+        public static float blastMaxDamage = 54f;  // 5400% damage with a full boost meter
         public static float blastForce = 3000f;
 
         // Limiters off: faster holds, and Chaos Blast is free and always at full power
@@ -243,37 +243,33 @@ namespace ShadowTheHedgehog.SkillStates
     // and it ends with one big explosion.
     //   Ticks:  8 hits over 4s of 100-300% (based on the boost meter)
     //   Finale: 500-3000% (based on the boost meter). Limiters off: free and always full power.
+    // Chaos Blast: one big boom. Shadow gathers his power for a moment, then a sphere of energy bursts out
+    // from him; every enemy takes one big hit the moment the sphere's edge reaches it. No string of explosions.
     public class ChaosBlastDetonate : BaseState
     {
         // ---- Values you can tune ----
-        public static float chargeTime = 0.5f;       // freeze + gathering before it goes off
-        public static float expandTime = 0.35f;      // how fast the sphere grows to full size
-        public static float tickPhaseDuration = 4f;  // explosions keep going for this long before the big final explosion
-        public static int tickCount = 8;             // smaller hits during that time (one every 0.5s)
-        public static float tickMinDamage = 1f;      // 100% per tick with an empty meter
-        public static float tickMaxDamage = 3f;      // 300% per tick with a full meter
-        public static float tickProcCoefficient = 0.5f;
-        public static float burstInterval = 0.15f;
-        public static int burstsPerTick = 3;
-        public static float endDelay = 0.4f;
+        public static float chargeTime = 0.6f;       // freeze + gathering before it goes off
+        public static float expandTime = 0.6f;       // the sphere fills the area this fast; it hits as it goes
+        public static float holdTime = 0.25f;        // the full sphere glows this long before fading
+        public static float endDelay = 0.35f;
         public static float startRadius = 4f;
         public static float cameraDistance = 26f;    // camera pulls back this far while it goes off
+        public static int doomBlastMarks = 8;        // Doom Blast: Doom marks each enemy gets (10 bursts them)
 
         private Vector3 origin;
         private bool detonated;
         private bool finished;
         private float detonateTime;
-        private float burstTimer;
-        private int ticksDone;
-        private float meterFraction; // server only
+        private float damageCoefficient; // server only
+        private bool crit;
         private float spin;
         private GameObject indicator;
         private CameraTargetParams.CameraParamsOverrideHandle cameraHandle;
         private float maxRadius;  // grows with level, bigger in Ultimate Life Form
         private bool endsUltimate; // server: blasted with the rings off
         private bool ultimate; // Ultimate Life Form: amber-gold instead of Doom's dark crimson
-        private bool doom;   // limiters off: Doom Blast (black/crimson, tentacles pull enemies in, adds Doom marks)
-        public static int doomTendrilsPerTick = 8;
+        private bool doom;   // Doom Mode or Ultimate Life Form: Doom Blast (adds Doom marks, heals)
+        private readonly HashSet<HealthComponent> hit = new HashSet<HealthComponent>();
         private static readonly Vector3 spinAxis = new Vector3(0.25f, 1f, 0.15f).normalized;
 
         public override void OnEnter()
@@ -281,12 +277,12 @@ namespace ShadowTheHedgehog.SkillStates
             base.OnEnter();
             Components.ShadowVoice.Say(base.characterBody, Components.ShadowVoice.blast);
             this.origin = base.characterBody.corePosition;
-            this.doom = ShadowPowerController.HasDoomPowers(base.characterBody) && DoomPowers.areaIndicator; // Doom Mode or Ultimate Life Form
+            this.doom = ShadowPowerController.HasDoomPowers(base.characterBody) && DoomPowers.areaIndicator;
             this.ultimate = base.characterBody.HasBuff(Buffs.limiterBuff);
             this.maxRadius = ChaosPower.BlastRadiusFor(base.characterBody);
             float sizeScale = this.maxRadius / ChaosPower.blastRadius;
             if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
-            if (NetworkServer.active) base.characterBody.AddBuff(Buffs.chaosChargeBuff); // keeps the +armor until the finale
+            if (NetworkServer.active) base.characterBody.AddBuff(Buffs.chaosChargeBuff); // keeps the +armor until it's over
 
             if (base.cameraTargetParams)
             {
@@ -329,37 +325,16 @@ namespace ShadowTheHedgehog.SkillStates
             }
 
             float since = base.fixedAge - this.detonateTime;
-            float radius = Mathf.Lerp(startRadius, this.maxRadius, Mathf.Clamp01(since / expandTime));
+            float e = Mathf.Clamp01(since / expandTime);
+            float radius = Mathf.Lerp(startRadius, this.maxRadius, 1f - (1f - e) * (1f - e)); // fast, then easing out
+            SetIndicator(radius);
 
-            if (!this.finished)
-            {
-                SetIndicator(radius);
+            // The sphere itself is the attack: whatever it reaches gets hit, once
+            if (NetworkServer.active && !this.finished) HitInside(radius);
+            if (e >= 1f && !this.finished) Finish();
 
-                this.burstTimer -= Time.fixedDeltaTime;
-                if (this.burstTimer <= 0f)
-                {
-                    this.burstTimer += burstInterval;
-                    float s = this.maxRadius / ChaosPower.blastRadius;
-                    SpawnBursts(radius, Mathf.Min(6, Mathf.RoundToInt(burstsPerTick * Mathf.Max(1f, s))), 6f * s, 12f * s); // capped so huge blasts stay smooth
-                }
-
-                // Smaller hits spread over the tick phase
-                float tickInterval = tickPhaseDuration / Mathf.Max(1, tickCount);
-                while (this.ticksDone < tickCount && since >= this.ticksDone * tickInterval)
-                {
-                    this.ticksDone++;
-                    if (this.doom) DoomPowers.SpawnTendrils(this.origin, radius, base.GetTeam(), doomTendrilsPerTick);
-                    if (NetworkServer.active)
-                    {
-                        // Doom Blast: tentacles drag enemies toward the middle (negative force pulls inward)
-                        Fire(radius, Mathf.Lerp(tickMinDamage, tickMaxDamage, this.meterFraction), tickProcCoefficient, this.doom ? -DoomPowers.blastPullForce : 0f);
-                    }
-                }
-
-                if (since >= tickPhaseDuration) Finale();
-            }
-
-            if (base.isAuthority && since >= tickPhaseDuration + endDelay) this.outer.SetNextStateToMain();
+            if (since >= expandTime + holdTime && this.indicator) Destroy(this.indicator);
+            if (base.isAuthority && since >= expandTime + holdTime + endDelay) this.outer.SetNextStateToMain();
         }
 
         private void SetIndicator(float radius)
@@ -370,89 +345,88 @@ namespace ShadowTheHedgehog.SkillStates
             this.indicator.transform.rotation = Quaternion.AngleAxis(this.spin, spinAxis);
         }
 
-        // Runs on every player's game, so the bursts don't need to be sent over the network
-        private void SpawnBursts(float radius, int count, float minScale, float maxScale)
-        {
-            GameObject burst = this.ultimate && DoomPowers.ultimateBurstEffect ? DoomPowers.ultimateBurstEffect
-                : this.doom && DoomPowers.burstEffect ? DoomPowers.burstEffect : ChaosBlastEffects.burstEffect;
-            if (!burst) return;
-            for (int i = 0; i < count; i++)
-            {
-                Vector3 pos = this.origin;
-                if (i > 0)
-                {
-                    Vector2 flat = Random.insideUnitCircle * radius * 0.85f;
-                    pos += new Vector3(flat.x, Random.Range(-0.25f, 0.4f) * radius * 0.5f, flat.y);
-                }
-                EffectManager.SpawnEffect(burst, new EffectData
-                {
-                    origin = pos,
-                    scale = Random.Range(minScale, maxScale)
-                }, false);
-            }
-        }
-
         private void Detonate()
         {
             this.detonated = true;
             this.detonateTime = base.fixedAge;
-            this.burstTimer = 0f;
+
+            // One big boom, seen and heard by everyone (this runs on every player's game)
             Util.PlaySound("Play_shadow_chaosblast_explosion", base.gameObject);
-            if (base.isAuthority) base.AddRecoil(-1f, 1f, -0.5f, 0.5f);
+            Util.PlaySound("Play_item_use_BFG_explode", base.gameObject);
+            Color flash = this.ultimate ? new Color(1f, 0.55f, 0.1f, 0.4f)
+                : this.doom ? new Color(0.45f, 0f, 0.04f, 0.4f)
+                : new Color(1f, 0.1f, 0.05f, 0.35f);
+            Components.ScreenFlash.Play(flash, 0.8f);
+            GameObject burst = this.ultimate && DoomPowers.ultimateBurstEffect ? DoomPowers.ultimateBurstEffect
+                : this.doom && DoomPowers.burstEffect ? DoomPowers.burstEffect : ChaosBlastEffects.burstEffect;
+            if (burst)
+            {
+                EffectManager.SpawnEffect(burst, new EffectData { origin = this.origin, scale = 18f * Mathf.Sqrt(this.maxRadius / ChaosPower.blastRadius) }, false);
+            }
+            base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", expandTime + holdTime + endDelay);
+            if (base.isAuthority) base.AddRecoil(-3f, 3f, -1.5f, 1.5f);
 
             if (!NetworkServer.active) return;
 
-            // The meter is used up as soon as it goes off; its fill decides the power of every hit
+            // The meter is used up as soon as it goes off; its fill decides how hard it hits
+            float meterFraction = 0f;
             PowerBoostLogic boostLogic = base.GetComponent<PowerBoostLogic>();
             ShadowPowerController shadow = base.GetComponent<ShadowPowerController>();
             if (shadow) shadow.blastLock = true; // the blast's hits and kills give no gauge
             if (base.characterBody.HasBuff(Buffs.limiterBuff))
             {
-                this.meterFraction = 1f;
+                meterFraction = 1f;
                 this.endsUltimate = true; // a blast with the rings off spends the Ultimate Life Form
             }
             else if (boostLogic && boostLogic.maxBoostMeter > 0f)
             {
-                this.meterFraction = Mathf.Clamp01(boostLogic.boostMeter / boostLogic.maxBoostMeter);
+                meterFraction = Mathf.Clamp01(boostLogic.boostMeter / boostLogic.maxBoostMeter);
                 boostLogic.RemoveBoost(boostLogic.boostMeter);
+            }
+            this.damageCoefficient = Mathf.Lerp(ChaosPower.blastMinDamage, ChaosPower.blastMaxDamage, meterFraction);
+            this.crit = base.RollCrit();
+        }
+
+        // Server: hit every enemy inside the sphere that hasn't been hit yet
+        private void HitInside(float radius)
+        {
+            TeamMask enemies = TeamMask.GetEnemyTeams(base.GetTeam());
+            foreach (Collider collider in Physics.OverlapSphere(this.origin, radius, LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Collide))
+            {
+                HurtBox hurtBox = collider.GetComponent<HurtBox>();
+                if (!hurtBox || !hurtBox.healthComponent || !hurtBox.healthComponent.alive) continue;
+                HealthComponent health = hurtBox.healthComponent;
+                if (health.gameObject == base.gameObject || this.hit.Contains(health)) continue;
+                CharacterBody victim = health.body;
+                if (!victim || !victim.teamComponent || !enemies.HasTeam(victim.teamComponent.teamIndex)) continue;
+                this.hit.Add(health);
+
+                Vector3 push = victim.corePosition - this.origin;
+                push.y = Mathf.Max(push.y, 0f);
+                DamageInfo info = new DamageInfo
+                {
+                    attacker = base.gameObject,
+                    inflictor = base.gameObject,
+                    damage = this.damageCoefficient * this.damageStat,
+                    crit = this.crit,
+                    position = hurtBox.transform.position,
+                    force = push.normalized * ChaosPower.blastForce,
+                    procCoefficient = 1f,
+                    damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Special),
+                    damageColorIndex = DamageColorIndex.Default,
+                };
+                if (this.doom) R2API.DamageAPI.AddModdedDamageType(info, DoomPowers.doomDamageType); // a Doom mark and healing
+                health.TakeDamage(info);
+                GlobalEventManager.instance.OnHitEnemy(info, health.gameObject);
+                GlobalEventManager.instance.OnHitAll(info, health.gameObject);
+                if (this.doom && health.alive && doomBlastMarks > 1) DoomPowers.AddMarks(victim, base.characterBody, doomBlastMarks - 1);
             }
         }
 
-        private void Finale()
+        private void Finish()
         {
             this.finished = true;
-            if (this.indicator) Destroy(this.indicator);
-            base.PlayAnimation("FullBody, Override", "ParryRelease", "Slash.playbackRate", endDelay);
-            float scale = this.maxRadius / ChaosPower.blastRadius;
-            SpawnBursts(this.maxRadius * 0.6f, Mathf.Min(16, Mathf.RoundToInt(8 * Mathf.Max(1f, scale))), 14f * scale, 22f * scale);
-            Util.PlaySound("Play_shadow_chaosblast_explosion", base.gameObject);
-            Util.PlaySound("Play_item_use_BFG_explode", base.gameObject);
-            if (base.isAuthority) base.AddRecoil(-3f, 3f, -1.5f, 1.5f);
-
-            if (!NetworkServer.active) return;
-            Fire(this.maxRadius, Mathf.Lerp(ChaosPower.blastMinDamage, ChaosPower.blastMaxDamage, this.meterFraction), 1f, ChaosPower.blastForce);
-            if (base.characterBody.HasBuff(Buffs.chaosChargeBuff)) base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
-        }
-
-        private void Fire(float radius, float damageCoefficient, float procCoefficient, float force)
-        {
-            BlastAttack blast = new BlastAttack
-            {
-                attacker = base.gameObject,
-                inflictor = base.gameObject,
-                teamIndex = base.GetTeam(),
-                position = this.origin,
-                radius = radius,
-                falloffModel = BlastAttack.FalloffModel.None,
-                baseDamage = damageCoefficient * this.damageStat,
-                baseForce = force,
-                procCoefficient = procCoefficient,
-                crit = base.RollCrit(),
-                damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Special),
-                attackerFiltering = AttackerFiltering.NeverHitSelf,
-            };
-            if (this.doom) R2API.DamageAPI.AddModdedDamageType(blast, DoomPowers.doomDamageType); // every Doom Blast hit adds a Doom mark
-            blast.Fire();
+            if (NetworkServer.active && base.characterBody.HasBuff(Buffs.chaosChargeBuff)) base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
         }
 
         public override void OnExit()
@@ -480,8 +454,6 @@ namespace ShadowTheHedgehog.SkillStates
         }
     }
 
-    // Server: slows Chaos Control's targets in steps (10% -> 30% -> 60% -> 80%) instead of all at once.
-    // Each step adds one stack of the slow debuff; all stacks end together.
     public class ChaosControlRamp : MonoBehaviour
     {
         public List<CharacterBody> enemies;

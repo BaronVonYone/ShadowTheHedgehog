@@ -214,8 +214,8 @@ namespace ShadowTheHedgehog.Modules
                 $"up to <style=cIsUtility>{SkillStates.ChaosPower.slowStageAmounts[SkillStates.ChaosPower.slowStageAmounts.Length - 1] * 100f:0}%</style>. Projectiles crawl.");
             LanguageAPI.Add(prefix + "LIST_CHAOS_BLAST_NAME", Red("Chaos Blast"));
             LanguageAPI.Add(prefix + "LIST_CHAOS_BLAST_DESCRIPTION",
-                $"Keep holding and it <style=cIsDamage>goes off by itself</style>: a {SkillStates.ChaosPower.blastRadius:0}m blast for <style=cIsDamage>{SkillStates.ChaosPower.blastMinDamage * 100f:0}-{SkillStates.ChaosPower.blastMaxDamage * 100f:0}%</style> that grows every level. " +
-                Red("Doom Blast") + " <style=cIsUtility>pulls enemies in</style>.");
+                $"Keep holding and it <style=cIsDamage>goes off by itself</style>: a {SkillStates.ChaosPower.blastRadius:0}m blast for <style=cIsDamage>{SkillStates.ChaosPower.blastMinDamage * 100f:0}-{SkillStates.ChaosPower.blastMaxDamage * 100f:0}%</style> that grows every level. One big sphere: <style=cIsDamage>whatever it reaches gets hit</style>. " +
+                Red("Doom Blast") + " <style=cIsDamage>marks</style> everything it hits.");
             LanguageAPI.Add(prefix + "SPECIAL_GRAND_SLAM_NAME", "Grand Slam");
             string grandSlamDescription =
                 $"<style=cIsUtility>Homing</style>. Dash forward into an enemy to attack with <style=cIsDamage>{100f * StaticValues.grandSlamSpinDamageCoefficient}% damage</style> repeatedly before unleashing a powerful attack from above dealing <style=cIsDamage>{100f * StaticValues.grandSlamFinalDamageCoefficient}% damage</style>";
