@@ -61,6 +61,7 @@ namespace ShadowTheHedgehog.Components
         public static bool HasDoomPowers(CharacterBody body) => body && (body.HasBuff(Buffs.chaosModeBuff) || body.HasBuff(Buffs.limiterBuff));
         public static float exhaustedDuration = 6f;
         public static float ultimateCooldown = 30f; // after the Ultimate Life Form ends, however it ends
+        public static float tiredDuration = 5f;     // after it ends: Shadow is tired (no Chaos skills, short air dash)
         public const int maxGauge = 100;
 
         // ---- Ultimate Life Form (limiters off) ----
@@ -370,6 +371,12 @@ namespace ShadowTheHedgehog.Components
             if (!NetworkServer.active || !this.body) return;
             this.body.ClearTimedBuffs(Buffs.limiterCooldownDebuff);
             this.body.AddTimedBuff(Buffs.limiterCooldownDebuff, ultimateCooldown);
+            // Tired: for a few seconds no Chaos Spear / Chaos Power, and air Chaos Control is only a short dash
+            if (Buffs.ultimateTiredDebuff && !Modules.SuperShadow.IsSuper(this.body))
+            {
+                this.body.ClearTimedBuffs(Buffs.ultimateTiredDebuff);
+                this.body.AddTimedBuff(Buffs.ultimateTiredDebuff, tiredDuration);
+            }
             this.wasActive = false;
         }
 

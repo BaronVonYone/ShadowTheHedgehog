@@ -17,6 +17,7 @@ namespace ShadowTheHedgehog.Modules
         internal static BuffDef limiterGaugeBuff;
         internal static BuffDef limiterExhaustedDebuff;
         internal static BuffDef limiterCooldownDebuff;
+        internal static BuffDef ultimateTiredDebuff; // a few seconds after the Ultimate Life Form ends: no Chaos skills, air dash only
         internal static BuffDef chaosChargeBuff;
         internal static BuffDef chaosControlBuff;
         internal static BuffDef chaosControlSlowDebuff;
@@ -47,6 +48,9 @@ namespace ShadowTheHedgehog.Modules
             limiterCooldownDebuff = AddNewBuff("bdShadowLimiterCooldown",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/FullCrit").iconSprite,
                 new Color(0.35f, 0.35f, 0.35f), false, true); // Ultimate Life Form recharging
+            ultimateTiredDebuff = AddNewBuff("bdShadowUltimateTired",
+                LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Slow50").iconSprite,
+                new Color(0.45f, 0.6f, 0.85f), false, true); // tired after the Ultimate Life Form
             chaosSpearArmorShred = AddNewBuff("bdShadowChaosSpearShred",
                 LegacyResourcesAPI.Load<BuffDef>("BuffDefs/Pulverized").iconSprite,
                 new Color(1f, 0.85f, 0.2f), true, true);

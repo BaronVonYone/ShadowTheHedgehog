@@ -1,4 +1,4 @@
-using RoR2;
+﻿using RoR2;
 using RoR2.Projectile;
 using RoR2.Skills;
 using System.Linq;
@@ -46,6 +46,8 @@ namespace ShadowTheHedgehog.Modules
         }
 
         public static bool IsSpent(CharacterBody body) => body && Buffs.superSpentDebuff && body.HasBuff(Buffs.superSpentDebuff);
+
+        public static bool IsTired(CharacterBody body) => body && Buffs.ultimateTiredDebuff && body.HasBuff(Buffs.ultimateTiredDebuff);
 
         public static bool IsShadow(CharacterBody body) =>
             body && body.baseNameToken == ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_NAME";
@@ -133,7 +135,7 @@ namespace ShadowTheHedgehog.Modules
         public static void UpdateLocks(CharacterBody body, ref bool locked)
         {
             if (!body || !body.skillLocator) return;
-            bool spent = IsSpent(body);
+            bool spent = IsSpent(body) || IsTired(body); // also tired after the Ultimate Life Form
             if (spent == locked) return;
             GenericSkill secondary = body.skillLocator.secondary;
             GenericSkill special = body.skillLocator.special;

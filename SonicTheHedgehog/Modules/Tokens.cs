@@ -203,7 +203,7 @@ namespace ShadowTheHedgehog.Modules
             LanguageAPI.Add(prefix + "LIST_ULTIMATE_NAME", Red("Ultimate Life Form"));
             LanguageAPI.Add(prefix + "LIST_ULTIMATE_DESCRIPTION",
                 $"From <style=cIsDamage>{Components.ShadowPowerController.minGaugeToActivate}%</style> of the gauge, take off your rings: Doom powers <style=cIsDamage>{(Components.ShadowPowerController.ultimateMultiplier - 1f) * 100f:0}% stronger</style>, <style=cIsUtility>faster</style> Chaos Spear and Chaos Power. " +
-                $"Hits and kills refill the gauge; Chaos Blast <style=cIsHealth>uses it up</style>. Recharges for <style=cIsHealth>{Components.ShadowPowerController.ultimateCooldown:0}s</style> after it ends.");
+                $"Hits and kills refill the gauge; Chaos Blast <style=cIsHealth>uses it up</style>. Recharges for <style=cIsHealth>{Components.ShadowPowerController.ultimateCooldown:0}s</style> after it ends, and you're <style=cIsHealth>tired for {Components.ShadowPowerController.tiredDuration:0}s</style>.");
             LanguageAPI.Add(prefix + "LIST_DOOM_SPEAR_NAME", Red("Doom Spear"));
             LanguageAPI.Add(prefix + "LIST_DOOM_SPEAR_DESCRIPTION",
                 $"Orange spears that hit <style=cIsDamage>{(SkillStates.ChaosSpear.doomSpearDamageMultiplier - 1f) * 100f:0}% harder</style>, <style=cIsDamage>mark</style> and <style=cIsHealing>heal</style>. " +

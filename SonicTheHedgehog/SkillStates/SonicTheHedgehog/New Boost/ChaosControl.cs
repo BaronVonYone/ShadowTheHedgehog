@@ -28,6 +28,10 @@ namespace ShadowTheHedgehog.SkillStates
         public static bool keepMomentum = true;        // true: you keep flying forward after the zip (free). false: stop after the zip
         public static float exitSpeedMultiplier = 1.7f; // forward speed right after the zip, times your move speed (boost is +70%)
         public static float carryDuration = 0.35f;     // how long that speed is held before normal air control takes over
+        // Tired (a few seconds after the Ultimate Life Form ends): no teleport, just a short visible air dash
+        public static float tiredDistanceFraction = 0.4f; // 40% of the normal distance
+        public static float tiredCostFraction = 0.5f;     // costs half of a normal full boost meter
+        public static float tiredDuration = 0.15f;
 
         private static GameObject blinkEffect;
 
@@ -35,9 +39,12 @@ namespace ShadowTheHedgehog.SkillStates
         private Vector3 direction;
         private float speed;
         private bool invisible;
+        private bool tired;
+        private float zipDuration;
 
         public static float Cost(CharacterBody body)
         {
+            if (Modules.SuperShadow.IsTired(body)) return StaticValues.baseBoostMeter * tiredCostFraction;
             if (body && body.HasBuff(Buffs.limiterBuff)) return 0f;
             float cost = StaticValues.baseBoostMeter * meterCostFraction;
             if (body && body.HasBuff(Buffs.chaosModeBuff)) cost *= chaosModeCostMultiplier;
@@ -49,6 +56,7 @@ namespace ShadowTheHedgehog.SkillStates
             if (!boostLogic || !motor || motor.isGrounded) return false;
             CharacterBody body = motor.body;
             if (Modules.SuperShadow.IsSpent(body)) return false; // spent after Super Chaos Blast
+            if (Modules.SuperShadow.IsTired(body)) return boostLogic.boostAvailable && boostLogic.boostMeter >= Cost(body); // tired: needs the full cost
             if (body && body.HasBuff(Buffs.limiterBuff)) return true;
             // Any meter left is enough; the last teleport takes the rest and locks the meter (red) at 0
             return boostLogic.boostAvailable && boostLogic.boostMeter >= Cost(body) * lastTeleportMinFraction;
@@ -74,18 +82,31 @@ namespace ShadowTheHedgehog.SkillStates
             // Further with more move speed (from items), like his
             float normalSpeed = base.characterBody.baseMoveSpeed * (base.characterBody.isSprinting ? base.characterBody.sprintingSpeedMultiplier : 1f);
             float scale = normalSpeed > 0f ? Mathf.Max(1f, base.moveSpeedStat / normalSpeed) : 1f;
-            this.speed = distance * scale / duration;
+            this.tired = Modules.SuperShadow.IsTired(base.characterBody);
+            this.zipDuration = this.tired ? tiredDuration : duration;
+            this.speed = distance * (this.tired ? tiredDistanceFraction : 1f) * scale / this.zipDuration;
 
             Transform modelTransform = base.GetModelTransform();
             if (modelTransform) this.characterModel = modelTransform.GetComponent<CharacterModel>();
-            if (this.characterModel)
+            if (this.characterModel && !this.tired)
             {
                 this.characterModel.invisibilityCount++;
                 this.invisible = true;
             }
 
-            Util.PlaySound("Play_shadow_chaossnap", base.gameObject);
-            PlayEffect();
+            if (this.tired)
+            {
+                Util.PlaySound("Play_hedgehogutils_boost", base.gameObject); // just a boost, no Chaos power
+                if (Modules.Assets.boostFlashEffect)
+                {
+                    EffectManager.SimpleMuzzleFlash(Modules.Assets.boostFlashEffect, base.gameObject, "MainHurtbox", false);
+                }
+            }
+            else
+            {
+                Util.PlaySound("Play_shadow_chaossnap", base.gameObject);
+                PlayEffect();
+            }
 
             if (NetworkServer.active)
             {
@@ -95,8 +116,11 @@ namespace ShadowTheHedgehog.SkillStates
                     float cost = Mathf.Min(Cost(base.characterBody), boostLogic.boostMeter);
                     if (cost > 0f) boostLogic.RemoveBoost(cost); // reaching 0 turns the meter red until it refills
                 }
-                base.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
-                FreezeNearbyEnemies();
+                if (!this.tired)
+                {
+                    base.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
+                    FreezeNearbyEnemies();
+                }
             }
         }
 
@@ -111,7 +135,7 @@ namespace ShadowTheHedgehog.SkillStates
                 base.characterMotor.rootMotion += this.direction * (this.speed * Time.fixedDeltaTime);
             }
 
-            if (base.isAuthority && base.fixedAge >= duration)
+            if (base.isAuthority && base.fixedAge >= this.zipDuration)
             {
                 if (base.characterDirection) base.characterDirection.forward = this.direction;
 
@@ -159,11 +183,11 @@ namespace ShadowTheHedgehog.SkillStates
         public override void OnExit()
         {
             if (this.invisible && this.characterModel) this.characterModel.invisibilityCount--;
-            if (NetworkServer.active && base.characterBody.HasBuff(RoR2Content.Buffs.HiddenInvincibility))
+            if (!this.tired && NetworkServer.active && base.characterBody.HasBuff(RoR2Content.Buffs.HiddenInvincibility))
             {
                 base.characterBody.RemoveBuff(RoR2Content.Buffs.HiddenInvincibility);
             }
-            PlayEffect();
+            if (!this.tired) PlayEffect();
             base.OnExit();
         }
 

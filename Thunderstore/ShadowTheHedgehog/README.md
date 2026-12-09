@@ -50,6 +50,7 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 - Chaos Blast with the rings off uses up the Ultimate Life Form: it ends when the blast is over and the gauge is emptied. The blast itself gives no gauge back.
 - Press X again to turn back early with a shockwave that grows with the gauge you have left. The shockwave gives no gauge back.
 - After it ends (however it ends), it needs 30s to recharge before you can use it again. The X icon gets a red pulsing border and shows the seconds left.
+- Shadow is also tired for 5s after it ends: no Chaos Spear or Chaos Power, and air Chaos Control is only a short air dash instead of the teleport (40% of the distance, no invincibility, costs half the boost bar).
 - The key can be changed in the options.
 
 **Super Shadow (Chaos Emerald artifact)**
@@ -64,7 +65,7 @@ Shadow also has voice lines from *Sonic X Shadow Generations* (can be turned off
 ## Latest changes (1.8.x)
 
 - **Cooldowns:** Chaos Power 18s after Doom Mode, 24s after Chaos Control, 30s after Chaos Blast. Ultimate Life Form recharges for 30s after it ends.
-- **No more spamming the Ultimate Life Form:** the X shockwave and Chaos Blast give no gauge back. Chaos Blast with the rings off uses it up.
+- **No more spamming the Ultimate Life Form:** the X shockwave and Chaos Blast give no gauge back. Chaos Blast with the rings off uses it up. Afterwards Shadow is tired for 5s: no Chaos skills, and only a short air dash instead of the teleport.
 - **Chaos Spear:** level 2 uses 2 charges. No lingering flight sound.
 - **Chaos Control:** softer, darker green. Enemy projectiles fired during the time slow are slowed too.
 - **Sound:** quieter homing whoosh, no running footsteps while sprinting.
