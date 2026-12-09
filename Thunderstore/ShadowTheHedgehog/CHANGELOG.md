@@ -1,3 +1,6 @@
+## 1.5.2
+- New Chaos Spear and Doom Spear icons.
+
 ## 1.5.1
 - New painted icons for Chaos Control, Chaos Spear, Doom Spear and Doom Mode, and a new Shadow portrait.
 
