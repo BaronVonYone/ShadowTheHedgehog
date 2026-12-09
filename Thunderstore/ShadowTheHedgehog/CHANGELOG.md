@@ -1,3 +1,7 @@
+## 1.8.2
+- Chaos Power cooldown: 18s after Doom Mode (was 15s), 24s after Chaos Control, 30s after Chaos Blast.
+- Ultimate Life Form: 30s recharge after it ends. The gauge shows the time left.
+
 ## 1.8.1
 - The shockwave when you turn back from the Ultimate Life Form with X no longer refills the gauge, so it can't be spammed.
 

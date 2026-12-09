@@ -228,6 +228,11 @@ namespace ShadowTheHedgehog.Components
                 this.fillImage.color = activeColor * pulse + new Color(0f, 0f, 0f, 1f - pulse);
                 this.label.text = $"<color=#FFCC26>ULTIMATE LIFE FORM</color>  {gauge}%   <size=12>[{Modules.Config.LimiterReleaseKey().Value}] turn back</size>";
             }
+            else if (shadow.UltimateCooldown > 0f)
+            {
+                this.fillImage.color = notReadyColor;
+                this.label.text = $"LIMITER  {gauge}%   <size=12>{(UnityEngine.Networking.NetworkServer.active ? $"ready in {Mathf.CeilToInt(shadow.UltimateCooldown)}s" : "recharging")}</size>";
+            }
             else if (gauge >= ShadowPowerController.minGaugeToActivate)
             {
                 this.fillImage.color = readyColor;

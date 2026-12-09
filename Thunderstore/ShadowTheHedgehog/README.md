@@ -38,6 +38,7 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 - **Doom Spear:** in Doom Mode, Chaos Spear throws orange spears with a dark trail that hit 25% harder. Every hit adds a Doom mark and heals you. At 10 marks the enemy bursts for 20% of its max health (6% for bosses). A marked enemy that dies spreads its marks.
 - **Hold – Chaos Control:** hold until the screen flashes green (2s), then let go. Time slows for 11s: enemies within 100m slow down step by step, up to 80%, and projectiles crawl at 20% speed.
 - **Keep holding – Chaos Blast:** goes off by itself after 5s. A 40m explosion that grows every level: bursts of 100–300% for 4s, then a final 500–3000%. The fuller your boost meter, the harder it hits. In Doom Mode it becomes a Doom Blast that pulls enemies in and adds Doom marks.
+- Cooldown: 18s after Doom Mode, 24s after Chaos Control, 30s after Chaos Blast.
 - You take less damage while holding.
 
 **Ultimate Life Form (X by default)**
@@ -46,6 +47,7 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 - The gauge drains, slower every level. Hits give a little back and kills refill it. Run it dry and you're exhausted for 6s.
 - Chaos Blast with the rings off uses up the Ultimate Life Form: it ends when the blast is over and the gauge is emptied. The blast itself gives no gauge back.
 - Press X again to turn back early with a shockwave that grows with the gauge you have left. The shockwave gives no gauge back.
+- After it ends (however it ends), it needs 30s to recharge before you can use it again.
 - The key can be changed in the options.
 
 **Super Shadow (Chaos Emerald artifact)**

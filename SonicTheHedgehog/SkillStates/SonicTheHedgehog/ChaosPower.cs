@@ -104,9 +104,16 @@ namespace ShadowTheHedgehog.SkillStates
 
         // 0 = Chaos Mode, 1 = Chaos Control, 2 = Chaos Blast. Runs on the player's own game;
         // the effect is sent to the server through a short follow-up state.
+        // Extra cooldown on top of the 18s base: Chaos Control 24s, Chaos Blast 30s (cooldown items shrink it too)
+        public static float chaosControlExtraCooldown = 6f;
+        public static float chaosBlastExtraCooldown = 12f;
+
         private void Finish(int power)
         {
             this.finished = true;
+            float extra = power == 2 ? chaosBlastExtraCooldown : power == 1 ? chaosControlExtraCooldown : 0f;
+            GenericSkill special = base.skillLocator ? base.skillLocator.special : null;
+            if (special && extra > 0f) special.rechargeStopwatch = -extra * special.cooldownScale;
             if (power == 2) this.outer.SetNextState(Modules.SuperShadow.IsSuper(base.characterBody) ? (EntityState)new SuperChaosBlast() : new ChaosBlastDetonate());
             else this.outer.SetNextState(new ChaosPowerRelease { power = power });
         }

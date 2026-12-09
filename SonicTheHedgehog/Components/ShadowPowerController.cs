@@ -60,6 +60,7 @@ namespace ShadowTheHedgehog.Components
         // Doom Mode or Ultimate Life Form: Doom Spears and Doom Blast
         public static bool HasDoomPowers(CharacterBody body) => body && (body.HasBuff(Buffs.chaosModeBuff) || body.HasBuff(Buffs.limiterBuff));
         public static float exhaustedDuration = 6f;
+        public static float ultimateCooldown = 30f; // after the Ultimate Life Form ends, however it ends
         public const int maxGauge = 100;
 
         // ---- Ultimate Life Form (limiters off) ----
@@ -103,6 +104,17 @@ namespace ShadowTheHedgehog.Components
         private TemporaryOverlayInstance overlay;
 
         public int Gauge => this.body ? this.body.GetBuffCount(Buffs.limiterGaugeBuff) : 0;
+        // Seconds left before the Ultimate Life Form can be used again (0 = ready)
+        public float UltimateCooldown
+        {
+            get
+            {
+                if (!this.body || !this.body.HasBuff(Buffs.limiterCooldownDebuff)) return 0f;
+                foreach (CharacterBody.TimedBuff t in this.body.timedBuffs)
+                    if (t.buffIndex == Buffs.limiterCooldownDebuff.buffIndex) return t.timer;
+                return 1f; // other players' games don't see the timer, only that it's recharging
+            }
+        }
         public bool LimitersOff => this.body && this.body.HasBuff(Buffs.limiterBuff);
 
         private void Awake()
@@ -118,6 +130,7 @@ namespace ShadowTheHedgehog.Components
         }
 
         private bool spentLocked;
+        private bool wasActive; // server: limiters were off last tick
 
         private void Update()
         {
@@ -138,7 +151,7 @@ namespace ShadowTheHedgehog.Components
             {
                 this.bodyStateMachine.SetInterruptState(new LimiterEnd(), InterruptPriority.PrioritySkill);
             }
-            else if (Gauge >= minGaugeToActivate)
+            else if (Gauge >= minGaugeToActivate && !this.body.HasBuff(Buffs.limiterCooldownDebuff))
             {
                 this.bodyStateMachine.SetInterruptState(new LimiterRelease(), InterruptPriority.PrioritySkill);
             }
@@ -166,6 +179,8 @@ namespace ShadowTheHedgehog.Components
             }
 
             bool active = LimitersOff;
+            if (this.wasActive && !active) this.body.AddTimedBuff(Buffs.limiterCooldownDebuff, ultimateCooldown); // ended: recharge time
+            this.wasActive = active;
             if (this.boostLogic)
             {
                 this.boostLogic.alwaysMaxBoost = active; // infinite boost while limiters are off

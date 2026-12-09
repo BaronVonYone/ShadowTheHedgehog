@@ -863,7 +863,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.ChaosPower)),
                 activationStateMachineName = "Body",
                 baseMaxStock = 1,
-                baseRechargeInterval = 15f,
+                baseRechargeInterval = 18f, // Doom Mode; Chaos Control and Chaos Blast add more (SkillStates.ChaosPower)
                 beginSkillCooldownOnSkillEnd = true,
                 canceledFromSprinting = false,
                 forceSprintDuringState = false,
