@@ -279,24 +279,27 @@ namespace ShadowTheHedgehog.Components
         private void OnDestroy()
         {
             HideGlow();
-            if (this.body && this.body.hasEffectiveAuthority) SetDoomIcons(false, false);
+            if (this.body && this.body.hasEffectiveAuthority) SetDoomIcons(false, -1);
         }
 
         // The local player's HUD shows the Doom icons for Chaos Spear and Chaos Power while Doom Mode / Ultimate Life Form is on
-        // ...and Chaos Power shows the Chaos Blast icon while the button is held long enough to fire it
+        // While Chaos Power is held, its icon shows what letting go does: Doom Mode -> Chaos Control -> Chaos Blast
         private static int iconState = -1;
         private static Sprite spearIcon, doomSpearIcon, powerIcon, doomPowerIcon, blastIcon;
         private void UpdateDoomIcons()
         {
             if (!this.body || !this.body.hasEffectiveAuthority) return;
             EntityState state = this.bodyStateMachine ? this.bodyStateMachine.state : null;
-            bool blast = (state is ChaosPower charging && charging.HoldTime >= charging.BlastHoldTime) || state is ChaosBlastDetonate;
-            SetDoomIcons(HasDoomPowers(this.body), blast);
+            int stage = -1;   // -1 = not holding
+            if (state is ChaosPower charging)
+                stage = charging.HoldTime < charging.ControlHoldTime ? 0 : charging.HoldTime < charging.BlastHoldTime ? 1 : 2;
+            else if (state is ChaosBlastDetonate) stage = 2;
+            SetDoomIcons(HasDoomPowers(this.body), stage);
         }
 
-        private static void SetDoomIcons(bool doom, bool blast)
+        private static void SetDoomIcons(bool doom, int stage)
         {
-            int wanted = (doom ? 1 : 0) + (blast ? 2 : 0);
+            int wanted = (doom ? 1 : 0) + (stage + 1) * 2;
             if (wanted == iconState) return;
             SkillDef spear = Modules.Survivors.ShadowTheHedgehogCharacter.chaosSpearSkillDef;
             SkillDef power = Modules.Survivors.ShadowTheHedgehogCharacter.chaosPowerSkillDef;
@@ -304,7 +307,14 @@ namespace ShadowTheHedgehog.Components
             if (!spearIcon) { spearIcon = spear.icon; powerIcon = power.icon; }
             if (!doomSpearIcon) { doomSpearIcon = ShadowModel.Icon("icoDoomSpear"); doomPowerIcon = ShadowModel.Icon("icoDoomMode"); blastIcon = ShadowModel.Icon("icoChaosBlast"); }
             spear.icon = doom && doomSpearIcon ? doomSpearIcon : spearIcon;
-            power.icon = blast && blastIcon ? blastIcon : doom && doomPowerIcon ? doomPowerIcon : powerIcon;
+            Sprite doomOrPower = doom && doomPowerIcon ? doomPowerIcon : powerIcon;
+            switch (stage)
+            {
+                case 0: power.icon = doomPowerIcon ? doomPowerIcon : powerIcon; break;   // release now: Doom Mode
+                case 1: power.icon = powerIcon; break;                                    // Chaos Control
+                case 2: power.icon = blastIcon ? blastIcon : powerIcon; break;            // Chaos Blast
+                default: power.icon = doomOrPower; break;                                 // not holding
+            }
             iconState = wanted;
         }
 

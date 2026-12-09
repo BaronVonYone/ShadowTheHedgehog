@@ -1,3 +1,6 @@
+## 1.5.5
+- While holding Chaos Power, its icon shows what releasing does: Doom Mode, then Chaos Control, then Chaos Blast.
+
 ## 1.5.4
 - Chaos Blast icon: the Chaos Power icon switches to it while you hold long enough to fire Chaos Blast.
 
