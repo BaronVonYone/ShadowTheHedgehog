@@ -283,7 +283,7 @@ namespace ShadowTheHedgehog.SkillStates
             float sizeScale = this.maxRadius / ChaosPower.blastRadius;
             if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
             if (NetworkServer.active) base.characterBody.AddBuff(Buffs.chaosChargeBuff); // keeps the +armor until it's over
-            if (NetworkServer.active) base.characterBody.AddBuff(Buffs.blastChargeBuff); // 75% less damage taken while it charges
+            if (NetworkServer.active) base.characterBody.AddBuff(Buffs.blastChargeBuff); // 60% less damage taken while it charges
 
             if (base.cameraTargetParams)
             {

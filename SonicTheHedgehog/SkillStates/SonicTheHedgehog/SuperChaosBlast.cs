@@ -43,7 +43,7 @@ namespace ShadowTheHedgehog.SkillStates
             this.origin = base.characterBody.corePosition;
             if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
             if (NetworkServer.active) base.characterBody.AddBuff(Buffs.chaosChargeBuff);
-            if (NetworkServer.active) base.characterBody.AddBuff(Buffs.blastChargeBuff); // 75% less damage taken while it charges
+            if (NetworkServer.active) base.characterBody.AddBuff(Buffs.blastChargeBuff); // 60% less damage taken while it charges
 
             if (base.cameraTargetParams)
             {

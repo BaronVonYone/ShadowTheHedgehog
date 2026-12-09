@@ -41,7 +41,7 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 - **Hold – Chaos Control:** hold until the screen flashes green (2s), then let go. Time slows for 11s: enemies within 100m slow down step by step, up to 80%, and enemy projectiles crawl at 20% speed, including ones fired during it.
 - **Keep holding – Chaos Blast:** starts by itself after 4s of holding. A sphere of energy grows steadily from Shadow out to the full size of the explosion in 3.5s (40m, grows every level), then one big boom: every enemy inside takes one hit of 1300–5400%. The fuller your boost meter, the harder it hits. In Doom Mode it becomes a Doom Blast that gives each enemy 8 Doom marks and heals you.
 - Cooldown: 18s after Doom Mode, 24s after Chaos Control, 30s after Chaos Blast.
-- You take 50% less damage while holding, and 75% less while a Chaos Blast charges.
+- You take 50% less damage while holding, and 60% less while a Chaos Blast charges.
 
 **Ultimate Life Form (X by default)**
 - Usable from 25% of the Limiter Gauge. Take your inhibitor rings off: every Doom Mode power is 50% stronger.
