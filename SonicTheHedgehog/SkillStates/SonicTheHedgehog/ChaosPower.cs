@@ -11,14 +11,14 @@ namespace ShadowTheHedgehog.SkillStates
 {
     // Special. What happens depends on how long you hold the button:
     //   Tap  (released before 2s)  -> Chaos Mode:    buffs for a while (regen, speed, attack speed, damage, damage reduction)
-    //   Hold (released 2s to 5s)   -> Chaos Control: enemies are slowed by 80% and enemy projectiles can't hurt you
-    //   Hold (5s)                  -> Chaos Blast:   huge explosion, uses up the whole boost meter
+    //   Hold (released 2s to 4s)   -> Chaos Control: enemies are slowed by 80% and enemy projectiles can't hurt you
+    //   Hold (4s)                  -> Chaos Blast:   huge explosion, uses up the whole boost meter
     // While holding you take 50% less damage.
     public class ChaosPower : BaseSkillState
     {
         // ---- Values you can tune ----
         public static float chaosControlHoldTime = 2f;
-        public static float chaosBlastHoldTime = 5f;
+        public static float chaosBlastHoldTime = 4f;
         public static float holdMoveSpeedMultiplier = 0.5f;
 
         public static float chaosModeDuration = 10f;           // Doom Mode length at level 1...
