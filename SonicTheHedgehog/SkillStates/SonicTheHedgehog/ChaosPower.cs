@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using EntityStates;
 using RoR2;
 using RoR2.Projectile;
@@ -87,7 +87,7 @@ namespace ShadowTheHedgehog.SkillStates
                 Util.PlaySound("Play_hedgehogutils_lockon", base.gameObject); // "ding": Chaos Control is ready
                 // ...and a quick flash on the player's own screen: green (golden while Super)
                 if (base.isAuthority)
-                    Components.ScreenFlash.Play(Modules.SuperShadow.IsSuper(base.characterBody) ? new Color(1f, 0.8f, 0.25f, 0.35f) : new Color(0.3f, 1f, 0.45f, 0.35f), 0.6f);
+                    Components.ScreenFlash.Play(Modules.SuperShadow.IsSuper(base.characterBody) ? new Color(1f, 0.8f, 0.25f, 0.35f) : new Color(0.12f, 0.55f, 0.22f, 0.22f), 0.6f);
             }
 
             if (!base.isAuthority || this.finished) return;
@@ -260,6 +260,7 @@ namespace ShadowTheHedgehog.SkillStates
         private GameObject indicator;
         private CameraTargetParams.CameraParamsOverrideHandle cameraHandle;
         private float maxRadius;  // grows with level, bigger in Ultimate Life Form
+        private bool endsUltimate; // server: blasted with the rings off
         private bool doom;   // limiters off: Doom Blast (black/crimson, tentacles pull enemies in, adds Doom marks)
         public static int doomTendrilsPerTick = 8;
         private static readonly Vector3 spinAxis = new Vector3(0.25f, 1f, 0.15f).normalized;
@@ -389,9 +390,12 @@ namespace ShadowTheHedgehog.SkillStates
 
             // The meter is used up as soon as it goes off; its fill decides the power of every hit
             PowerBoostLogic boostLogic = base.GetComponent<PowerBoostLogic>();
+            ShadowPowerController shadow = base.GetComponent<ShadowPowerController>();
+            if (shadow) shadow.blastLock = true; // the blast's hits and kills give no gauge
             if (base.characterBody.HasBuff(Buffs.limiterBuff))
             {
                 this.meterFraction = 1f;
+                this.endsUltimate = true; // a blast with the rings off spends the Ultimate Life Form
             }
             else if (boostLogic && boostLogic.maxBoostMeter > 0f)
             {
@@ -444,6 +448,15 @@ namespace ShadowTheHedgehog.SkillStates
             ShadowAnimator.Stop(base.GetModelTransform());
             if (base.cameraTargetParams) base.cameraTargetParams.RemoveParamsOverride(this.cameraHandle, 0.8f);
             if (NetworkServer.active && base.characterBody.HasBuff(Buffs.chaosChargeBuff)) base.characterBody.RemoveBuff(Buffs.chaosChargeBuff);
+            if (NetworkServer.active)
+            {
+                ShadowPowerController shadow = base.GetComponent<ShadowPowerController>();
+                if (shadow)
+                {
+                    shadow.blastLock = false;
+                    if (this.endsUltimate) shadow.EndUltimateByBlast();
+                }
+            }
             base.OnExit();
         }
 

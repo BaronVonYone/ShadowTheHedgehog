@@ -1,6 +1,6 @@
 {
     "name": "ShadowTheHedgehog",
-    "version_number": "1.7.9",
+    "version_number": "1.8.0",
     "website_url": "https://github.com/BaronVonYone/ShadowTheHedgehog",
     "description": "Shadow the Hedgehog as a scaling survivor: Chaos Snap, Chaos Spear, Doom Mode, Chaos Control, Chaos Blast and the Ultimate Life Form. Voiced.",
     "dependencies": [

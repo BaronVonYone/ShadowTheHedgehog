@@ -1,4 +1,4 @@
-using EntityStates;
+﻿using EntityStates;
 using RoR2;
 using ShadowTheHedgehog.Modules;
 using ShadowTheHedgehog.SkillStates;
@@ -30,7 +30,7 @@ namespace ShadowTheHedgehog.Components
         private HGTextMeshProUGUI label;
 
         // Chaos Power status: what releasing M3 gives right now, and how long Chaos Mode / the time slow have left
-        public static Color timeSlowTint = new Color(0.3f, 1f, 0.4f, 0.14f);     // Chaos Control: Shadow's green
+        public static Color timeSlowTint = new Color(0.08f, 0.5f, 0.18f, 0.09f);     // Chaos Control: Shadow's green
         public static float timeSlowFadeInTime = 2f;                             // the green creeps in as time slows down
         public static Color chaosBlastTint = new Color(1f, 0.1f, 0.05f, 0.15f);  // Chaos Blast: light red screen
         private Color tintColor = new Color(0.25f, 0.45f, 1f, 0f);

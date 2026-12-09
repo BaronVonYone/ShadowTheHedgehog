@@ -87,7 +87,7 @@ namespace ShadowTheHedgehog.Components
         // Server: a kill while in Ultimate Life Form feeds the gauge, so the mode lasts longer in big fights
         public void AddGaugeFromKill(CharacterBody victim)
         {
-            if (!NetworkServer.active || !LimitersOff || !victim) return;
+            if (!NetworkServer.active || !LimitersOff || !victim || this.blastLock) return;
             int amount = victim.isChampion || victim.isBoss ? gaugePerBossKill : victim.isElite ? gaugePerEliteKill : gaugePerKill;
             SetGauge(Mathf.Min(maxGauge, Gauge + amount));
         }
@@ -180,7 +180,7 @@ namespace ShadowTheHedgehog.Components
                     this.gaugeRemainder += drain;
                     int newGauge = Mathf.Max(0, Gauge - drain);
                     SetGauge(newGauge);
-                    if (newGauge <= 0)
+                    if (newGauge <= 0 && !this.blastLock) // a Chaos Blast in progress ends it itself, without exhaustion
                     {
                         // Burned out
                         this.body.RemoveBuff(Buffs.limiterBuff);
@@ -331,7 +331,7 @@ namespace ShadowTheHedgehog.Components
         // Server: called from the damage hook
         public void AddGaugeFromDamage(float damageCoefficient)
         {
-            if (!NetworkServer.active || damageCoefficient <= 0f) return;
+            if (!NetworkServer.active || damageCoefficient <= 0f || this.blastLock) return;
             this.gaugeRemainder += damageCoefficient * gaugePerDamageCoefficient * (LimitersOff ? releasedGaugeFraction : 1f);
             if (this.gaugeRemainder >= 1f)
             {
@@ -339,6 +339,18 @@ namespace ShadowTheHedgehog.Components
                 this.gaugeRemainder -= add;
                 SetGauge(Mathf.Min(maxGauge, Gauge + add));
             }
+        }
+
+        // Server: true while Chaos Blast is going off, so its hits and kills give no gauge
+        public bool blastLock;
+
+        // Server: Chaos Blast with the rings off uses up the Ultimate Life Form (no exhaustion, gauge emptied)
+        public void EndUltimateByBlast()
+        {
+            if (!NetworkServer.active || !this.body) return;
+            if (this.body.HasBuff(Buffs.limiterBuff)) this.body.RemoveBuff(Buffs.limiterBuff);
+            SetGauge(0);
+            this.gaugeRemainder = 0f;
         }
 
         public void SetGauge(int value)
