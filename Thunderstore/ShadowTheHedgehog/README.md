@@ -34,6 +34,8 @@ The skill icons, portrait and mod icon were made for this mod with the help of A
 
 If you made something used here and you're not happy about it, just message me and I'll change it or take the mod down, no hard feelings.
 
+**Contact:** Discord `.o_null_o.` (bugs, ideas or anything about the mod).
+
 ## Credits
 
 - Code base: the Sonic the Hedgehog mod by **DS-GAMING-SE (ds_gaming)**, Apache 2.0. **HedgehogUtils** by ds_gaming.

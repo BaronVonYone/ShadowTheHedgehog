@@ -1,3 +1,6 @@
+## 1.7.5
+- Added contact info (Discord) to the page and credits.
+
 ## 1.7.4
 - RiskOfOptions is now installed with the mod, so the in-game settings menu (voice lines, rings key) is always there.
 - New mod icon.
