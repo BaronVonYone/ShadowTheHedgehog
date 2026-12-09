@@ -47,7 +47,7 @@ Works on its own, or side by side with the original **Sonic the Hedgehog** mod: 
 - Usable from 25% of the Limiter Gauge. Take your inhibitor rings off: every Doom Mode power is 50% stronger.
 - Chaos Spear charges twice as fast and pierces. Chaos Control is ready in 1.25s and Chaos Blast in 2.5s. Doom Blast is 50% bigger.
 - The gauge drains, slower every level. Hits give a little back and kills refill it. Run it dry and you're exhausted for 6s.
-- Chaos Blast with the rings off uses up the Ultimate Life Form: it ends when the blast is over and the gauge is emptied. The blast itself gives no gauge back.
+- Chaos Blast with the rings off glows amber-gold with a red edge instead of Doom's dark crimson. It uses up the Ultimate Life Form: it ends when the blast is over and the gauge is emptied. The blast itself gives no gauge back.
 - Press X again to turn back early with a shockwave that grows with the gauge you have left. The shockwave gives no gauge back.
 - After it ends (however it ends), it needs 30s to recharge before you can use it again. The X icon gets a red pulsing border and shows the seconds left.
 - Shadow is also tired for 5s after it ends: no Chaos Spear or Chaos Power, and air Chaos Control is only a short air dash instead of the teleport (40% of the distance, no invincibility, costs half the boost bar).

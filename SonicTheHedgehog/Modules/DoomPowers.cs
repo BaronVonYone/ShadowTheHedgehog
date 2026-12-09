@@ -1,4 +1,4 @@
-using R2API;
+﻿using R2API;
 using RoR2;
 using System.Collections.Generic;
 using UnityEngine;
@@ -38,6 +38,18 @@ namespace ShadowTheHedgehog.Modules
         public static DamageAPI.ModdedDamageType doomBurstDamageType;
         public static GameObject areaIndicator;  // dark Doom Blast sphere
         public static GameObject burstEffect;    // dark explosions (Doom Blast + mark bursts)
+        // Ultimate Life Form Chaos Blast: glowing amber-gold with a red edge (brighter than Doom, warmer than Super's gold)
+        public static GameObject ultimateAreaIndicator;
+        public static GameObject ultimateBurstEffect;
+        public static Color ultimateColor = new Color(1f, 0.55f, 0.1f, 1f);
+        public static Color[] ultimateRampColors =
+        {
+            new Color(0f, 0f, 0f, 0f),
+            new Color(0.45f, 0.02f, 0.02f, 0.6f),  // crimson edge
+            new Color(1f, 0.25f, 0.05f, 0.85f),    // red-orange
+            new Color(1f, 0.62f, 0.12f, 1f),       // amber gold
+            new Color(1f, 0.88f, 0.55f, 1f),       // pale gold core
+        };
         public static Material tendrilBlack;
         public static Material tendrilGlow;
 
@@ -58,6 +70,32 @@ namespace ShadowTheHedgehog.Modules
                 areaIndicator = PrefabAPI.InstantiateClone(baseArea, "ShadowDoomBlastArea", false);
                 ChaosBlastEffects.Recolor(areaIndicator, doomColor, ramp);
                 MakeDark(areaIndicator);
+            }
+            Texture2D ultimateRamp = ChaosBlastEffects.MakeRampTexture(ultimateRampColors);
+            if (baseArea)
+            {
+                ultimateAreaIndicator = PrefabAPI.InstantiateClone(baseArea, "ShadowUltimateBlastArea", false);
+                ChaosBlastEffects.Recolor(ultimateAreaIndicator, ultimateColor, ultimateRamp);
+            }
+            if (baseBurst)
+            {
+                ultimateBurstEffect = PrefabAPI.InstantiateClone(baseBurst, "ShadowUltimateBurst", false);
+                ChaosBlastEffects.Recolor(ultimateBurstEffect, ultimateColor, ultimateRamp);
+                EffectComponent ulfComponent = ultimateBurstEffect.GetComponent<EffectComponent>();
+                if (ulfComponent)
+                {
+                    ulfComponent.applyScale = true;
+                    ulfComponent.soundName = "";
+                    Content.AddEffectDef(new EffectDef
+                    {
+                        prefab = ultimateBurstEffect,
+                        prefabEffectComponent = ulfComponent,
+                        prefabName = ultimateBurstEffect.name,
+                        prefabVfxAttributes = ultimateBurstEffect.GetComponent<VFXAttributes>(),
+                        spawnSoundEventName = ""
+                    });
+                }
+                else ultimateBurstEffect = null;
             }
             if (baseBurst)
             {

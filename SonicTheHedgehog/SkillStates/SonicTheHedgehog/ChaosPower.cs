@@ -271,6 +271,7 @@ namespace ShadowTheHedgehog.SkillStates
         private CameraTargetParams.CameraParamsOverrideHandle cameraHandle;
         private float maxRadius;  // grows with level, bigger in Ultimate Life Form
         private bool endsUltimate; // server: blasted with the rings off
+        private bool ultimate; // Ultimate Life Form: amber-gold instead of Doom's dark crimson
         private bool doom;   // limiters off: Doom Blast (black/crimson, tentacles pull enemies in, adds Doom marks)
         public static int doomTendrilsPerTick = 8;
         private static readonly Vector3 spinAxis = new Vector3(0.25f, 1f, 0.15f).normalized;
@@ -281,6 +282,7 @@ namespace ShadowTheHedgehog.SkillStates
             Components.ShadowVoice.Say(base.characterBody, Components.ShadowVoice.blast);
             this.origin = base.characterBody.corePosition;
             this.doom = ShadowPowerController.HasDoomPowers(base.characterBody) && DoomPowers.areaIndicator; // Doom Mode or Ultimate Life Form
+            this.ultimate = base.characterBody.HasBuff(Buffs.limiterBuff);
             this.maxRadius = ChaosPower.BlastRadiusFor(base.characterBody);
             float sizeScale = this.maxRadius / ChaosPower.blastRadius;
             if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
@@ -299,7 +301,8 @@ namespace ShadowTheHedgehog.SkillStates
                 }, 0.5f);
             }
 
-            GameObject sphere = this.doom ? DoomPowers.areaIndicator : ChaosBlastEffects.areaIndicator;
+            GameObject sphere = this.ultimate && DoomPowers.ultimateAreaIndicator ? DoomPowers.ultimateAreaIndicator
+                : this.doom ? DoomPowers.areaIndicator : ChaosBlastEffects.areaIndicator;
             if (sphere)
             {
                 this.indicator = Object.Instantiate(sphere, this.origin, Quaternion.identity);
@@ -370,7 +373,8 @@ namespace ShadowTheHedgehog.SkillStates
         // Runs on every player's game, so the bursts don't need to be sent over the network
         private void SpawnBursts(float radius, int count, float minScale, float maxScale)
         {
-            GameObject burst = this.doom && DoomPowers.burstEffect ? DoomPowers.burstEffect : ChaosBlastEffects.burstEffect;
+            GameObject burst = this.ultimate && DoomPowers.ultimateBurstEffect ? DoomPowers.ultimateBurstEffect
+                : this.doom && DoomPowers.burstEffect ? DoomPowers.burstEffect : ChaosBlastEffects.burstEffect;
             if (!burst) return;
             for (int i = 0; i < count; i++)
             {
