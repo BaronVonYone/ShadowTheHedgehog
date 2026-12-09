@@ -93,7 +93,7 @@ namespace ShadowTheHedgehog.SkillStates
         {
             if (((PowerBoostLogic)boostLogic).powerBoosting)
             {
-                return LegacyResourcesAPI.Load<Material>("Materials/matOnHelfire");
+                return Modules.Assets.powerBoostOverlay ? Modules.Assets.powerBoostOverlay : LegacyResourcesAPI.Load<Material>("Materials/matOnHelfire"); // orange jet glow
             }
             return null;
         }

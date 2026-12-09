@@ -1,3 +1,7 @@
+## 1.8.8
+- Power boost (health above 90%) has Shadow's orange jet-flame aura, flash and body glow, as in CAG774's Shadow mod.
+- Chaos Spear no longer leaves a humming flight sound after the spears are gone.
+
 ## 1.8.7
 - Chaos Control: enemy projectiles fired during the time slow are slowed too (before, they flew at full speed).
 - Slowed projectiles also last longer, so they don't fizzle out mid-air, and go back to normal speed when Chaos Control ends.

@@ -137,6 +137,26 @@ namespace ShadowTheHedgehog.Modules
                 return;
             }
         }*/
+        // Colour ramp for Shadow's boost flames: black -> dark -> main -> bright core
+        internal static Material powerBoostOverlay;
+        public static Texture2D BoostRamp(string name, Color dark, Color main, Color core)
+        {
+            Texture2D ramp = new Texture2D(256, 8, TextureFormat.RGBA32, false);
+            ramp.name = "texRamp" + name;
+            ramp.wrapMode = TextureWrapMode.Clamp;
+            for (int i = 0; i < 256; i++)
+            {
+                float t = i / 255f;
+                Color c = t < 0.15f ? Color.Lerp(Color.black, dark, t / 0.15f)
+                    : t < 0.6f ? Color.Lerp(dark, main, (t - 0.15f) / 0.45f)
+                    : Color.Lerp(main, core, (t - 0.6f) / 0.4f);
+                c.a = Mathf.Clamp01(t * 1.6f);
+                for (int j = 0; j < 8; j++) ramp.SetPixel(i, j, c);
+            }
+            ramp.Apply();
+            return ramp;
+        }
+
         internal static void LoadAssetBundle()
         {
             try
@@ -217,10 +237,20 @@ namespace ShadowTheHedgehog.Modules
             scepterElectricMat.SetTexture("_RemapTex", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampTeslaCoil_png).WaitForCompletion());
             scepterElectricMat.SetColor("_TintColor", new Color(3.5f, 1f, 4f));
             mainAssetBundle.LoadAsset<GameObject>("ScepterBoostElectricEffect").GetComponent<ParticleSystemRenderer>().trailMaterial = scepterElectricMat;
-            powerBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowSonicPowerBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefSecondaryFlameVFX1_png).WaitForCompletion(), ShadowTheHedgehogCharacter.sonicColor2);
+            // Shadow's power boost (as in CAG774's Shadow mod): orange jet-flame ramp, aura and body glow
+            Texture2D shadowBoostRamp = BoostRamp("ShadowBoost", new Color(0.9f, 0.35f, 0.05f), ShadowTheHedgehogCharacter.sonicColor2, new Color(1f, 0.95f, 0.8f));
+            powerBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowSonicPowerBoostFlash", shadowBoostRamp, Color.white, ShadowTheHedgehogCharacter.sonicColor2, true, 1f);
+            Material helfire = LegacyResourcesAPI.Load<Material>("Materials/matOnHelfire");
+            if (helfire)
+            {
+                powerBoostOverlay = new Material(helfire);
+                if (powerBoostOverlay.HasProperty("_TintColor")) powerBoostOverlay.SetColor("_TintColor", ShadowTheHedgehogCharacter.sonicColor2);
+                if (powerBoostOverlay.HasProperty("_Color")) powerBoostOverlay.SetColor("_Color", ShadowTheHedgehogCharacter.sonicColor2);
+                if (powerBoostOverlay.HasProperty("_RemapTex")) powerBoostOverlay.SetTexture("_RemapTex", shadowBoostRamp);
+            }
             // Limiter Release glow: flame aura in gold/red. Change the Color to recolor it.
             limiterAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowLimiterAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefSecondaryFlameVFX1_png).WaitForCompletion(), new Color(1f, 0.75f, 0.1f));
-            powerBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowSonicPowerBoostAura", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefSecondaryFlameVFX1_png).WaitForCompletion(), ShadowTheHedgehogCharacter.sonicColor2);
+            powerBoostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowSonicPowerBoostAura", shadowBoostRamp, Color.white, ShadowTheHedgehogCharacter.sonicColor2, ShadowTheHedgehogCharacter.sonicColor2, 1f);
 
             scepterPowerBoostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowSonicScepterPowerBoostFlash", Addressables.LoadAssetAsync<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampNullifier_png).WaitForCompletion(), new Color(0.15f, 0.15f, 1f));
             AddScepterToBoostFlash(scepterPowerBoostFlashEffect);

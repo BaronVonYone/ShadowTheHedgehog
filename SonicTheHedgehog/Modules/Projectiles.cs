@@ -37,6 +37,9 @@ namespace ShadowTheHedgehog.Modules
             ChaosBlastEffects.Create();
             CreateChaosSpear();
             CreateChaosSpearPierce();
+            // No fireball flight loop: it kept humming after the spears were gone
+            chaosSpearPrefab.GetComponent<ProjectileController>().flightSoundLoop = null;
+            if (chaosSpearPiercePrefab.GetComponent<ProjectileController>()) chaosSpearPiercePrefab.GetComponent<ProjectileController>().flightSoundLoop = null;
             doomSpearPrefab = PrefabAPI.InstantiateClone(chaosSpearPrefab, "DoomSpearProjectile", true);
             if (ChaosSpearGhost.doomGhost) doomSpearPrefab.GetComponent<ProjectileController>().ghostPrefab = ChaosSpearGhost.doomGhost;
             superSpearPrefab = PrefabAPI.InstantiateClone(chaosSpearPrefab, "SuperShadowSpearProjectile", true);
