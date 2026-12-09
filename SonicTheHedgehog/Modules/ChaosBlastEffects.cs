@@ -25,6 +25,7 @@ namespace ShadowTheHedgehog.Modules
         public static GameObject areaIndicator;
         public static GameObject burstEffect;
         public static GameObject chaosBlinkEffect;     // red flash for Chaos Snap / Chaos Control
+        public static GameObject menuEntranceEffect;   // green Chaos Control flash when Shadow appears in character select
         public static Material chaosModeOverlay;       // red glow on Shadow's body in Chaos Mode
         public static Color chaosModeGlowColor = new Color(1f, 0.15f, 0.08f, 1f);
         public static GameObject chaosControlFlash;    // orange flash for the air Chaos Control
@@ -95,6 +96,33 @@ namespace ShadowTheHedgehog.Modules
                         prefabEffectComponent = blinkComponent,
                         prefabName = chaosBlinkEffect.name,
                         prefabVfxAttributes = chaosBlinkEffect.GetComponent<VFXAttributes>(),
+                        spawnSoundEventName = ""
+                    });
+                }
+            }
+
+            // Green Chaos Control flash for the character select entrance
+            if (blink)
+            {
+                menuEntranceEffect = PrefabAPI.InstantiateClone(blink, "ShadowMenuEntranceEffect", false);
+                Recolor(menuEntranceEffect, new Color(0.3f, 1f, 0.45f, 1f), MakeRamp(new Color[]
+                {
+                    new Color(0f, 0f, 0f, 0f),
+                    new Color(0.05f, 0.35f, 0.1f, 0.8f),
+                    new Color(0.3f, 1f, 0.45f, 1f),
+                    new Color(0.85f, 1f, 0.9f, 1f),
+                }));
+                EffectComponent entranceComponent = menuEntranceEffect.GetComponent<EffectComponent>();
+                if (entranceComponent)
+                {
+                    entranceComponent.soundName = "";
+                    entranceComponent.applyScale = true;
+                    Modules.Content.AddEffectDef(new EffectDef
+                    {
+                        prefab = menuEntranceEffect,
+                        prefabEffectComponent = entranceComponent,
+                        prefabName = menuEntranceEffect.name,
+                        prefabVfxAttributes = menuEntranceEffect.GetComponent<VFXAttributes>(),
                         spawnSoundEventName = ""
                     });
                 }

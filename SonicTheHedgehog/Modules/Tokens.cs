@@ -25,23 +25,26 @@ namespace ShadowTheHedgehog.Modules
             string prefix = ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "_SONIC_THE_HEDGEHOG_BODY_";
 
             string desc =
-                "Sonic is a fast melee fighter who specializes in movement and single target damage.<color=#CCD3E0>" +
+                "Shadow is the Ultimate Life Form: a fast fighter who teleports through enemies, pins them with Chaos Spears and grows stronger the longer the run goes on.<color=#CCD3E0>" +
                 Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Melee is your go-to tool for just about any situation. Use Sonic's close range attacks for a consistent rush of damage. Use homing attacks to close the gap or quickly take down weak enemies." +
+                   "< ! > Chaos Snap is your bread and butter. Aim at a far enemy to teleport behind it; you can't be hit during the strike." +
                    Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Sonic boom is a fast barrage of projectiles. All charges refill at the same time, so you can quickly keep attacking." +
+                   "< ! > Charge Chaos Spear to level 3 against tough enemies to shred their armor. Attack speed means more spears." +
                    Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Boost lets you move significantly faster than normal. Use it to dodge attacks or traverse the map." +
+                   "< ! > Chaos Boost gets you anywhere. Teleport ahead in the air to dodge attacks and keep your speed." +
                    Environment.NewLine + Environment.NewLine;
             desc = desc +
-                   "< ! > Grand Slam is a powerful attack that closes in on an enemy and does major single target damage." +
+                   "< ! > Tap Chaos Power for Doom Mode, hold it to slow time with Chaos Control, or hold longer to unleash Chaos Blast. Fill your boost meter first for a stronger blast." +
+                   Environment.NewLine + Environment.NewLine;
+            desc = desc +
+                   "< ! > Keep dealing damage to fill the Limiter Gauge, then take off your inhibitor rings to become the Ultimate Life Form. Don't run it dry in the middle of a fight." +
                    Environment.NewLine + Environment.NewLine;
 
-            string outro = "..and so he left, racing off to the next adventure.";
-            string outroFailure = "..and so he vanished, as quickly as he arrived.";
+            string outro = "..and so he left, the Ultimate Life Form, alone as always.";
+            string outroFailure = "..and so he vanished, his limiters spent at last.";
             //..and so he left, still treading new ground.
             //..and so he left, onwards to new frontiers.
             //..and so he left, looking for the next thrill.
@@ -55,7 +58,7 @@ namespace ShadowTheHedgehog.Modules
             LanguageAPI.Add(prefix + "DESCRIPTION", desc);
             LanguageAPI.Add(prefix + "SUBTITLE", "The Ultimate Life Form");
 
-            LanguageAPI.Add(prefix + "LORE", "<style=cMono>UES Planetary Observation Network Logs\nVessel: Contact Light</style>\n\n>Welcome captain. Please enter log id…\n>082303\n\n[LOG 082303]\nSummation: Third observation of unknown organic entity 072391 by PON Control AI.\n[07:32:15:76] - [Satellite M2Y]: high speed mass detected in atmosphere; Rallypoint Epsilon potentially within initial estimated trajectory; issuing intercontinental bombardment warning to Epsilon; time to impact <9.35 seconds.\r\n[07:32:23:22] - [Satellite M2Y]: Trajectory has abruptly shifted 86.7 degrees at speeds exceeding atmospheric re-entry levels; rescinding warning and requesting additional observation; potential enemy aircraft.\n[07:32:34:62] - [Satellite T3I]: Target is moving less than 20 feet above sea level; speed exceeds 19,300 mph.\n[07:32:38:17] - [PON Control]: 072391 suspected; initiating capture protocol; observation drones S2, S6 and BR to convene at attached waypoint; observation drones T2, K3 and AC to pursue and direct target toward waypoint.\n[07:32:38:23] - [Drones AC/BR/K3/S2/S6/T2]: Orders received; moving out.\n[07:33:14:33] - [Drone T2]: Visual established; confirmed 072391; target traveling across the northern ocean’s surface; appears to be running on the water; assuming high-speed formation with K3 and AC; pursuing.\n[07:33:27:86] - [Drone T2]: Target’s speed exceeds onboard thrusters; target approaching limit of camera range.\n[07:33:29:02] - [PON Control]: Override 767 issued; continue pursuit.\n[07:33:31:07] - [Drones AC/K3/T2]: Overclocking thrusters; speed exceeding 19,500 mph.\n[07:33:34:21] - [Drones AC/K3/T2] : WARNING; thrusters overheating - explosion imminent.\n[07:33:40:87] - [Drone T2]: Re-established visual; target appears to be running backwards; target appears to be winking at this unit.\n[07:33:44:43] - [Drone T2]: Massive increase to target’s speed; target exceeding camera range; shockwave incoming. \n[07:33:45:14] - [Drones AC/K3/T2]: WARNING thrusters’ structural integrity compromised; internal combustion detected; losing altitude.\n[07:33:46:14] - [Drones AC/K3/T2]: WARNING waterlogging detected; systems failing.\n[07:33:47:01] -  [AC/K3/T2 LOST]\n[07:33:49:65] - [PON Control]: Target approaching intercept point; speed exceeding 20,000 mph; drones prepare stun field.\n[07:33:51:01] - [Drones BR/S2/S6]: Stun emitters deployed; ready to fire.\n[07:33:53:13] - [PON Control]: Massive increase to target’s speed; tracking lost; estimated time to intercept point <2 seconds; fire stun field.\n[07:33:54:01] - [Drones BR/S2/S6]: ERROR: Stun emitters missing.\n[07:33:55:23] -  [Drone S2] Audio parsed: \"You’re.\"\n[07:33:55:25] -  [S2 LOST]\n[07:33:56:37] -  [Drone BR] Audio parsed: \"Too.\"\n[07:33:56:40] -  [BR LOST]\n[07:33:57:33] -  [Drone S6] Audio parsed: \"Slow.\"\n[07:33:57:36] -  [S6 LOST]\n[07:34:01:02] -  [TARGET LOST]\n\n<style=cMono>[END LOG]</style>\n\n>Officer commentary appended to case file: \"He’s definitely messing with us.\"");
+            LanguageAPI.Add(prefix + "LORE", "<style=cMono>UES Planetary Observation Network Logs\nVessel: Contact Light</style>\n\n>Welcome captain. Please enter log id…\n>091105\n\n[LOG 091105]\nSummation: First observation of unknown organic entity 050405 by PON Control AI.\n[02:14:07:12] - [Satellite M2Y]: Unidentified energy surge detected; signature resembles no known element; source: a small bipedal lifeform, black with red markings.\n[02:14:09:40] - [Satellite M2Y]: Entity has displaced 300 meters with no recorded travel time; recalibrating sensors.\n[02:14:15:02] - [PON Control]: Recalibration complete; sensors nominal; displacement confirmed. Dispatching observation drones K1 and K4.\n[02:15:31:88] - [Drone K1]: Visual established; entity wears four golden rings, two at the wrists, two at the ankles; rings appear to suppress the energy surge.\n[02:15:33:10] - [Drone K1]: Entity is looking at this unit.\n[02:15:33:11] - [Drone K1] Audio parsed: \"Chaos...\"\n[02:15:33:11] - [Drone K4]: WARNING: local time flow reading 0.2x; all systems slowed.\n[02:15:33:12] - [Drone K1] Audio parsed: \"...Control.\"\n[02:15:33:12] - [K1/K4 LOST]\n[02:16:02:45] - [Satellite M2Y]: Rings removed; energy readings exceed sensor limits.\n[02:16:02:46] - [TARGET LOST]\n\n<style=cMono>[END LOG]</style>\n\n>Officer commentary appended to case file: \"Whatever he is, he is not here to make friends.\"");
             //lore idea: something about ancients getting scooped up by providence before their planet got blown up, drew chaos emeralds to ror planet
 
             LanguageAPI.Add(prefix + "OUTRO_FLAVOR", outro);
@@ -196,6 +199,7 @@ namespace ShadowTheHedgehog.Modules
                 $"<style=cIsUtility>Hold</style> for <style=cIsUtility>Chaos Control</style> ({SkillStates.ChaosPower.chaosControlHoldTime:0}s) or <style=cIsDamage>Chaos Blast</style> ({SkillStates.ChaosPower.chaosBlastHoldTime:0}s), taking <style=cIsUtility>less damage</style> while you hold.");
 
             // Character select: the Ultimate Life Form section under the main skills (Modules/SkillList.cs)
+            LanguageAPI.Add(prefix + "LOADOUT_LIMITER", "Limiter");   // loadout row title (Primary / Secondary / ... / Limiter)
             LanguageAPI.Add(prefix + "LIST_ULTIMATE_NAME", Red("Ultimate Life Form"));
             LanguageAPI.Add(prefix + "LIST_ULTIMATE_DESCRIPTION",
                 $"From <style=cIsDamage>{Components.ShadowPowerController.minGaugeToActivate}%</style> of the Limiter Gauge, which fills as you deal damage. Take your inhibitor rings off: " +
@@ -256,59 +260,59 @@ namespace ShadowTheHedgehog.Modules
             #region Achievements
 
             LanguageAPI.Add("ACHIEVEMENT_" + ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICMASTERYUNLOCKABLE_NAME", 
-                "Sonic: Mastery");
+                "Shadow: Mastery");
             LanguageAPI.Add("ACHIEVEMENT_" + ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICMASTERYUNLOCKABLE_DESCRIPTION",
-                "As Sonic, beat the game or obliterate on Monsoon.");
+                "As Shadow, beat the game or obliterate on Monsoon.");
 
             LanguageAPI.Add("ACHIEVEMENT_" + SonicGrandMasteryAchievement.identifier + "_NAME",
-                "Sonic: Grand Mastery");
+                "Shadow: Grand Mastery");
             LanguageAPI.Add("ACHIEVEMENT_" + SonicGrandMasteryAchievement.identifier + "_DESCRIPTION",
-                "As Sonic, beat the game or obliterate on Typhoon or Eclipse.");
+                "As Shadow, beat the game or obliterate on Typhoon or Eclipse.");
 
             LanguageAPI.Add("ACHIEVEMENT_" + SonicMeridianEventTriggerAchievement.identifier + "_NAME",
-                "Sonic: Cleared Prime Meridian");
+                "Shadow: Cleared Prime Meridian");
             LanguageAPI.Add("ACHIEVEMENT_" + SonicMeridianEventTriggerAchievement.identifier + "_DESCRIPTION",
-                "As Sonic, complete the Event on Prime Meridian.");
+                "As Shadow, complete the Event on Prime Meridian.");
 
             LanguageAPI.Add("ACHIEVEMENT_" + SonicDecompileAchievement.identifier + "_NAME",
-                "Sonic: Accept and Decompile");
+                "Shadow: Accept and Decompile");
             LanguageAPI.Add("ACHIEVEMENT_" + SonicDecompileAchievement.identifier + "_DESCRIPTION",
-                "As Sonic, accept the offering of the Collective.");
+                "As Shadow, accept the offering of the Collective.");
 
             LanguageAPI.Add("ACHIEVEMENT_" + SonicPurgeAchievement.identifier + "_NAME",
-                "Sonic: Purge");
+                "Shadow: Purge");
             LanguageAPI.Add("ACHIEVEMENT_" + SonicPurgeAchievement.identifier + "_DESCRIPTION",
-                "As Sonic, reject the offering of the Collective.");
+                "As Shadow, reject the offering of the Collective.");
 
             LanguageAPI.Add("ACHIEVEMENT_" + SonicClearGameHexesAchievement.identifier + "_NAME",
-                "Sonic: Against All Odds");
+                "Shadow: Against All Odds");
             LanguageAPI.Add("ACHIEVEMENT_" + SonicClearGameHexesAchievement.identifier + "_DESCRIPTION",
-                "As Sonic, complete a run while holding 10 Hexes.");
+                "As Shadow, complete a run while holding 10 Hexes.");
 
             LanguageAPI.Add("ACHIEVEMENT_" + SonicClearUltimaAchievement.identifier + "_NAME",
-                "Sonic: Memento Mori");
+                "Shadow: Memento Mori");
             LanguageAPI.Add("ACHIEVEMENT_" + SonicClearUltimaAchievement.identifier + "_DESCRIPTION",
-                "As Sonic, defeat what lies beyond the door of Soulbound Threshold.");
+                "As Shadow, defeat what lies beyond the door of Soulbound Threshold.");
 
             LanguageAPI.Add("ACHIEVEMENT_" + SonicClearChampRushAchievement.identifier + "_NAME",
-                "Sonic: Dying to Meet You");
+                "Shadow: Dying to Meet You");
             LanguageAPI.Add("ACHIEVEMENT_" + SonicClearChampRushAchievement.identifier + "_DESCRIPTION",
-                "As Sonic, complete Soulbound Threshold before the 4th Teleporter event.");
+                "As Shadow, complete Soulbound Threshold before the 4th Teleporter event.");
 
             LanguageAPI.Add("ACHIEVEMENT_" + ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE_NAME",
-                "Sonic: Spinning Upside Down");
+                "Shadow: Spinning Upside Down");
             LanguageAPI.Add("ACHIEVEMENT_" + ShadowTheHedgehogPlugin.DEVELOPER_PREFIX + "SONICPARRYUNLOCKABLE_DESCRIPTION",
-                $"As Sonic, hit {Achievements.SonicHomingAttackAirborneAchievement.countRequired} different enemies with the homing attack without touching the ground.");
+                $"As Shadow, hit {Achievements.SonicHomingAttackAirborneAchievement.countRequired} different enemies with the homing attack without touching the ground.");
 
             /*LanguageAPI.Add("ACHIEVEMENT_" + SonicDieAchievement.identifier + "_NAME",
-                "Sonic: The Murder of...");
+                "Shadow: The Murder of...");
             LanguageAPI.Add("ACHIEVEMENT_" + SonicDieAchievement.identifier + "_DESCRIPTION",
-                "As Sonic, be murdered.");*/
+                "As Shadow, be murdered.");*/
 
             LanguageAPI.Add("ACHIEVEMENT_" + SonicMountainShrinesAchievement.identifier + "_NAME",
-                "Sonic: Tearing Down Titans");
+                "Shadow: Tearing Down Titans");
             LanguageAPI.Add("ACHIEVEMENT_" + SonicMountainShrinesAchievement.identifier + "_DESCRIPTION",
-                $"As Sonic, complete {SonicMountainShrinesAchievement.requiredMountainShrines} total Shrines of the Mountain.");
+                $"As Shadow, complete {SonicMountainShrinesAchievement.requiredMountainShrines} total Shrines of the Mountain.");
 
             #endregion
 

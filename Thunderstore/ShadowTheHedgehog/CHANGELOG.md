@@ -1,3 +1,10 @@
+## 1.6.1
+- Shadow only: removed Sonic's leftover skills (Sonic Boom, Parry, Grand Slam, Cyloop) and the Metal skin.
+- Loadout: new **Limiter** row showing the Ultimate Life Form.
+- Character select: Shadow appears with a green Chaos Control flash and the Chaos Snap sound.
+- New overview, tips, lore, ending lines and achievement text written for Shadow.
+- New Chaos Boost icon.
+
 ## 1.6.0
 - Character select now lists an **Ultimate Life Form [X]** section under the main skills (like the Sasuke mod), with Doom Spear, Chaos Control and Chaos Blast as their own entries.
 - New Ultimate Life Form icon (the inhibitor rings).

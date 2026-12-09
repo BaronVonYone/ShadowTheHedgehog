@@ -684,7 +684,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
             chaosSpearSkillDef = Modules.Skills.CreateSkillDef(chaosSpear);
 
             // Chaos Spear is the default secondary; Sonic Boom stays as an alternative in the loadout
-            Modules.Skills.AddSecondarySkills(bodyPrefab, chaosSpearSkillDef, sonicBoomSkillDef);
+            Modules.Skills.AddSecondarySkills(bodyPrefab, chaosSpearSkillDef);   // Shadow only (Sonic Boom / Parry left out)
 
             #endregion
 
@@ -718,8 +718,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
 
             parrySkillDef = Modules.Skills.CreateSkillDef(parry);
 
-            Skills.AddSkillToFamily(bodyPrefab.GetComponent<SkillLocator>().secondary.skillFamily, parrySkillDef,
-                parryUnlockableDef);
+
 
             #endregion
 
@@ -881,7 +880,29 @@ namespace ShadowTheHedgehog.Modules.Survivors
             chaosPowerSkillDef = Modules.Skills.CreateSkillDef(chaosPower);
 
             // Chaos Power is the default special; Grand Slam and Cyloop stay as alternatives
-            Modules.Skills.AddSpecialSkills(bodyPrefab, chaosPowerSkillDef, grandSlamSkillDef, cyloopSkillDef);
+            Modules.Skills.AddSpecialSkills(bodyPrefab, chaosPowerSkillDef);   // Shadow only (Grand Slam / Cyloop left out)
+
+            // Loadout: an "Inhibitor Rings" row showing the Ultimate Life Form (like the Sasuke mod's form row).
+            // Hidden from the character select overview, which already lists it (Modules/SkillList.cs).
+            GenericSkill limiterSlot = Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, "InhibitorRings", true);
+            limiterSlot.loadoutTitleToken = SONIC_THE_HEDGEHOG_PREFIX + "LOADOUT_LIMITER";
+            SkillDef limiterDef = Modules.Skills.CreateSkillDef(new SkillDefInfo
+            {
+                skillName = "ShadowUltimateLifeForm",
+                skillNameToken = SONIC_THE_HEDGEHOG_PREFIX + "LIST_ULTIMATE_NAME",
+                skillDescriptionToken = SONIC_THE_HEDGEHOG_PREFIX + "LIST_ULTIMATE_DESCRIPTION",
+                skillIcon = ShadowModel.IconOr("icoUltimateLifeForm", "texUninhibitedIcon"),
+                activationState = new EntityStates.SerializableEntityStateType(typeof(EntityStates.Idle)),
+                activationStateMachineName = "Weapon",
+                baseRechargeInterval = 0f,
+                baseMaxStock = 1,
+                rechargeStock = 1,
+                requiredStock = 1,
+                stockToConsume = 0,
+                isCombatSkill = false,
+                mustKeyPress = true,
+            });
+            Modules.Skills.AddSkillsToFamily(limiterSlot.skillFamily, limiterDef);
             Skills.AddUnlockablesToFamily(bodyPrefab.GetComponent<SkillLocator>().special.skillFamily, null, cyloopUnlockableDef);
             #endregion
 
@@ -1163,49 +1184,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
 
             //uncomment this when you have a mastery skin
 
-            #region MasterySkin
-            SkinDefParams metalSkinDefParams = ScriptableObject.CreateInstance<SkinDefParams>();
-            metalSkinDefParams.projectileGhostReplacements = new[] {
-                new SkinDefParams.ProjectileGhostReplacement { projectilePrefab = Projectiles.superMeleePunchProjectilePrefab,
-                    ghostReplacementAddress = Projectiles.superMetalMeleePunchProjectileGhost },
-                new SkinDefParams.ProjectileGhostReplacement { projectilePrefab = Projectiles.superMeleeKickProjectilePrefab,
-                    ghostReplacementAddress = Projectiles.superMetalMeleeKickProjectileGhost }};
-            AssetAsyncReferenceManager<Material>.LoadAsset(SkinAddressables.metalMaterial).WaitForCompletion().SetHopooMaterial().MetalFresnel().Specular(0.4f, 4f);
-
-            metalSkinDefParams.rendererInfos = ArrayUtils.Clone(defaultRendererinfos);
-            metalSkinDefParams.meshReplacements = Modules.Skins.GetParamMeshReplacementsFromObject(defaultRendererinfos, "MetalSonicMesh");
-            // metalSkinDefParams.meshReplacements = new SkinDefParams.MeshReplacement[]
-            // { new SkinDefParams.MeshReplacement { meshAddress = SkinAddressables.metalMesh, renderer = defaultRendererinfos[0].renderer }};
-            metalSkinDefParams.rendererInfos[0].defaultMaterialAddress = SkinAddressables.metalMaterial;
-            R2API.SkinDefParamsInfo metalSkinParamsInfo = new R2API.SkinDefParamsInfo
-            {
-                Name = SONIC_THE_HEDGEHOG_PREFIX + "MASTERY_SKIN_NAME",
-                NameToken = SONIC_THE_HEDGEHOG_PREFIX + "MASTERY_SKIN_NAME",
-                Icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texMetalSkinIcon"),
-                UnlockableDef = masterySkinUnlockableDef,
-                RootObject = prefabCharacterModel.gameObject,
-                SkinDefParams = metalSkinDefParams
-            };
-            SkinDef metalSkin = R2API.Skins.CreateNewSkinDef(metalSkinParamsInfo);
-            metalSkin.AddFlyingSkin();
-            skins.Add(metalSkin);
-
-            #region Super Form
-            AssetAsyncReferenceManager<Material>.LoadAsset(SkinAddressables.superMetalMaterial).WaitForCompletion().SetHopooMaterial().Specular(0.4f, 4f).SetEmission(5f)
-                .FresnelEmission(AssetAsyncReferenceManager<Texture>.LoadAsset(SkinAddressables.superMetalRamp).WaitForCompletion(), 
-                null, 1f, 20f);
-            CharacterModel.RendererInfo[] masterySkinSuperRenderer = ArrayUtils.Clone(metalSkinDefParams.rendererInfos);
-            masterySkinSuperRenderer[0].defaultMaterialAddress = SkinAddressables.superMetalMaterial;
-            Mesh[] masterySkinSuperMeshes = new Mesh[] { metalSkinDefParams.meshReplacements[0].mesh };
-            RenderReplacements masterySkinSuper = new RenderReplacements
-            {
-                rendererInfo = masterySkinSuperRenderer,
-                mesh = masterySkinSuperMeshes
-            };
-            Forms.AddSkinForForm(metalSkin, masterySkinSuper, ref SuperFormDef.superFormDef);
-            metalSkin.AddSuperGrandSlamMeshReplacement(SkinAddressables.superMetalGrandSlam);
-            #endregion
-            #endregion
+            // Metal (Sonic mastery skin) removed: Shadow only
 
             #region AnointedSkin EnemiesReturns
             if (ShadowTheHedgehogPlugin.enemiesReturnsLoaded)
