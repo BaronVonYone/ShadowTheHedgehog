@@ -1,3 +1,6 @@
+## 1.7.7
+- Fixed a startup error (left-over Cyloop unlock) that stopped Shadow from loading.
+
 ## 1.7.6
 - Fixed Shadow not appearing in character select: the mod now waits for R2API TempVisualEffect, RecalculateStats and Loadout to load first.
 

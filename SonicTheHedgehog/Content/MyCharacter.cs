@@ -904,7 +904,7 @@ namespace ShadowTheHedgehog.Modules.Survivors
                 mustKeyPress = true,
             });
             Modules.Skills.AddSkillsToFamily(limiterSlot.skillFamily, limiterDef);
-            Skills.AddUnlockablesToFamily(bodyPrefab.GetComponent<SkillLocator>().special.skillFamily, null, cyloopUnlockableDef);
+            // Shadow only: no Cyloop, so no unlockable on the special row
             #endregion
 
             // PASSIVES
