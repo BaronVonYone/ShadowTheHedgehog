@@ -114,7 +114,11 @@ namespace ShadowTheHedgehog.SkillStates
             if (NetworkServer.active)
             {
                 if (base.characterBody.HasBuff(Buffs.limiterBuff)) base.characterBody.RemoveBuff(Buffs.limiterBuff);
-                if (controller) controller.SetGauge(0);
+                if (controller)
+                {
+                    controller.SetGauge(0);
+                    controller.StartUltimateCooldown(); // turning back with X: 30s before it can be used again
+                }
             }
 
             if (base.isAuthority)

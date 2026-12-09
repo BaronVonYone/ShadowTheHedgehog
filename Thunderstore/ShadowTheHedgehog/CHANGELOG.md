@@ -1,3 +1,6 @@
+## 1.8.6
+- Ultimate Life Form cooldown now starts directly when you turn back with X, when Chaos Blast uses it up, and when the gauge runs dry.
+
 ## 1.8.5
 - Chaos Snap grunts are louder.
 - Homing attack whoosh is quieter so Shadow can be heard over it.

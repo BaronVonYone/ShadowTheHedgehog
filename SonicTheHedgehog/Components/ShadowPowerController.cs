@@ -179,7 +179,7 @@ namespace ShadowTheHedgehog.Components
             }
 
             bool active = LimitersOff;
-            if (this.wasActive && !active) this.body.AddTimedBuff(Buffs.limiterCooldownDebuff, ultimateCooldown); // ended: recharge time
+            if (this.wasActive && !active && !this.body.HasBuff(Buffs.limiterCooldownDebuff)) StartUltimateCooldown(); // ended some other way: recharge time
             this.wasActive = active;
             if (this.boostLogic)
             {
@@ -200,6 +200,7 @@ namespace ShadowTheHedgehog.Components
                         // Burned out
                         this.body.RemoveBuff(Buffs.limiterBuff);
                         this.body.AddTimedBuff(Buffs.limiterExhaustedDebuff, exhaustedDuration);
+                        StartUltimateCooldown();
                         this.gaugeRemainder = 0f;
                     }
                 }
@@ -363,12 +364,22 @@ namespace ShadowTheHedgehog.Components
         public static R2API.DamageAPI.ModdedDamageType noGaugeDamageType;
 
         // Server: Chaos Blast with the rings off uses up the Ultimate Life Form (no exhaustion, gauge emptied)
+        // Server: the Ultimate Life Form has ended, it needs ultimateCooldown seconds to recharge
+        public void StartUltimateCooldown()
+        {
+            if (!NetworkServer.active || !this.body) return;
+            this.body.ClearTimedBuffs(Buffs.limiterCooldownDebuff);
+            this.body.AddTimedBuff(Buffs.limiterCooldownDebuff, ultimateCooldown);
+            this.wasActive = false;
+        }
+
         public void EndUltimateByBlast()
         {
             if (!NetworkServer.active || !this.body) return;
             if (this.body.HasBuff(Buffs.limiterBuff)) this.body.RemoveBuff(Buffs.limiterBuff);
             SetGauge(0);
             this.gaugeRemainder = 0f;
+            StartUltimateCooldown();
         }
 
         public void SetGauge(int value)
