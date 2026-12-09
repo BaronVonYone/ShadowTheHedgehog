@@ -70,7 +70,6 @@ Shadow also has voice lines from *Sonic X Shadow Generations* (can be turned off
 - **Chaos Control:** softer, darker green. Enemy projectiles fired during the time slow are slowed too.
 - **Sound:** quieter homing whoosh, no running footsteps while sprinting.
 - **Visual update for Shadow.**
-- **1.8.9 big patch:** Chaos Blast is one big boom after a slow charge (starts at 4s of holding). Cinematic gold Super Chaos Blast, golden Super Spears, amber-gold Chaos Blast in the Ultimate Life Form. Shadow is tired for 5s after the Ultimate Life Form. Air Chaos Control no longer stuns. Chaos Spear sound fixed.
 
 Full list in `CHANGELOG.md`.
 
