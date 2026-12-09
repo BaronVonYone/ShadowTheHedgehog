@@ -228,6 +228,7 @@ namespace ShadowTheHedgehog
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.KeyPressHomingAttack()));
             ModSettingsManager.AddOption(new KeyBindOption(Modules.Config.LimiterReleaseKey()));
             ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.VoiceLines()));
+            ModSettingsManager.AddOption(new CheckBoxOption(Modules.Config.ChaosSnapCamera()));
             
             // (Sonic skin / skill unlock options removed: Shadow only)
 

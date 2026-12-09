@@ -31,6 +31,16 @@ namespace ShadowTheHedgehog.Modules
             return limiterReleaseKey;
         }
 
+        private static ConfigEntry<bool> snapCamera;
+        public static ConfigEntry<bool> ChaosSnapCamera()
+        {
+            if (snapCamera == null)
+            {
+                snapCamera = ShadowTheHedgehogPlugin.instance.Config.Bind<bool>("Controls", "Chaos Snap Turns Camera", true, "When Chaos Snap teleports you behind an enemy, the camera turns to face it.");
+            }
+            return snapCamera;
+        }
+
         private static ConfigEntry<bool> voiceLines;
         public static ConfigEntry<bool> VoiceLines()
         {

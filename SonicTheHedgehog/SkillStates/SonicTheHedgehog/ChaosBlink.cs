@@ -112,7 +112,7 @@ namespace ShadowTheHedgehog.SkillStates
             Vector3 facing = this.target ? this.target.transform.position - destination : this.blinkDirection;
             facing.y = 0f;
             if (facing.sqrMagnitude > 0.01f) base.characterDirection.forward = facing.normalized;
-            if (this.target && facing.sqrMagnitude > 0.01f) TurnCamera(facing.normalized); // look at the enemy he just appeared behind
+            if (this.target && facing.sqrMagnitude > 0.01f && Modules.Config.ChaosSnapCamera().Value) TurnCamera(facing.normalized); // look at the enemy he just appeared behind
 
             PlayBlinkEffect(destination, true); // only the owner runs this, so send it to everyone
 
