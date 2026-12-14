@@ -1,3 +1,7 @@
+## 1.8.10
+- Multiplayer fix attempt: other players could see Shadow in a T-pose with no animations. Shadow's animations now keep trying to start if his model loads late on another player's game.
+- Writes a short animation check to the log every few seconds (lines starting with [Shadow anim]), to find the multiplayer T-pose.
+
 ## 1.8.9
 - Chaos Blast starts after 4s of holding Chaos Power (was 5s). Chaos Control still comes at 2s.
 - After the Ultimate Life Form ends, Shadow is tired for 5s: no Chaos Spear or Chaos Power, and air Chaos Control becomes a short air dash (40% distance, no invincibility, costs half the boost bar).

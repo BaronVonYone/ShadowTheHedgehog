@@ -131,12 +131,19 @@ namespace ShadowTheHedgehog.Components
         }
 
         private bool spentLocked;
+        private bool animatorAttached;
+        private float attachTimer;
         private bool wasActive; // server: limiters were off last tick
 
         private void Update()
         {
             UpdateVisuals();
             UpdateDoomIcons();
+            if (!this.animatorAttached)
+            {
+                this.attachTimer += Time.deltaTime;
+                if (this.attachTimer > 1f) { this.attachTimer = 0f; AttachShadowAnimator(); } // other players' models can finish loading late
+            }
             Modules.SuperShadow.UpdateLocks(this.body, ref this.spentLocked); // spent after Super Chaos Blast: no Chaos skills
             if (Modules.ShadowModel.mesh && this.body && this.body.modelLocator) Modules.ShadowModel.Enforce(this.body.modelLocator.modelTransform); // keep Shadow's mesh if anything puts Sonic's back
             if (!this.body || !this.body.hasEffectiveAuthority || !this.bodyStateMachine) return;
@@ -164,6 +171,10 @@ namespace ShadowTheHedgehog.Components
             Transform model = this.body && this.body.modelLocator ? this.body.modelLocator.modelTransform : null;
             Animator animator = model ? model.GetComponentInChildren<Animator>(true) : null;
             if (animator && !animator.GetComponent<ShadowAnimator>()) animator.gameObject.AddComponent<ShadowAnimator>();
+            bool attached = animator && animator.GetComponent<ShadowAnimator>();
+            if (attached != this.animatorAttached || !attached)
+                Log.Info("[Shadow anim] attach " + (this.body && this.body.hasEffectiveAuthority ? "mine" : "other player") + ": model=" + (model ? model.name : "MISSING") + " animator=" + (animator ? animator.name : "MISSING") + " attached=" + attached);
+            this.animatorAttached = attached;
             // Glowing jet-shoe trails while sprinting (Components/ShadowJetTrails.cs)
             if (model && !model.GetComponentInChildren<ShadowJetTrails>(true)) model.gameObject.AddComponent<ShadowJetTrails>();
         }

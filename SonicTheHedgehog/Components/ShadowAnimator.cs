@@ -494,8 +494,7 @@ namespace ShadowTheHedgehog.Components
             Log.Info(string.Concat(obj));
             if (!(bool)(animator) || !(bool)(smr))
             {
-                ((Behaviour)this).enabled = false;
-                return;
+                return; // stays enabled (not ready) so the status line still shows what is missing
             }
             int num8 = boneNames.Length;
             bones = (Transform[])(object)new Transform[num8];
@@ -1125,8 +1124,39 @@ namespace ShadowTheHedgehog.Components
             }
         }
 
+        private float statusTimer = 3f;
+        private float retryTimer;
+        private int retries;
+
+        // multiplayer check: every few seconds, one line per Shadow (yours and other players') in the log
+        private void Status()
+        {
+            statusTimer += Time.deltaTime;
+            if (statusTimer < 5f) return;
+            statusTimer = 0f;
+            string clip = "none";
+            if ((bool)(animator) && ((Behaviour)animator).isActiveAndEnabled && animator.layerCount > 0)
+            {
+                animator.GetCurrentAnimatorClipInfo(0, clipInfos);
+                if (clipInfos.Count > 0 && (bool)(clipInfos[0].clip)) clip = ((Object)clipInfos[0].clip).name;
+            }
+            string mine = (bool)(body) ? (body.hasEffectiveAuthority ? "mine" : "other player") : "no body";
+            string rend = "";
+            if ((bool)(animator))
+                foreach (SkinnedMeshRenderer r in ((Component)animator).GetComponentsInChildren<SkinnedMeshRenderer>(false))
+                    rend += " [" + ((Object)r).name + " on=" + ((Renderer)r).enabled + " mesh=" + ((bool)(r.sharedMesh) ? ((Object)r.sharedMesh).name : "null") + " bones=" + (r.bones != null ? r.bones.Length : 0) + " root=" + ((bool)(r.rootBone) ? ((Object)r.rootBone).name : "null") + "]";
+            Log.Info("[Shadow anim] status " + mine + ": ready=" + ready + " animator=" + ((bool)(animator) ? ((Behaviour)animator).enabled + "/" + ((Behaviour)animator).isActiveAndEnabled + " cull=" + animator.cullingMode : "MISSING") +
+                " clip=" + clip + " forced=" + (forced != null ? forced.name : "none") + " smr=" + ((bool)(smr) ? ((Object)smr).name : "MISSING") + rend);
+        }
+
         private void LateUpdate()
         {
+            Status();
+            if (!ready && retries < 20 && (bool)(this))
+            {
+                retryTimer += Time.deltaTime;
+                if (retryTimer > 1f) { retryTimer = 0f; retries++; Start(); } // the model may finish setting up a moment later on other players' games
+            }
             if (!ready || !(bool)(smr) || !(bool)(animator) || !((Behaviour)animator).isActiveAndEnabled)
             {
                 return;
