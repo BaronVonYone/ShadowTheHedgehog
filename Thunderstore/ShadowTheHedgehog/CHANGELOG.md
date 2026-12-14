@@ -1,3 +1,6 @@
+## 1.8.11
+- More multiplayer checks in the log: every Shadow body on screen is listed, with whether it is moving and how close it is to a T-pose.
+
 ## 1.8.10
 - Multiplayer fix attempt: other players could see Shadow in a T-pose with no animations. Shadow's animations now keep trying to start if his model loads late on another player's game.
 - Writes a short animation check to the log every few seconds (lines starting with [Shadow anim]), to find the multiplayer T-pose.

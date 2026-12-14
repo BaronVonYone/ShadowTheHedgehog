@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -1145,8 +1145,53 @@ namespace ShadowTheHedgehog.Components
             if ((bool)(animator))
                 foreach (SkinnedMeshRenderer r in ((Component)animator).GetComponentsInChildren<SkinnedMeshRenderer>(false))
                     rend += " [" + ((Object)r).name + " on=" + ((Renderer)r).enabled + " mesh=" + ((bool)(r.sharedMesh) ? ((Object)r.sharedMesh).name : "null") + " bones=" + (r.bones != null ? r.bones.Length : 0) + " root=" + ((bool)(r.rootBone) ? ((Object)r.rootBone).name : "null") + "]";
+            if (statusCount++ % 2 == 0) ScanScene();
             Log.Info("[Shadow anim] status " + mine + ": ready=" + ready + " animator=" + ((bool)(animator) ? ((Behaviour)animator).enabled + "/" + ((Behaviour)animator).isActiveAndEnabled + " cull=" + animator.cullingMode : "MISSING") +
                 " clip=" + clip + " forced=" + (forced != null ? forced.name : "none") + " smr=" + ((bool)(smr) ? ((Object)smr).name : "MISSING") + rend);
+        }
+
+        private int statusCount;
+        private static float lastScan = -100f;
+        private static readonly Dictionary<SkinnedMeshRenderer, Quaternion[]> lastScanRot = new Dictionary<SkinnedMeshRenderer, Quaternion[]>();
+
+        // Every Shadow body drawn anywhere in the scene: where it sits, whether its bones moved since the last check,
+        // and how far it is from the T-pose (0 degrees = exactly the T-pose)
+        private static void ScanScene()
+        {
+            if (Time.unscaledTime - lastScan < 4f) return;
+            lastScan = Time.unscaledTime;
+            Mesh shadowMesh = ShadowTheHedgehog.Modules.ShadowModel.mesh;
+            if (!(bool)(shadowMesh)) return;
+            foreach (SkinnedMeshRenderer r in Object.FindObjectsOfType<SkinnedMeshRenderer>())
+            {
+                if (r.sharedMesh != shadowMesh || r.bones == null) continue;
+                string path = ((Object)r).name;
+                for (Transform t = ((Component)r).transform.parent; (bool)(t); t = t.parent) path = ((Object)t).name + "/" + path;
+                Matrix4x4[] bind = r.sharedMesh.bindposes;
+                Matrix4x4 toWorld = ((Component)r).transform.localToWorldMatrix;
+                float fromRest = 0f;
+                int n = Mathf.Min(bind.Length, r.bones.Length);
+                Quaternion[] now = new Quaternion[n];
+                for (int i = 0; i < n; i++)
+                {
+                    if (!(bool)(r.bones[i])) continue;
+                    now[i] = r.bones[i].localRotation;
+                    Quaternion rest = (toWorld * bind[i].inverse).rotation;
+                    fromRest = Mathf.Max(fromRest, Quaternion.Angle(rest, r.bones[i].rotation));
+                }
+                float moved = -1f;
+                if (lastScanRot.TryGetValue(r, out Quaternion[] before) && before.Length == n)
+                {
+                    moved = 0f;
+                    for (int i = 0; i < n; i++) moved = Mathf.Max(moved, Quaternion.Angle(before[i], now[i]));
+                }
+                lastScanRot[r] = now;
+                Animator a = ((Component)r).GetComponentInParent<Animator>();
+                ShadowAnimator sa = (bool)(a) ? ((Component)a).GetComponent<ShadowAnimator>() : null;
+                Log.Info("[Shadow anim] scan " + path + " on=" + ((Renderer)r).enabled + " seen=" + ((Renderer)r).isVisible + " active=" + ((Component)r).gameObject.activeInHierarchy +
+                    " animator=" + ((bool)(a) ? ((Object)a).name + "/" + ((Behaviour)a).isActiveAndEnabled : "NONE") + " shadowAnim=" + ((bool)(sa) ? (sa.ready ? "ready" : "not ready") : "NONE") +
+                    " root=" + ((bool)(r.rootBone) ? ((Object)r.rootBone).name : "null") + " moved=" + moved.ToString("0") + " fromTpose=" + fromRest.ToString("0"));
+            }
         }
 
         private void LateUpdate()
